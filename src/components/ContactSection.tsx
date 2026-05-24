@@ -39,11 +39,28 @@ const contactCards = [
 
 const ContactSection = () => {
   const [formData, setFormData] = useState({ name: "", phone: "", message: "" });
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const text = `שם: ${formData.name}%0Aטלפון: ${formData.phone}%0Aהודעה: ${formData.message}`;
-    window.open(`https://wa.me/972528126653?text=${text}`, "_blank");
+    setStatus("loading");
+
+    try {
+      const res = await fetch("/api/send-email", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+
+      if (res.ok) {
+        setStatus("success");
+        setFormData({ name: "", phone: "", message: "" });
+      } else {
+        setStatus("error");
+      }
+    } catch {
+      setStatus("error");
+    }
   };
 
   return (
@@ -147,21 +164,6 @@ const ContactSection = () => {
                 </div>
               </div>
 
-              <Button
-                variant="hero"
-                size="xl"
-                type="submit"
-                className="mt-8 w-full shadow-xl shadow-primary/20 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl"
-              >
-                <MessageCircle className="ml-2 h-5 w-5" />
-                שליחה ויצירת קשר בווטסאפ
-              </Button>
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-};
-
-export default ContactSection;
+              {status === "success" && (
+                <div className="mt-6 rounded-xl bg-green-50 border border-green-200 px-5 py-4 text-green-700 font-medium text-center">
+    
