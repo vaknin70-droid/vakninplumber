@@ -179,6 +179,97 @@ a{color:inherit;text-decoration:none}
 }
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
 
+/* ── reviews ── */
+.rev{background:#F4F7FA;padding:120px 0}
+.rev-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.rev-head p{margin-top:12px;color:var(--steel)}
+.gbadge{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:14px;background:#fff;border:1px solid rgba(11,31,58,.08);box-shadow:0 14px 30px -20px rgba(11,31,58,.4);font-weight:700}
+.gbadge b{font:900 22px/1 Birzia,sans-serif}
+.stars{display:inline-flex;gap:2px;color:#F2A900}.stars svg{width:16px;height:16px}
+.rev-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;margin-top:48px}
+.quote{position:relative;align-self:start;border-radius:26px;background:#fff;padding:34px;border:1px solid rgba(11,31,58,.06);box-shadow:0 30px 60px -44px rgba(11,31,58,.5)}
+.quote.qlead{grid-row:span 2;align-self:stretch;padding:48px 48px 40px;background:var(--ink);color:#fff;display:flex;flex-direction:column;justify-content:space-between}
+.quote .mark{font:900 120px/.6 Birzia,serif;color:var(--copper);height:56px;display:block}
+.quote.qlead blockquote{font:700 clamp(1.3rem,1.8vw,1.65rem)/1.55 Assistant;margin-top:8px}
+.quote blockquote{font-size:16.5px;line-height:1.7;color:#334155}
+.quote.qlead blockquote{color:#fff}
+.who{display:flex;align-items:center;gap:12px;margin-top:26px}
+.who .av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:900 19px Birzia;background:rgba(14,116,144,.12);color:var(--water)}
+.quote.qlead .who .av{background:rgba(231,163,122,.18);color:var(--copper-l)}
+.who b{display:block;font-size:16px}
+.who .g{margin-inline-start:auto;width:22px;height:22px;opacity:.9}
+
+/* ── blog ── */
+.blog{background:#fff;padding:120px 0}
+.blog-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.blog-head p{margin-top:12px;color:var(--steel)}
+.blog-head .all-link{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--water)}
+.blog-head .all-link:hover{color:var(--copper)}
+.posts{display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:auto auto;gap:22px;margin-top:44px}
+.post{display:flex;gap:20px;border-radius:24px;overflow:hidden;background:#F4F7FA;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.post:hover{transform:translateY(-5px);box-shadow:0 30px 60px -40px rgba(11,31,58,.55)}
+.post .ph{flex:none;width:42%;overflow:hidden;background:#E3ECF2}
+.post .ph img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.post:hover .ph img{transform:scale(1.05)}
+.post .tx{padding:22px 4px 22px 22px;display:flex;flex-direction:column;gap:10px}
+.post.big{grid-row:span 2;flex-direction:column;gap:0}
+.post.big .ph{width:100%;height:300px}
+.post.big .tx{padding:26px 28px 30px}
+.chip{align-self:flex-start;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:700;background:rgba(14,116,144,.1);color:var(--water)}
+.chip.c2{background:rgba(180,83,42,.1);color:var(--copper-d)}
+.post h3{font:900 19px/1.3 Birzia,sans-serif}
+.post.big h3{font-size:clamp(1.4rem,2vw,1.8rem)}
+.post p{font-size:15px;line-height:1.65;color:#475569;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.post .meta{margin-top:auto;font-size:13.5px;color:var(--steel);display:flex;gap:8px}
+.post .meta b{color:var(--copper);font-weight:700}
+
+/* ── final CTA ── */
+.cta{position:relative;overflow:hidden;background:var(--ink);color:#fff;padding:130px 0 140px;text-align:center}
+.cta .bg{position:absolute;inset:0;background:url(/proto/pipe-poster.webp) 80% 40%/cover no-repeat;opacity:.22;mix-blend-mode:luminosity;transform:scaleX(-1);
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 45%);mask-image:linear-gradient(90deg,transparent 0%,#000 45%)}
+.cta .glow{position:absolute;inset:auto 0 -40% 0;height:80%;background:radial-gradient(50% 60% at 50% 100%,rgba(14,116,144,.45),transparent 70%);pointer-events:none}
+.cta .wrap{position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);font-size:14px;font-weight:700;color:var(--copper-l)}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--copper-l);box-shadow:0 0 0 0 rgba(231,163,122,.6);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(231,163,122,0)}100%{box-shadow:0 0 0 0 rgba(231,163,122,0)}}
+.cta h2{margin:22px auto 0;max-width:16ch;font:900 clamp(2.4rem,5vw,4.4rem)/1.02 Birzia,sans-serif;letter-spacing:-.02em}
+.cta h2 span{color:var(--copper-l)}
+.cta p.lede{margin:22px auto 0;max-width:62ch;color:#B9C8DA;font-size:clamp(1.05rem,1.3vw,1.2rem)}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:900px;margin:46px auto 0;text-align:right}
+.steps li{padding:20px 22px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+.steps b{display:flex;align-items:center;gap:10px;font:900 19px Birzia}
+.steps b small{font:700 12px Assistant;color:var(--copper-l);letter-spacing:.08em}
+.steps span{display:block;margin-top:6px;font-size:15px;color:#B9C8DA}
+.cta .ctas{justify-content:center;margin-top:44px}
+.cta .btn-wa{background:var(--wa);color:#0B1F3A;border:0}.cta .btn-wa svg{color:#0B1F3A}
+
+/* ── footer ── */
+.foot{background:#071528;color:#A9B7C9;padding:80px 0 34px;font-size:15.5px}
+.foot .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1.2fr;gap:36px}
+.foot h3{font:900 21px Birzia;color:#fff;display:flex;align-items:center;gap:10px}
+.foot h3 img{height:34px;filter:brightness(0) invert(1)}
+.foot h4{font:700 16px Birzia;color:#fff;margin-bottom:16px}
+.foot nav a{display:block;padding:4px 0;transition:color .2s}
+.foot a:hover{color:var(--copper-l)}
+.foot .accent{color:var(--copper-l);font-weight:700}
+.foot .phone{display:inline-flex;align-items:center;gap:10px;font:900 28px/1 Birzia;color:#fff;direction:ltr}
+.foot .phone svg{width:22px;height:22px;color:var(--copper-l)}
+.foot .base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:60px;padding-top:24px;border-top:1px solid rgba(255,255,255,.08);font-size:14px}
+.foot .base nav{display:flex;gap:10px}.foot .base nav a{padding:0}
+
+/* ── mobile action bar ── */
+.mbar{display:none}
+@media (max-width:1023px){.foot .cols{grid-template-columns:1fr 1fr}.posts{grid-template-columns:1fr}.post.big{grid-row:auto}}
+@media (max-width:767px){
+  .rev,.blog{padding:80px 0}.rev-grid{grid-template-columns:1fr}.quote.qlead{grid-row:auto;padding:32px 26px}.quote{padding:26px}
+  .post{flex-direction:column;gap:0}.post .ph{width:100%;height:180px}.post .tx{padding:18px 20px 22px}.post.big .ph{height:200px}
+  .cta{padding:90px 0 100px}.steps{grid-template-columns:1fr}
+  .foot{padding:60px 0 110px}.foot .cols{grid-template-columns:1fr;gap:28px}
+  .mbar{display:flex;gap:10px;position:fixed;inset-inline:0;bottom:0;z-index:60;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(10px);box-shadow:0 -10px 30px -12px rgba(11,31,58,.3)}
+  .mbar a{height:52px}.mbar .btn-call{flex:1}.mbar .btn-wa{width:60px;padding:0;background:var(--wa);border:0}.mbar .btn-wa svg{color:#0B1F3A;width:24px;height:24px}
+}
+@media (prefers-reduced-motion:reduce){.eyebrow i{animation:none}.post,.post .ph img{transition:none}}
+
 .note{background:var(--ink);color:#cbd5e1;text-align:center;padding:40px 20px;font-size:15px}
 
 /* ── mobile ── */
@@ -194,6 +285,7 @@ a{color:inherit;text-decoration:none}
   .hero .wrap{display:block;padding:0 20px}
   .hero-copy{padding:40px 0 0;text-align:center;margin:0 auto}
   .h1{font-size:clamp(3rem,14vw,4.2rem)}
+  .h1 .l3{font-size:.8em}
   .lead{margin-inline:auto}
   .ctas{flex-direction:column}.ctas .btn{width:100%}
   .sub{display:none}
@@ -327,10 +419,62 @@ a{color:inherit;text-decoration:none}
     </div>
   </section>
 
-  <div class="note">אב־טיפוס — חלק עליון בלבד</div>
+  <section class="rev" id="reviews" aria-labelledby="rev-title">
+    <div class="wrap">
+      <div class="rev-head">
+        <div><h2 id="rev-title" class="h2">מה הלקוחות אומרים</h2><p>המלצות אמיתיות מלקוחות מרוצים.</p></div>
+        <span class="gbadge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg><b>4.9 בגוגל</b><span class="stars" role="img" aria-label="5 מתוך 5 כוכבים"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span></span>
+      </div>
+      <div class="rev-grid"><figure class="quote rv qlead"><span class="mark" aria-hidden="true">”</span><blockquote>ממליצה בחום על ואקנין אינסטלציה! שירות מקצועי, אמין ואדיב, עם יחס אישי וסבלני. אפשר להרגיש שמדובר בבעל מקצוע רציני שאכפת לו מהלקוחות ונותן שירות ברמה גבוהה. ממליצה מאוד לכל מי שמחפש אינסטלטור לסמוך עליו.</blockquote><figcaption class="who"><span class="av" aria-hidden="true">א</span><span><b>אופיר ישר</b><span class="stars" role="img" aria-label="5 מתוך 5 כוכבים"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span></span><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg></figcaption></figure><figure class="quote rv"><blockquote>ממליצה בחום על ואקנין אינסטלציה! איש מקצוע אמין, הגיע בזמן, ישר והגון. פתר את הבעיה במקצועיות רבה וגבה מחיר הוגן לחלוטין. מעבר לזה, הוא פשוט אדם נעים ושירותי. כיף שיש אנשי מקצוע כאלה!</blockquote><figcaption class="who"><span class="av" aria-hidden="true">ל</span><span><b>לי</b><span class="stars" role="img" aria-label="5 מתוך 5 כוכבים"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span></span><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg></figcaption></figure><figure class="quote rv"><blockquote>מקצועי מאוד עם ניסיון רב שנים. עובד נקי, מסודר וברמה גבוהה מאוד. שירות אמין ואדיב — ממליץ בחום!</blockquote><figcaption class="who"><span class="av" aria-hidden="true">א</span><span><b>אברהם</b><span class="stars" role="img" aria-label="5 מתוך 5 כוכבים"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span></span><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg></figcaption></figure></div>
+    </div>
+  </section>
+
+  <section class="blog" id="blog" aria-labelledby="blog-title">
+    <div class="wrap">
+      <div class="blog-head">
+        <div><h2 id="blog-title" class="h2">טיפים ועצות אינסטלציה</h2><p>מאמרים שימושיים לשמירה על מערכת האינסטלציה בבית.</p></div>
+        <a class="all-link" href="/blog">לכל המאמרים<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a>
+      </div>
+      <div class="posts"><a class="post rv big" href="/blog/signs-of-hidden-water-leaks"><div class="ph"><img src="/proto/blog/leakingtap.webp" alt="5 סימנים שיש לכם נזילה סמויה בבית" loading="lazy"></div><div class="tx"><span class="chip">נזילות מים</span><h3>5 סימנים שיש לכם נזילה סמויה בבית</h3><p>נזילות סמויות יכולות לגרום לנזקים של אלפי שקלים לפני שאתם בכלל מבינים שיש בעיה. למדו לזהות את הסימנים המוקדמים ולחסוך הרבה כסף וכאב ראש.</p><div class="meta"><span>12 באפריל 2026</span><span>·</span><span>5 דק׳</span><b>קראו עוד</b></div></div></a><a class="post rv" href="/blog/how-to-prevent-sink-clogs"><div class="ph"><img src="/proto/blog/sinkclean.webp" alt="איך למנוע סתימות בכיור — 7 הרגלים שכל בעל בית צריך" loading="lazy"></div><div class="tx"><span class="chip c2">תחזוקה מונעת</span><h3>איך למנוע סתימות בכיור — 7 הרגלים שכל בעל בית צריך</h3><p>כיור סתום הוא אחד הטרדות הנפוצות ביותר בבית. הבשורה הטובה: 90% מהסתימות ניתן למנוע לגמרי עם כמה הרגלים פשוטים. הנה המדריך המלא.</p><div class="meta"><span>28 במרץ 2026</span><span>·</span><span>4 דק׳</span><b>קראו עוד</b></div></div></a><a class="post rv" href="/blog/when-to-replace-solar-water-heater"><div class="ph"><img src="/proto/blog/olddod.webp" alt="מתי להחליף דוד שמש — הסימנים שאל תתעלמו מהם" loading="lazy"></div><div class="tx"><span class="chip c2">דוד שמש</span><h3>מתי להחליף דוד שמש — הסימנים שאל תתעלמו מהם</h3><p>דוד שמש טוב יכול להחזיק 15-20 שנה, אך ישנם סימנים ברורים שמעידים שהגיע הזמן להחלפה. כדאי לדעת מה לחפש לפני שהוא מפסיק לעבוד לגמרי — ותישארו בלי מים חמים.</p><div class="meta"><span>15 במרץ 2026</span><span>·</span><span>6 דק׳</span><b>קראו עוד</b></div></div></a></div>
+    </div>
+  </section>
+
+  <section class="cta" aria-labelledby="cta-title">
+    <div class="bg" aria-hidden="true"></div><div class="glow" aria-hidden="true"></div>
+    <div class="wrap">
+      <span class="eyebrow"><i aria-hidden="true"></i>שירות אישי, עבודה מדויקת ופתרונות שמחזיקים לאורך זמן</span>
+      <h2 id="cta-title">רוצים פתרון מדויק, <span>נקי ומסודר באמת?</span></h2>
+      <p class="lede">דברו איתנו לייעוץ ראשוני, אבחון מסודר והצעת מחיר ברורה לעבודת אינסטלציה שמבוססת על ניסיון, טכנולוגיות מתקדמות ושימוש במותגים המובילים בשוק.</p>
+      <ol class="steps">
+        <li class="rv"><b><small>01</small>אבחון</b><span>מבינים את הבעיה לפני שמתחילים לעבוד</span></li>
+        <li class="rv"><b><small>02</small>שקיפות</b><span>הסבר ברור על הפתרון, החומרים והשלבים</span></li>
+        <li class="rv"><b><small>03</small>ביצוע</b><span>עבודה נקייה עם גימור שמרגיש מקצועי</span></li>
+      </ol>
+      <div class="ctas">
+        <a class="btn btn-call" href="tel:052-8126653"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>התקשרו עכשיו</a>
+        <a class="btn btn-wa" href="https://wa.me/972528126653" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>שלחו וואטסאפ</a>
+      </div>
+    </div>
+  </section>
 </main>
 
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div><h3><img src="/logo-kv.png" alt="" width="60" height="34">ואקנין אינסטלציה</h3><p style="margin-top:14px">שירותי אינסטלציה מקצועיים עם עבודה נקייה, ציוד מתקדם וחומרים מהמותגים המובילים בשוק.</p></div>
+      <div><h4>שירותים</h4><nav><a href="/services/drain-cleaning">פתיחת סתימות</a><a href="/services/sewer-camera-inspection">צילום קווי ביוב</a><a href="/services/pipe-repair">תיקון והחלפת צנרת</a><a href="/services/water-heater-service">תיקון דוד שמש ודוד חשמלי</a><a href="/services/toilet-repair">תיקון שירותים ואסלות</a><a href="/services/faucet-installation">התקנת ותיקון ברזים</a></nav></div>
+      <div><h4>אזורי שירות</h4><nav><a href="/city/tel-aviv">אינסטלטור בתל אביב</a><a href="/city/ramat-gan">אינסטלטור ברמת גן</a><a href="/city/givatayim">אינסטלטור בגבעתיים</a><a href="/city/petah-tikva">אינסטלטור בפתח תקווה</a><a href="/city/bnei-brak">אינסטלטור בבני ברק</a><a href="/city/holon">אינסטלטור בחולון</a><a class="accent" href="/cities">לכל אזורי השירות...</a></nav></div>
+      <div><h4>קישורים</h4><nav><a href="/services">כל השירותים</a><a href="/#reviews">המלצות</a><a href="/contact">צור קשר</a><a href="/knowledge">מרכז הידע</a><a class="accent" href="/tools-hub">מרכז הכלים</a></nav></div>
+      <div><h4>דברו איתנו</h4><a class="phone" href="tel:+972528126653"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>052-8126653</a><p style="margin-top:12px">ייעוץ, הצעת מחיר ותיאום עבודה מקצועית באזור תל אביב והמרכז.</p></div>
+    </div>
+    <div class="base"><nav><a href="/privacy">מדיניות פרטיות</a><span>|</span><a href="/accessibility">הצהרת נגישות</a></nav><p>© <span id="yr">2026</span> ואקנין אינסטלציה. כל הזכויות שמורות.</p></div>
+  </div>
+</footer>
+<div class="mbar"><a class="btn btn-call" href="tel:052-8126653"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>התקשרו עכשיו</a><a class="btn btn-wa" href="https://wa.me/972528126653" target="_blank" rel="noopener noreferrer" aria-label="שלחו וואטסאפ"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></a></div>
+
+
 <script>
+document.getElementById('yr').textContent = new Date().getFullYear();
 (() => {
   const scene = document.querySelector('.scene');
   const canvas = scene.querySelector('canvas');
