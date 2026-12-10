@@ -63,11 +63,11 @@ a{color:inherit;text-decoration:none}
 .floor{position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(180deg,rgba(255,255,255,0),#fff);z-index:1;pointer-events:none}
 
 /* ── water scene (services) ── */
-.scene{position:relative;height:1140px;overflow:hidden;background:#fff}
+.scene{position:relative;height:1280px;overflow:hidden;background:#fff}
 .scene canvas,.scene .fallback{position:absolute;inset:0;width:100%;height:100%}
 .scene .fallback{object-fit:cover;object-position:75% 30%}
 .scene canvas{opacity:0;transition:opacity .6s}
-.scene::before{content:"";position:absolute;inset-inline:0;top:0;height:220px;background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,.85) 35%,rgba(255,255,255,0));z-index:1;pointer-events:none}
+.scene::before{content:"";position:absolute;inset-inline:0;top:0;height:110px;background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,0));z-index:1;pointer-events:none}
 .scene::after{content:"";position:absolute;inset-inline:0;bottom:0;height:260px;background:linear-gradient(180deg,rgba(201,220,227,0),#C9DCE3);z-index:1;pointer-events:none}
 .scene.gl canvas{opacity:1}
 .scene-head{position:relative;z-index:2;text-align:center;padding-top:96px}
@@ -370,7 +370,7 @@ a{color:inherit;text-decoration:none}
       c.rgb-=clamp(hx*.7+hy,0.,1.)*.35*k;
     } else c=texture2D(img,iu);
     c.rgb=mix(c.rgb,vec3(.788,.863,.89),smoothstep(.84,1.,iu.y));
-    c.rgb=mix(c.rgb,vec3(1.),step(iu.y,0.));
+    c.rgb=mix(c.rgb,vec3(1.),1.-smoothstep(0.,.16,iu.y));
     float w=smoothstep(horS-.05,1.,s.y);
     c.rgb=mix(c.rgb,vec3(.043,.122,.227),depth*(.12+.7*w));
     gl_FragColor=vec4(c.rgb,1.);
@@ -406,7 +406,7 @@ a{color:inherit;text-decoration:none}
       oy = Math.min(0, Math.max(H - dh, H * .62 - HOR * dh));
     } else { // stream lands dead-centre, on the middle card
       ox = Math.min(0, Math.max(W - dw, W / 2 - SPLASH[0] * dw));
-      oy = 470 - HOR * dh;
+      oy = 610 - HOR * dh;
     }
     horS = (HOR * dh + oy) / H;
     gl.uniform4f(U('map'), W / dw, H / dh, -ox / dw, -oy / dh);
