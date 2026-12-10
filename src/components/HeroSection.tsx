@@ -14,12 +14,6 @@ const specTags = [
 const HeroSection = () => {
   return (
     <section className="relative overflow-hidden bg-paper" aria-labelledby="hero-title">
-      {/* drafting grid, fading out toward the text side */}
-      <div
-        aria-hidden="true"
-        className="bp-grid absolute inset-0"
-        style={{ maskImage: "linear-gradient(to left, transparent 15%, #000 70%)", WebkitMaskImage: "linear-gradient(to left, transparent 15%, #000 70%)" }}
-      />
 
       <div className="relative mx-auto grid max-w-[1320px] items-end gap-6 px-5 pt-10 md:px-6 md:pt-14 lg:min-h-[min(calc(100svh-68px),860px)] lg:grid-cols-12 lg:gap-8 lg:pt-0">
         {/* ── Copy ── */}

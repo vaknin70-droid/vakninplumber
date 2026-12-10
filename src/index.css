@@ -465,19 +465,8 @@
 }
 
 @layer components {
-/* drafting-paper grid (used sparingly: hero, CTA) */
-.bp-grid {
-  background-image:
-    linear-gradient(rgba(11,31,58,.055) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(11,31,58,.055) 1px, transparent 1px);
-  background-size: 32px 32px;
-}
-.bp-grid-dark {
-  background-image:
-    linear-gradient(rgba(125,211,252,.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(125,211,252,.07) 1px, transparent 1px);
-  background-size: 40px 40px;
-}
+/* grid texture removed per client feedback */
+.bp-grid, .bp-grid-dark { background-image: none; }
 
 /* section index — "01 ———" drawing annotation */
 .sec-index {

@@ -22,7 +22,6 @@ const WhyChooseUs = () => {
       id="why-us"
       className="on-dark relative overflow-hidden bg-ink py-[clamp(4rem,9vw,8rem)] text-white"
     >
-      <div aria-hidden="true" className="bp-grid-dark absolute inset-0 opacity-60" />
       <div className="relative mx-auto flex max-w-[1280px] flex-col gap-14 px-5 md:px-6">
         <SectionHead
           index="02"

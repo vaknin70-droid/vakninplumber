@@ -10,7 +10,6 @@ const CTASection = () => {
 
   return (
     <section ref={ref as React.RefObject<HTMLElement>} className="on-dark relative overflow-hidden bg-ink py-[clamp(4.5rem,10vw,9rem)]" aria-labelledby="cta-title">
-      <div aria-hidden="true" className="bp-grid-dark absolute inset-0" />
 
       {/* faucet at the end of the line */}
       <svg aria-hidden="true" viewBox="0 0 220 260" className="cta-faucet absolute top-0 hidden h-[260px] w-[220px] md:block" style={{ insetInlineStart: "max(8px, calc((100vw - 1280px)/2 - 96px))" }}>
