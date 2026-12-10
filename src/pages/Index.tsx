@@ -1,18 +1,9 @@
 import { Helmet } from "react-helmet-async";
 import Navbar from "@/components/Navbar";
-import HeroSection from "@/components/HeroSection";
-import ServicesSection from "@/components/ServicesSection";
-import PrecisionSection from "@/components/PrecisionSection";
-import LeadingBrandsSection from "@/components/LeadingBrandsSection";
-import GallerySection from "@/components/GallerySection";
-import WhyChooseUs from "@/components/WhyChooseUs";
-import ReviewsSection from "@/components/ReviewsSection";
-import CTASection from "@/components/CTASection";
-import BlogSection from "@/components/BlogSection";
 import Footer from "@/components/Footer";
 import FloatingButtons from "@/components/FloatingButtons";
 import AccessibilityWidget from "@/components/AccessibilityWidget";
-import PipeRail from "@/components/brand/PipeRail";
+import HomeWater from "@/components/home/HomeWater";
 
 const organizationSchema = {
   "@context": "https://schema.org",
@@ -154,17 +145,8 @@ const Index = () => {
         <script type="application/ld+json">{JSON.stringify(websiteSchema)}</script>
       </Helmet>
       <Navbar />
-      <main className="relative">
-        <PipeRail />
-        <HeroSection />
-        <ServicesSection />
-        <WhyChooseUs />
-        <LeadingBrandsSection />
-        <PrecisionSection />
-        <GallerySection />
-        <ReviewsSection />
-        <BlogSection />
-        <CTASection />
+      <main>
+        <HomeWater />
       </main>
       <Footer />
       <FloatingButtons />
