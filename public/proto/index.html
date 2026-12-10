@@ -47,7 +47,7 @@ a{color:inherit;text-decoration:none}
   background:
     radial-gradient(52% 70% at 26% 42%,#fff 0%,rgba(255,255,255,0) 72%),
     linear-gradient(180deg,#E6ECF2 0%,#EFF3F7 55%,#fff 100%)}
-.hero .wrap{position:relative;height:100%;min-height:inherit;display:grid;grid-template-columns:1.1fr .9fr;align-items:center}
+.hero .wrap{position:relative;will-change:transform;height:100%;min-height:inherit;display:grid;grid-template-columns:1.1fr .9fr;align-items:center}
 .hero-copy{position:relative;z-index:2;padding:56px 0 72px;max-width:720px}
 .h1{font:900 clamp(3.4rem,6.6vw,6.6rem)/.93 Birzia,sans-serif;letter-spacing:-.025em}
 .h1 span{display:block;opacity:0;transform:translateY(.35em);animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards}
@@ -63,25 +63,29 @@ a{color:inherit;text-decoration:none}
 .floor{position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(180deg,rgba(255,255,255,0),#fff);z-index:1;pointer-events:none}
 
 /* ── water scene (services) ── */
-.scene{position:relative;height:1300px;overflow:hidden;background:#fff}
+.scene{position:relative;height:1140px;overflow:hidden;background:#fff}
 .scene canvas,.scene .fallback{position:absolute;inset:0;width:100%;height:100%}
 .scene .fallback{object-fit:cover;object-position:75% 30%}
 .scene canvas{opacity:0;transition:opacity .6s}
+.scene::before{content:"";position:absolute;inset-inline:0;top:0;height:220px;background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,.85) 35%,rgba(255,255,255,0));z-index:1;pointer-events:none}
 .scene::after{content:"";position:absolute;inset-inline:0;bottom:0;height:260px;background:linear-gradient(180deg,rgba(201,220,227,0),#C9DCE3);z-index:1;pointer-events:none}
 .scene.gl canvas{opacity:1}
 .scene-head{position:relative;z-index:2;text-align:center;padding-top:96px}
 .h2{font:900 clamp(2.4rem,4.6vw,4.2rem)/1 Birzia,sans-serif;letter-spacing:-.02em}
 .scene-head p{margin:16px auto 0;color:var(--steel);max-width:44ch}
 .cards{position:absolute;z-index:3;inset-inline:0;top:var(--cards-top,700px)}
-.cards .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;max-width:1240px;margin:0 auto;padding:0 28px}
-.card{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:30px 28px 28px;border-radius:24px;
+.cards .grid{display:grid;grid-template-columns:repeat(3,1fr);align-items:start;gap:34px;max-width:1160px;margin:0 auto;padding:0 28px}
+.cards .card:nth-child(odd){margin-top:var(--side-drop,110px)}
+.card.hit::before{content:"";position:absolute;top:-16px;left:50%;width:150px;height:34px;translate:-50% 0;border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,255,255,.95) 0,rgba(186,230,253,.55) 38%,rgba(186,230,253,0) 70%);filter:blur(1.5px);animation:hit 1.6s ease-in-out infinite;pointer-events:none}
+@keyframes hit{50%{transform:scaleX(1.15);opacity:.75}}
+.card{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:26px 24px 24px;border-radius:24px;
   background:rgba(255,255,255,.74);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);
   border:1px solid rgba(255,255,255,.95);box-shadow:0 34px 60px -34px rgba(11,31,58,.45),inset 0 1px 0 #fff;
   will-change:transform;transition:box-shadow .3s}
 .card:hover{box-shadow:0 44px 70px -34px rgba(11,31,58,.55),inset 0 1px 0 #fff}
-.card img{width:104px;height:104px;object-fit:contain;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.card img{width:88px;height:88px;object-fit:contain;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .card:hover img{transform:translateY(-6px) scale(1.06)}
-.card h3{font:900 25px/1.15 Birzia,sans-serif;letter-spacing:-.01em}
+.card h3{font:900 23px/1.15 Birzia,sans-serif;letter-spacing:-.01em}
 .card p{font-size:15.5px;line-height:1.6;color:#334155;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .card .more{margin-top:8px;width:100%;height:50px;border-radius:13px;background:var(--copper);color:#fff;font:700 17px/1 Birzia,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;transition:background .2s}
 .card .more:hover{background:var(--copper-d)}
@@ -138,11 +142,12 @@ a{color:inherit;text-decoration:none}
   .kobi{position:relative;display:block;left:auto;height:440px;margin:24px auto 0}
   .scene{height:auto;padding-bottom:56px;background:linear-gradient(180deg,#fff 0,#fff 420px,#C9DCE3 580px,#C9DCE3 100%)}
   .scene canvas,.scene .fallback{top:120px;height:460px;bottom:auto}
-  .scene::after{display:none}
+  .scene::after,.scene::before{display:none}
   .scene canvas,.scene .fallback{-webkit-mask-image:linear-gradient(180deg,transparent,#000 70px);mask-image:linear-gradient(180deg,transparent,#000 70px)}
   .scene-head{padding-top:64px}
   .cards{position:relative;top:auto;margin-top:330px}
   .cards .grid{grid-template-columns:1fr;gap:18px;padding:0 20px}
+  .cards .card:nth-child(odd){margin-top:0}.card.hit::before{display:none}
   .hint{display:none}
 }
 @media (prefers-reduced-motion:reduce){
@@ -198,7 +203,7 @@ a{color:inherit;text-decoration:none}
           <p>סתימה בכיור, באמבטיה או בקו הביוב? אנחנו ב-ואקנין אינסטלציה משתמשים בטכנולוגיות החדשות ביותר בשוק לפתיחת כל סוגי הסתימות — מהפשוטות ועד המורכבות ביותר.</p>
           <a class="more" href="/services/drain-cleaning">למידע נוסף<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
         </article>
-        <article class="card">
+        <article class="card hit">
           <img src="/proto/camera.webp" alt="צילום קווי ביוב" width="104" height="104" loading="lazy">
           <h3>צילום קווי ביוב</h3>
           <p>למה לנחש כשאפשר לראות? אנחנו משתמשים במצלמות צנרת מהמתקדמות בעולם כדי לתת לכם תמונה מלאה ומדויקת של המתרחש בתוך קווי הביוב שלכם.</p>
@@ -258,7 +263,7 @@ a{color:inherit;text-decoration:none}
 
   const vs = `attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}`;
   const fs = `precision mediump float;
-  uniform sampler2D img,hf;uniform vec4 map;uniform float horS,t;uniform vec2 tx;varying vec2 v;
+  uniform sampler2D img,hf;uniform vec4 map;uniform float horS,t,depth;uniform vec2 tx;varying vec2 v;
   void main(){
     vec2 s=vec2(v.x,1.-v.y);
     vec2 iu=s*map.xy+map.zw;
@@ -276,6 +281,10 @@ a{color:inherit;text-decoration:none}
       c.rgb+=l*l*1.6*k+vec3(0.,.02,.03)*abs(hx+hy)*6.*k;
       c.rgb-=clamp(hx*.7+hy,0.,1.)*.35*k;
     } else c=texture2D(img,iu);
+    c.rgb=mix(c.rgb,vec3(.788,.863,.89),smoothstep(.84,1.,iu.y));
+    c.rgb=mix(c.rgb,vec3(1.),step(iu.y,0.));
+    float w=smoothstep(horS-.05,1.,s.y);
+    c.rgb=mix(c.rgb,vec3(.043,.122,.227),depth*(.12+.7*w));
     gl_FragColor=vec4(c.rgb,1.);
   }`;
   const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(s); return s; };
@@ -302,15 +311,19 @@ a{color:inherit;text-decoration:none}
     const dpr = Math.min(devicePixelRatio || 1, 1.5);
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     gl.viewport(0, 0, canvas.width, canvas.height);
-    mapS = Math.max(W / iw, H / ih, mobile ? 0 : (H - 600) / (ih * (1 - HOR)) * .9);
+    mapS = mobile ? Math.max(W / iw, H / ih) : Math.max(1.1 * W / iw, 760 / (ih * (1 - HOR)) * 0 + 0);
     const dw = iw * mapS, dh = ih * mapS;
-    ox = (W - dw) * (mobile ? .82 : .72);
-    const target = mobile ? H * .62 : 600; // where the waterline sits in the section
-    oy = Math.min(0, Math.max(H - dh, target - HOR * dh));
+    if (mobile) {
+      ox = (W - dw) * .82;
+      oy = Math.min(0, Math.max(H - dh, H * .62 - HOR * dh));
+    } else { // stream lands dead-centre, on the middle card
+      ox = Math.min(0, Math.max(W - dw, W / 2 - SPLASH[0] * dw));
+      oy = 470 - HOR * dh;
+    }
     horS = (HOR * dh + oy) / H;
     gl.uniform4f(U('map'), W / dw, H / dh, -ox / dw, -oy / dh);
     gl.uniform1f(U('horS'), horS);
-    if (!mobile) scene.style.setProperty('--cards-top', Math.round(horS * H + 150) + 'px');
+    if (!mobile) scene.style.setProperty('--cards-top', Math.round(SPLASH[1] * dh + oy - 4) + 'px');
     SW = 220; SH = Math.max(40, Math.round(SW * ((1 - horS) * H) / W));
     cur = new Float32Array(SW * SH); prev = new Float32Array(SW * SH); bytes = new Uint8Array(SW * SH);
     gl.uniform2f(U('tx'), 1 / SW, 1 / SH);
@@ -371,6 +384,10 @@ a{color:inherit;text-decoration:none}
   const smooth = cards.map(() => [0, 0]);
   function render(now) {
     gl.uniform1f(U('t'), now / 1000);
+    // dive: as the section scrolls away, the water darkens into the deep section below
+    const r = scene.getBoundingClientRect();
+    const dp = Math.min(1, Math.max(0, (innerHeight - r.bottom + 260) / (innerHeight * .75)));
+    gl.uniform1f(U('depth'), reduce ? 0 : dp * .8);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
   function frame(now) {
@@ -405,6 +422,16 @@ a{color:inherit;text-decoration:none}
 (() => { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const b = document.querySelector('.bubbles'); for (let i = 0; i < 18; i++) { const s = document.createElement('span');
     const z = 4 + Math.random() * 9; s.style.cssText = `left:${Math.random()*100}%;width:${z}px;height:${z}px;animation-duration:${9+Math.random()*10}s;animation-delay:${-Math.random()*18}s;--dx:${(Math.random()-.5)*60}px`; b.appendChild(s); } })();
+
+// hero drifts back as the water scene rises over it
+(() => { if (matchMedia('(prefers-reduced-motion: reduce)').matches || innerWidth < 768) return;
+  const w = document.querySelector('.hero .wrap'), k = document.querySelector('.kobi'); let q = false;
+  addEventListener('scroll', () => { if (q) return; q = true; requestAnimationFrame(() => { q = false;
+    const y = Math.min(scrollY, 900);
+    w.style.transform = `translateY(${y * .28}px)`; w.style.opacity = String(Math.max(0, 1 - y / 1300));
+    k.style.transform = `translateY(${y * .12}px)`; }); }, { passive: true }); })();
+// review helper: #y=NNN jumps to a scroll position
+if (/^#y=\d+$/.test(location.hash)) addEventListener('load', () => scrollTo(0, +location.hash.slice(3)));
 </script>
 </body>
 </html>
