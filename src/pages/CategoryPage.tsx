@@ -1,5 +1,6 @@
 import { useParams, Link, Navigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
+import { PageHero } from "@/components/inner/Inner";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingButtons from "@/components/FloatingButtons";
@@ -28,42 +29,37 @@ const CategoryPage = () => {
         <meta property="og:locale" content="he_IL" />
       </Helmet>
       <Navbar />
-      <main className="container py-12">
-        <BreadcrumbNav
-          items={[
+      <main className="bg-white">
+        <PageHero
+          crumbs={[
             { label: "ראשי", href: "/" },
             { label: "מרכז הידע", href: "/knowledge" },
             { label: category.name },
           ]}
+          eyebrow={<span className="mb-3 block text-5xl">{category.icon}</span>}
+          title={category.name}
+          intro={category.description}
         />
-
-        <div className="max-w-3xl mb-10">
-          <span className="text-4xl mb-3 block">{category.icon}</span>
-          <h1 className="font-heading text-3xl md:text-4xl font-bold text-foreground mb-3">
-            {category.name}
-          </h1>
-          <p className="text-muted-foreground text-lg">{category.description}</p>
-        </div>
-
+        <div className="mx-auto max-w-[1240px] px-5 pb-20 md:px-7">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-16">
           {catArticles.map((article) => (
             <Link
               key={article.slug}
               to={`/knowledge/${categorySlug}/${article.slug}`}
-              className="bg-card border border-border rounded-xl p-6 hover:border-primary/30 hover:shadow-md transition-all group"
+              className="group rounded-[22px] border border-[rgba(11,31,58,.08)] bg-white p-6 no-underline shadow-[0_24px_50px_-40px_rgba(11,31,58,.55)] transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-copper/40"
             >
-              <h2 className="font-heading font-semibold text-foreground group-hover:text-primary transition-colors mb-2 line-clamp-2">
+              <h2 className="mb-2 line-clamp-2 font-heading text-[19px] font-black leading-snug text-ink transition-colors group-hover:text-copper-deep">
                 {article.h1}
               </h2>
-              <p className="text-muted-foreground text-sm line-clamp-3">{article.intro}</p>
-              <span className="inline-block mt-3 text-primary text-sm font-medium">קראו עוד →</span>
+              <p className="line-clamp-3 text-[15px] leading-[1.7] text-[#475569]">{article.intro}</p>
+              <span className="mt-4 inline-block text-[15px] font-bold text-copper-deep">קראו עוד →</span>
             </Link>
           ))}
         </div>
 
         {/* Link to other categories */}
-        <section className="mb-12">
-          <h2 className="font-heading text-xl font-bold text-foreground mb-4">קטגוריות נוספות</h2>
+        <section className="mb-16">
+          <h2 className="mb-5 font-heading text-[clamp(1.5rem,2.4vw,2rem)] font-black text-ink">קטגוריות נוספות</h2>
           <div className="flex flex-wrap gap-3">
             {categories
               .filter((c) => c.slug !== categorySlug)
@@ -71,7 +67,7 @@ const CategoryPage = () => {
                 <Link
                   key={c.slug}
                   to={`/knowledge/${c.slug}`}
-                  className="bg-secondary text-foreground px-4 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary transition-colors"
+                  className="rounded-full border border-[rgba(11,31,58,.1)] bg-white px-4 py-2 text-[15px] font-semibold text-ink no-underline transition-colors hover:border-copper/40 hover:text-copper-deep"
                 >
                   {c.icon} {c.name}
                 </Link>
@@ -80,6 +76,7 @@ const CategoryPage = () => {
         </section>
 
         <LeadCaptureBlock />
+        </div>
       </main>
       <Footer />
       <FloatingButtons />

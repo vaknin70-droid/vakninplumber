@@ -1,4 +1,5 @@
 import { cityPages } from "@/data/cities";
+import { PageHero } from "@/components/inner/Inner";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Link } from "react-router-dom";
@@ -46,36 +47,33 @@ const AllCities = () => {
 
       <Navbar />
 
-      <main className="container px-4 sm:px-6 py-14 md:py-24">
-        <div className="mx-auto max-w-5xl">
-
-          <div className="mb-10 md:mb-16 text-center">
-            <h1 className="mb-4 md:mb-5 font-heading text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold">אזורי שירות</h1>
-            <p className="text-base md:text-xl text-muted-foreground max-w-2xl mx-auto">
-              אנו מספקים שירותי אינסטלציה מקצועיים ומהירים בפריסה רחבה במרכז הארץ.
-              בחרו את עירכם לקבלת פרטים נוספים ושירות אישי.
-            </p>
-          </div>
+      <main>
+        <PageHero
+          center
+          title="אזורי שירות"
+          intro={<>אנו מספקים שירותי אינסטלציה מקצועיים ומהירים בפריסה רחבה במרכז הארץ.{" "}בחרו את עירכם לקבלת פרטים נוספים ושירות אישי.</>}
+        />
+        <div className="mx-auto max-w-5xl px-5 pb-16 md:px-7 md:pb-24">
 
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 mb-12 md:mb-16">
             {cityPages.map((city) => (
               <Link
                 key={city.slug}
                 to={`/city/${city.slug}`}
-                className="group flex items-center gap-2 md:gap-3 rounded-xl border border-border bg-card p-3 md:p-4 transition-all duration-200 hover:border-primary/30 hover:bg-primary/5 hover:shadow-md"
+                className="group flex items-center gap-2.5 rounded-2xl border border-[rgba(11,31,58,.08)] bg-white p-3.5 no-underline shadow-[0_18px_36px_-30px_rgba(11,31,58,.6)] transition-[transform,border-color] duration-300 hover:-translate-y-0.5 hover:border-copper/40 md:p-4"
               >
-                <MapPin className="h-4 w-4 md:h-5 md:w-5 flex-shrink-0 text-primary" />
-                <span className="font-semibold text-sm md:text-base text-foreground group-hover:text-primary transition-colors">{city.name}</span>
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[rgba(14,116,144,.1)] text-water"><MapPin className="h-4 w-4" aria-hidden="true" /></span>
+                <span className="font-semibold text-sm md:text-base text-ink group-hover:text-copper-deep transition-colors">{city.name}</span>
               </Link>
             ))}
           </div>
 
-          <div className="rounded-2xl bg-primary p-6 md:p-10 text-center text-primary-foreground">
-            <h2 className="mb-3 text-xl md:text-2xl font-bold">לא מצאתם את העיר שלכם?</h2>
-            <p className="mb-5 md:mb-6 opacity-80 text-sm md:text-base">צרו איתנו קשר עכשיו ובדקו אם אנחנו מגיעים גם אליכם.</p>
+          <div className="rounded-[28px] bg-ink p-8 md:p-12 text-center text-white">
+            <h2 className="mb-3 font-heading text-[clamp(1.5rem,2.6vw,2.2rem)] font-black text-white">לא מצאתם את העיר שלכם?</h2>
+            <p className="mb-6 text-[16px] text-[#B9C8DA]">צרו איתנו קשר עכשיו ובדקו אם אנחנו מגיעים גם אליכם.</p>
             <a
               href="tel:+972528126653"
-              className="inline-flex h-12 items-center justify-center rounded-full bg-accent px-8 font-bold text-accent-foreground transition-all hover:bg-accent/90 hover:shadow-lg"
+              className="btn btn-call btn-lg"
             >
               התקשרו עכשיו: 052-8126653
             </a>

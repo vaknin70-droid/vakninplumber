@@ -1,5 +1,4 @@
 import { Phone, Mail, MapPin, MessageCircle } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { useState } from "react";
 
 const contactCards = [
@@ -64,132 +63,131 @@ const ContactSection = () => {
   };
 
   return (
-    <section id="contact" className="relative overflow-hidden bg-slate-50 py-24">
-      <div className="pointer-events-none absolute top-0 right-0 z-0 h-full w-full overflow-hidden">
-        <div className="absolute top-0 right-0 h-1/2 w-1/2 -translate-y-1/2 translate-x-1/3 rounded-full bg-primary/5 blur-[100px]" />
-        <div className="absolute bottom-0 left-0 h-1/2 w-1/2 -translate-x-1/3 translate-y-1/3 rounded-full bg-accent/5 blur-[100px]" />
-      </div>
-
-      <div className="container relative z-10">
-        <div className="mx-auto mb-16 max-w-3xl text-center">
-          <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-4 py-2 text-sm font-bold uppercase tracking-widest text-primary shadow-sm">
+    <section id="contact" className="relative overflow-hidden bg-[linear-gradient(180deg,#E6ECF2_0%,#EFF3F7_340px,#F8FAFC_620px)] pb-24">
+      <div aria-hidden="true" className="pointer-events-none absolute -left-40 -top-40 h-[520px] w-[520px] rounded-full bg-[radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,0))]" />
+      <div className="relative mx-auto max-w-[1240px] px-5 md:px-7">
+        <div className="mx-auto max-w-3xl pb-12 pt-12 text-center md:pb-16 md:pt-16">
+          <span className="mb-5 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-[13.5px] font-bold text-water shadow-[0_10px_24px_-18px_rgba(11,31,58,.5)]">
+            <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#22c55e]" />
             זמינים עבורכם
           </span>
-          <h2 className="mb-6 font-heading text-4xl font-black text-primary-dark md:text-5xl">
-            צרו קשר לקבלת <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">הצעת מחיר</span>
+          <h2 className="font-heading text-[clamp(2.1rem,4.6vw,4rem)] font-black leading-[1.05] tracking-[-0.02em] text-ink">
+            צרו קשר לקבלת <span className="text-copper">הצעת מחיר</span>
           </h2>
-          <p className="text-lg leading-relaxed text-slate-500 md:text-xl">
+          <p className="mx-auto mt-5 max-w-[60ch] text-[1.06rem] leading-[1.75] text-[#334155] md:text-[1.18rem]">
             צריכים ייעוץ, אבחון או הצעת מחיר? פנו אלינו באחת הדרכים הנוחות לכם,
             ונחזור אליכם בהקדם עם מענה מקצועי וברור.
           </p>
         </div>
 
-        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-12 lg:grid-cols-5">
-          <div className="space-y-6 lg:col-span-2">
-            {contactCards.map((item, idx) => (
-              <div
-                key={idx}
-                className="group relative flex items-center gap-5 overflow-hidden rounded-2xl border border-slate-100 bg-white p-6 shadow-sm transition-all duration-300 hover:border-primary/20 hover:shadow-xl"
-              >
-                <div className="absolute top-0 left-0 h-full w-1 bg-gradient-to-b from-primary to-accent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                <div
-                  className={`flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${item.bg} ${item.color} shadow-sm transition-transform duration-300 group-hover:scale-110`}
-                >
-                  {item.icon}
-                </div>
-                <div>
-                  <p className="mb-1 text-sm font-semibold text-slate-500">{item.title}</p>
-                  {item.href ? (
-                    <a
-                      href={item.href}
-                      target={item.href.startsWith("http") ? "_blank" : undefined}
-                      rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                      className="block font-heading text-lg font-bold text-primary-dark transition-colors hover:text-primary"
-                    >
-                      {item.content}
-                    </a>
-                  ) : (
-                    <p className="font-heading text-lg font-bold text-primary-dark">{item.content}</p>
-                  )}
-                </div>
-              </div>
-            ))}
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 lg:grid-cols-5 lg:gap-8">
+          <div className="overflow-hidden rounded-[28px] bg-ink text-white shadow-[0_30px_60px_-36px_rgba(11,31,58,.7)] lg:col-span-2">
+            <ul>
+              {contactCards.map((item, idx) => (
+                <li key={idx} className="flex items-center gap-4 border-b border-white/10 px-6 py-5 last:border-b-0 md:px-7 md:py-6">
+                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-white/[.07] text-copper-light [&_svg]:h-[22px] [&_svg]:w-[22px]" aria-hidden="true">
+                    {item.icon}
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-[13.5px] font-semibold text-[#B9C8DA]">{item.title}</p>
+                    {item.href ? (
+                      <a
+                        href={item.href}
+                        target={item.href.startsWith("http") ? "_blank" : undefined}
+                        rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                        className="block break-words font-heading text-[19px] font-black text-white no-underline transition-colors hover:text-copper-light"
+                      >
+                        {item.content}
+                      </a>
+                    ) : (
+                      <p className="font-heading text-[19px] font-black text-white">{item.content}</p>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
 
           <div className="lg:col-span-3">
             <form
               onSubmit={handleSubmit}
-              className="flex h-full flex-col justify-center rounded-3xl border border-slate-100 bg-white p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] md:p-12"
+              className="flex h-full flex-col justify-center rounded-[28px] border border-[rgba(11,31,58,.08)] bg-white p-7 shadow-[0_30px_60px_-44px_rgba(11,31,58,.55)] md:p-11"
             >
-              <h3 className="mb-8 font-heading text-2xl font-black uppercase tracking-wide text-primary-dark">
+              <h3 className="mb-7 font-heading text-[clamp(1.5rem,2.4vw,2rem)] font-black text-ink">
                 שלחו פנייה מהירה
               </h3>
 
-              <div className="space-y-6">
+              <div className="space-y-5">
                 <div>
-                  <label className="mb-2 block text-sm font-bold text-slate-700">שם מלא</label>
+                  <label htmlFor="cf-name" className="mb-2 block text-[15px] font-bold text-ink">שם מלא</label>
                   <input
+                    id="cf-name"
                     type="text"
                     required
                     maxLength={100}
+                    autoComplete="name"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-5 py-4 text-base shadow-sm transition-all focus:border-transparent focus:ring-2 focus:ring-primary focus:outline-none"
+                    className="w-full rounded-2xl border border-[rgba(11,31,58,.12)] bg-[#F7F9FB] px-5 py-4 text-base text-ink transition-[border-color,box-shadow] placeholder:text-steel-2 focus:border-copper focus:bg-white focus:outline-none focus:ring-4 focus:ring-copper/15"
                     placeholder="הקלידו את שמכם המלא"
                   />
                 </div>
                 <div>
-                  <label className="mb-2 block text-sm font-bold text-slate-700">מספר טלפון</label>
+                  <label htmlFor="cf-phone" className="mb-2 block text-[15px] font-bold text-ink">מספר טלפון</label>
                   <input
+                    id="cf-phone"
                     type="tel"
                     required
                     maxLength={20}
+                    autoComplete="tel"
+                    inputMode="tel"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-5 py-4 text-base shadow-sm transition-all focus:border-transparent focus:ring-2 focus:ring-primary focus:outline-none"
+                    className="w-full rounded-2xl border border-[rgba(11,31,58,.12)] bg-[#F7F9FB] px-5 py-4 text-base text-ink transition-[border-color,box-shadow] placeholder:text-steel-2 focus:border-copper focus:bg-white focus:outline-none focus:ring-4 focus:ring-copper/15 text-right"
                     placeholder="למשל: 052-8126653"
                     dir="ltr"
                   />
                 </div>
                 <div>
-                  <label className="mb-2 block text-sm font-bold text-slate-700">הודעה (אופציונלי)</label>
+                  <label htmlFor="cf-msg" className="mb-2 block text-[15px] font-bold text-ink">הודעה (אופציונלי)</label>
                   <textarea
+                    id="cf-msg"
                     maxLength={1000}
                     rows={4}
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    className="w-full resize-none rounded-xl border border-slate-200 bg-slate-50 px-5 py-4 text-base shadow-sm transition-all focus:border-transparent focus:ring-2 focus:ring-primary focus:outline-none"
+                    className="w-full rounded-2xl border border-[rgba(11,31,58,.12)] bg-[#F7F9FB] px-5 py-4 text-base text-ink transition-[border-color,box-shadow] placeholder:text-steel-2 focus:border-copper focus:bg-white focus:outline-none focus:ring-4 focus:ring-copper/15 resize-none"
                     placeholder="תארו בקצרה את הבעיה או ציינו פרטים נוספים..."
                   />
                 </div>
               </div>
 
-              {status === "success" && (
-                <div className="mt-6 rounded-xl bg-green-50 border border-green-200 px-5 py-4 text-green-700 font-medium text-center">
-                  ✅ ההודעה נשלחה בהצלחה! נחזור אליכם בהקדם.
-                </div>
-              )}
+              <div aria-live="polite">
+                {status === "success" && (
+                  <div className="mt-6 rounded-2xl border border-green-200 bg-green-50 px-5 py-4 text-center font-medium text-green-700">
+                    ✅ ההודעה נשלחה בהצלחה! נחזור אליכם בהקדם.
+                  </div>
+                )}
 
-              {status === "error" && (
-                <div className="mt-6 rounded-xl bg-red-50 border border-red-200 px-5 py-4 text-red-700 font-medium text-center">
-                  ❌ שגיאה בשליחה. נסו שוב או{" "}
-                  <a href="https://wa.me/972528126653" target="_blank" rel="noopener noreferrer" className="underline">
-                    פנו בוואטסאפ
-                  </a>
-                  .
-                </div>
-              )}
+                {status === "error" && (
+                  <div className="mt-6 rounded-2xl border border-red-200 bg-red-50 px-5 py-4 text-center font-medium text-red-700">
+                    ❌ שגיאה בשליחה. נסו שוב או{" "}
+                    <a href="https://wa.me/972528126653" target="_blank" rel="noopener noreferrer" className="underline">
+                      פנו בוואטסאפ
+                    </a>
+                    .
+                  </div>
+                )}
+              </div>
 
-              <Button
-                variant="hero"
-                size="xl"
+              <button
                 type="submit"
                 disabled={status === "loading" || status === "success"}
-                className="mt-8 w-full shadow-xl shadow-primary/20 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:translate-y-0"
+                className="btn btn-call btn-lg mt-7 w-full disabled:cursor-not-allowed disabled:opacity-60"
               >
-                <Mail className="ml-2 h-5 w-5" />
+                <Mail className="h-5 w-5" aria-hidden="true" />
                 {status === "loading" ? "שולח..." : status === "success" ? "נשלח בהצלחה ✓" : "שליחת הפנייה"}
-              </Button>
+              </button>
             </form>
           </div>
         </div>

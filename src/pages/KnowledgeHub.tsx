@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import { Helmet } from "react-helmet-async";
+import { PageHero } from "@/components/inner/Inner";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingButtons from "@/components/FloatingButtons";
@@ -90,34 +91,13 @@ const KnowledgeHub = () => {
       </Helmet>
       <Navbar />
       
-      {/* Premium Hero Section */}
-      <div className="relative bg-primary-dark pt-24 pb-24 md:pt-28 md:pb-28 overflow-hidden">
-        {/* Abstract Background Shapes */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/20 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/3"></div>
-          <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-accent/10 rounded-full blur-[120px] translate-y-1/3 -translate-x-1/3"></div>
-          <div className="absolute top-1/2 left-1/2 w-[300px] h-[300px] bg-secondary/10 rounded-full blur-[80px] -translate-x-1/2 -translate-y-1/2"></div>
-        </div>
-
-        <div className="container relative z-10 px-4 sm:px-6">
-          <BreadcrumbNav 
-            items={[{ label: "ראשי", href: "/" }, { label: "מרכז הידע" }]} 
-            className="mb-8 [filter:brightness(0)_invert(1)] opacity-80 hover:opacity-100 transition-opacity"
-          />
-          
-          <div className="max-w-3xl">
-            
-            <h1 className="text-2xl sm:text-3xl md:text-5xl lg:text-7xl font-black text-white leading-tight mb-4 md:mb-6">
-              מרכז הידע
-              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-accent to-orange-400 mt-2">
-                לאינסטלציה חכמה
-              </span>
-            </h1>
-            
-            <p className="text-sm md:text-lg lg:text-xl text-white/80 leading-relaxed max-w-2xl font-light mb-6 md:mb-8">
-              מדריכים מקיפים, טיפים מקצועיים ומידע חיוני שיעזור לכם להבין, לזהות ולפתור תקלות אינסטלציה בבית, צעד אחר צעד משולחן המומחים של ואקנין.
-            </p>
-
+      <PageHero
+        crumbs={[{ label: "ראשי", href: "/" }, { label: "מרכז הידע" }]}
+        title={<>מרכז הידע<span className="hl">לאינסטלציה חכמה</span></>}
+        intro="מדריכים מקיפים, טיפים מקצועיים ומידע חיוני שיעזור לכם להבין, לזהות ולפתור תקלות אינסטלציה בבית, צעד אחר צעד משולחן המומחים של ואקנין."
+        bottom="#F8FAFC"
+      >
+        <div className="mt-7">
             {/* Search Bar Representation (Decorative/Future) */}
             <div className="relative max-w-xl group">
               <div className="absolute inset-y-0 right-0 flex items-center pr-4 pointer-events-none">
@@ -128,7 +108,7 @@ const KnowledgeHub = () => {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="חפש מדריך, למשל: נזילה באסלה..." 
-                className="w-full h-14 pl-4 pr-12 rounded-xl border-none bg-white shadow-lg text-lg focus:ring-2 focus:ring-accent outline-none"
+                className="w-full h-14 pl-4 pr-12 rounded-2xl border border-[rgba(11,31,58,.1)] bg-white shadow-[0_20px_40px_-28px_rgba(11,31,58,.55)] text-lg focus:ring-2 focus:ring-copper/40 outline-none"
               />
               <div className="absolute inset-y-0 left-2 flex items-center">
                 <Button size="sm" className="bg-accent hover:bg-accent/90 text-white rounded-lg px-6">
@@ -136,16 +116,8 @@ const KnowledgeHub = () => {
                 </Button>
               </div>
             </div>
-          </div>
         </div>
-        
-        {/* Bottom stylized wave */}
-        <div className="absolute bottom-0 left-0 right-0">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120" className="w-full h-auto fill-slate-50">
-            <path d="M0,96L48,85.3C96,75,192,53,288,48C384,43,480,53,576,64C672,75,768,85,864,80C960,75,1056,53,1152,48C1248,43,1344,53,1392,58.7L1440,64L1440,120L1392,120C1344,120,1248,120,1152,120C1056,120,960,120,864,120C768,120,672,120,576,120C480,120,384,120,288,120C192,120,96,120,48,120L0,120Z"></path>
-          </svg>
-        </div>
-      </div>
+      </PageHero>
 
       <main className="container px-4 sm:px-6 py-10 md:py-16 max-w-5xl mx-auto">
         

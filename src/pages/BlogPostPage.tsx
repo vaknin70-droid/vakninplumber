@@ -115,51 +115,39 @@ const BlogPostPage = () => {
 
       <Navbar />
 
-      {/* ── Post Hero ── */}
-      <div className="relative bg-primary-dark pt-24 pb-14 md:pt-32 md:pb-18 lg:pt-40 lg:pb-24 overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          <div className="absolute top-0 right-0 w-56 h-56 md:w-[400px] md:h-[400px] bg-primary/20 rounded-full blur-[70px] md:blur-[80px] -translate-y-1/2 translate-x-1/3" />
-          <div className="absolute bottom-0 left-0 w-64 h-64 md:w-[500px] md:h-[500px] bg-accent/10 rounded-full blur-[70px] md:blur-[100px] translate-y-1/3 -translate-x-1/3" />
-        </div>
-
-        <div className="container px-4 sm:px-6 relative z-10">
+      <section className="relative overflow-hidden bg-[linear-gradient(180deg,#E6ECF2_0%,#EFF3F7_60%,#F8FAFC_100%)]">
+        <div className="relative mx-auto max-w-[1240px] px-5 pb-20 pt-8 md:px-7 md:pb-24 md:pt-12">
           <BreadcrumbNav
+            light
             items={[
               { label: "ראשי", href: "/" },
               { label: "בלוג", href: "/blog" },
               { label: post.title },
             ]}
-            className="mb-5 md:mb-8 [filter:brightness(0)_invert(1)] opacity-70"
           />
 
           <div className="max-w-3xl">
-            <div className="flex items-center gap-2 md:gap-3 mb-4 md:mb-5 flex-wrap">
+            <div className="flex items-center gap-2 md:gap-3 mb-4 flex-wrap">
               <span className={`px-3 py-1.5 rounded-full text-xs md:text-sm font-bold ${getCategoryStyle(post.category)}`}>
                 <Tag className="w-3 h-3 inline mr-1" />
                 {post.category}
               </span>
-              <span className="flex items-center gap-1.5 text-white/60 text-xs md:text-sm">
+              <span className="flex items-center gap-1.5 text-steel text-xs md:text-sm">
                 <Clock className="w-3 h-3 md:w-3.5 md:h-3.5" />
                 {post.readTime} דקות קריאה
               </span>
-              <span className="text-white/40 text-xs md:text-sm">{post.date}</span>
+              <span className="text-steel-2 text-xs md:text-sm">{post.date}</span>
             </div>
 
-            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black text-white leading-tight mb-4 md:mb-6">
+            <h1 className="font-heading text-[clamp(1.9rem,3.8vw,3.3rem)] font-black leading-[1.1] tracking-[-0.015em] text-ink">
               {post.title}
             </h1>
-            <p className="text-sm md:text-lg text-white/75 leading-relaxed max-w-2xl font-light">
+            <p className="mt-4 max-w-2xl text-[1.05rem] leading-[1.75] text-[#334155] md:text-[1.15rem]">
               {post.excerpt}
             </p>
           </div>
         </div>
-
-        <div className="absolute bottom-0 left-0 right-0">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 60" className="w-full h-auto text-slate-50 fill-current">
-            <path d="M0,48L60,44C120,40,240,32,360,32C480,32,600,40,720,42C840,44,960,40,1080,36C1200,32,1320,28,1380,26L1440,24L1440,60L0,60Z" />
-          </svg>
-        </div>
-      </div>
+      </section>
 
       <main className="container px-4 sm:px-6 py-10 md:py-16">
         <div className="max-w-3xl mx-auto">

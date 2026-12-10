@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
+import { PageHero } from "@/components/inner/Inner";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingButtons from "@/components/FloatingButtons";
@@ -62,38 +63,12 @@ const BlogPage = () => {
 
       <Navbar />
 
-      {/* ── Hero ── */}
-      <div className="relative bg-primary-dark pt-24 pb-24 md:pt-28 md:pb-28 overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          <div className="absolute top-0 right-0 w-64 h-64 md:w-[500px] md:h-[500px] bg-primary/20 rounded-full blur-[80px] md:blur-[100px] -translate-y-1/2 translate-x-1/3" />
-          <div className="absolute bottom-0 left-0 w-72 h-72 md:w-[600px] md:h-[600px] bg-accent/10 rounded-full blur-[80px] md:blur-[120px] translate-y-1/3 -translate-x-1/3" />
-        </div>
-
-        <div className="container px-4 sm:px-6 relative z-10">
-          <BreadcrumbNav
-            items={[{ label: "ראשי", href: "/" }, { label: "בלוג" }]}
-            className="mb-6 md:mb-8 [filter:brightness(0)_invert(1)] opacity-80"
-          />
-          <div className="max-w-3xl">
-
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white leading-tight mb-4 md:mb-6">
-              הבלוג של
-              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-accent to-orange-400">
-                ואקנין אינסטלציה
-              </span>
-            </h1>
-            <p className="text-base md:text-lg lg:text-xl text-white/80 leading-relaxed max-w-2xl font-light">
-              מאמרים מקצועיים, טיפים חוסכי כסף ומדריכים פרקטיים — כתובים בשפה פשוטה, ישר משולחן האינסטלטורים שלנו.
-            </p>
-          </div>
-        </div>
-
-        <div className="absolute bottom-0 left-0 right-0">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 80" className="w-full h-auto fill-slate-50">
-            <path d="M0,64L48,58.7C96,53,192,43,288,42.7C384,43,480,53,576,56C672,59,768,53,864,48C960,43,1056,37,1152,34.7L1248,32L1440,32L1440,80L0,80Z" />
-          </svg>
-        </div>
-      </div>
+      <PageHero
+        crumbs={[{ label: "ראשי", href: "/" }, { label: "בלוג" }]}
+        title={<>הבלוג של<span className="hl">ואקנין אינסטלציה</span></>}
+        intro="מאמרים מקצועיים, טיפים חוסכי כסף ומדריכים פרקטיים — כתובים בשפה פשוטה, ישר משולחן האינסטלטורים שלנו."
+        bottom="#F8FAFC"
+      />
 
       <main className="container px-4 sm:px-6 py-10 md:py-16 max-w-5xl mx-auto">
 

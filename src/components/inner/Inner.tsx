@@ -129,3 +129,39 @@ export const Faq = ({ items }: { items: { question: string; answer: string }[] }
     ))}
   </div>
 );
+
+/** Generic light hero for listing / content pages. Title is passed as nodes so
+    existing highlighted spans keep their text; `accent` styles those spans. */
+export const PageHero = ({
+  crumbs,
+  title,
+  intro,
+  children,
+  bottom = "#fff",
+  center = false,
+  eyebrow,
+}: {
+  eyebrow?: ReactNode;
+  crumbs?: { label: string; href?: string }[];
+  title: ReactNode;
+  intro?: ReactNode;
+  children?: ReactNode;
+  bottom?: string;
+  center?: boolean;
+}) => (
+  <section className="relative overflow-hidden" style={{ background: `linear-gradient(180deg,#E6ECF2 0%,#EFF3F7 55%,${bottom} 100%)` }}>
+    <div aria-hidden="true" className="pointer-events-none absolute -left-40 -top-40 h-[520px] w-[520px] rounded-full bg-[radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,0))]" />
+    <div aria-hidden="true" className="pointer-events-none absolute -right-24 top-10 h-[360px] w-[360px] rounded-full bg-[radial-gradient(closest-side,rgba(14,116,144,.10),rgba(14,116,144,0))]" />
+    <div className={`relative mx-auto max-w-[1240px] px-5 pb-14 pt-8 md:px-7 md:pb-20 md:pt-12 ${center ? "text-center" : ""}`}>
+      {crumbs && <BreadcrumbNav items={crumbs} light className={center ? "[&_ol]:justify-center" : ""} />}
+      <div className={`max-w-[820px] ${center ? "mx-auto" : ""}`}>
+        {eyebrow}
+        <h1 className="font-heading text-[clamp(2.1rem,4.6vw,4rem)] font-black leading-[1.05] tracking-[-0.02em] text-ink [&_.hl]:mt-1 [&_.hl]:block [&_.hl]:text-copper">
+          {title}
+        </h1>
+        {intro && <p className={`mt-5 max-w-[62ch] text-[1.06rem] leading-[1.75] text-[#334155] md:text-[1.18rem] ${center ? "mx-auto" : ""}`}>{intro}</p>}
+        {children}
+      </div>
+    </div>
+  </section>
+);

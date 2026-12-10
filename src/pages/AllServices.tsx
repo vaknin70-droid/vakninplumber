@@ -1,3 +1,4 @@
+import { PageHero } from "@/components/inner/Inner";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ServicesSection from "@/components/ServicesSection";
@@ -44,16 +45,12 @@ const AllServices = () => {
 
       <Navbar />
 
-      <main className="py-14 md:py-24">
-        <div className="container px-4 sm:px-6 mb-10 md:mb-16">
-          <div className="mx-auto max-w-3xl text-center">
-            <h1 className="mb-4 md:mb-5 font-heading text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold">מגוון שירותי האינסטלציה שלנו</h1>
-            <p className="text-base md:text-xl text-muted-foreground">
-              אנו מספקים פתרונות מקצועיים לכל בעיית אינסטלציה, החל מתיקונים קלים ועד לפרויקטים
-              מורכבים עם ציוד מתקדם וסטנדרט עבודה גבוה.
-            </p>
-          </div>
-        </div>
+      <main className="pb-14 md:pb-24">
+        <PageHero
+          center
+          title="מגוון שירותי האינסטלציה שלנו"
+          intro="אנו מספקים פתרונות מקצועיים לכל בעיית אינסטלציה, החל מתיקונים קלים ועד לפרויקטים מורכבים עם ציוד מתקדם וסטנדרט עבודה גבוה."
+        />
 
         <ServicesSection showAll />
       </main>
