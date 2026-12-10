@@ -6,6 +6,7 @@ import groheLogo from "@/assets/brands/grohe.png";
 import hansgroheLogo from "@/assets/brands/hansgrohe.svg";
 import ridgidLogo from "@/assets/brands/ridgid.png";
 import rothenbergerLogo from "@/assets/brands/rotenberger.png";
+import SectionHead from "@/components/brand/SectionHead";
 
 const brands = [
   { name: "Geberit", logo: geberitLogo },
@@ -18,34 +19,42 @@ const brands = [
   { name: "Grohe", logo: groheLogo },
 ] as const;
 
+/** Materials as a specification sheet: logos in a ruled table, monochrome until hovered. */
 const LeadingBrandsSection = () => {
   return (
-    <section className="bg-[#f8fafc] py-20 px-4 md:px-[336px]" id="brands">
-      <div className="bg-[#0f2757] rounded-[40px] p-12 flex flex-col gap-6 items-center shadow-[0_25px_50px_-12px_rgba(0,0,0,0.25)] max-w-[1248px] mx-auto transition-transform hover:scale-[1.01]">
-        <h2 className="font-heading font-black text-3xl md:text-[48px] leading-[52px] tracking-[-0.96px] text-white text-center">
-          איכות מתחילה בבחירת
-          <span className="block text-[#ee4b2b]">החומרים והציוד</span>
-        </h2>
-        <p className="text-xl leading-[28px] text-white/70 text-center max-w-2xl">
-          אנחנו בוחרים רק את המותגים שעוברים את מבחן השטח שלנו,
-          <br className="hidden md:block" />
-          כדי להבטיח לכם שקט נפשי לשנים קדימה.
-        </p>
-        
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 w-full pt-2">
+    <section className="relative bg-paper py-[clamp(4rem,9vw,8rem)]" id="brands">
+      <div className="mx-auto grid max-w-[1280px] items-center gap-12 px-5 md:px-6 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <SectionHead
+            index="03"
+            title={
+              <>
+                איכות מתחילה בבחירת
+                <span className="block">החומרים והציוד</span>
+              </>
+            }
+            lead={
+              <p>
+                אנחנו בוחרים רק את המותגים שעוברים את מבחן השטח שלנו,
+                <br className="hidden md:block" />
+                כדי להבטיח לכם שקט נפשי לשנים קדימה.
+              </p>
+            }
+          />
+        </div>
+
+        <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-[14px] border border-[rgba(11,31,58,.14)] bg-[rgba(11,31,58,.14)] sm:grid-cols-4 lg:col-span-7">
           {brands.map((brand) => (
-            <div
-              key={brand.name}
-              className="bg-white border border-white/15 rounded-2xl h-24 flex items-center justify-center p-4 shadow-sm overflow-hidden"
-            >
+            <li key={brand.name} className="brand-cell group grid h-28 place-items-center bg-white p-5 md:h-32">
               <img
                 src={brand.logo.src || brand.logo}
                 alt={brand.name}
-                className="max-h-16 max-w-[150px] object-contain"
+                loading="lazy"
+                className={`max-h-14 max-w-[150px] object-contain grayscale contrast-125 transition duration-300 group-hover:grayscale-0 ${brand.name === "Geberit" || brand.name === "Rothenberger" ? "scale-[2.2]" : ""}`}
               />
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

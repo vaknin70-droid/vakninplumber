@@ -4,12 +4,9 @@ const FloatingButtons = () => {
   return (
     <>
       {/* סרגל שיחה נייד */}
-      <div className="fixed bottom-0 left-0 right-0 z-50 md:hidden bg-primary-dark p-3 flex gap-2">
-        <a
-          href="tel:+972528126653"
-          className="flex-1 flex items-center justify-center gap-2 bg-[#cc3c1a] text-white font-bold py-3 rounded-lg text-sm"
-        >
-          <Phone className="w-4 h-4" />
+      <div className="safe-bottom fixed bottom-0 left-0 right-0 z-50 flex gap-2 border-t border-[rgba(11,31,58,.12)] bg-white/95 px-3 pt-3 backdrop-blur md:hidden">
+        <a href="tel:+972528126653" className="btn btn-call flex-1 !min-h-[52px]">
+          <Phone className="h-5 w-5" aria-hidden="true" />
           התקשרו עכשיו
         </a>
         <a
@@ -17,9 +14,9 @@ const FloatingButtons = () => {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="שלחו הודעה בוואטסאפ"
-          className="flex items-center justify-center gap-2 bg-[#25D366] text-accent-foreground font-bold py-3 px-5 rounded-lg text-sm"
+          className="btn btn-wa !min-h-[52px] !px-5"
         >
-          <MessageCircle className="w-4 h-4" />
+          <MessageCircle className="h-6 w-6" aria-hidden="true" />
         </a>
       </div>
 
@@ -28,10 +25,10 @@ const FloatingButtons = () => {
         href="https://wa.me/972528126653"
         target="_blank"
         rel="noopener noreferrer"
-        className="hidden md:flex fixed bottom-6 left-6 z-50 w-14 h-14 bg-[#25D366] rounded-full items-center justify-center shadow-lg hover:scale-110 transition-transform"
+        className="fixed bottom-6 left-6 z-50 hidden h-14 w-14 items-center justify-center rounded-full bg-whatsapp text-ink shadow-draft transition-transform hover:scale-105 md:flex"
         aria-label="שלחו הודעה בוואטסאפ"
       >
-        <MessageCircle className="w-7 h-7 text-accent-foreground" />
+        <MessageCircle className="h-7 w-7" aria-hidden="true" />
       </a>
     </>
   );

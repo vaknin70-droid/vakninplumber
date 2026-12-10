@@ -50,7 +50,7 @@ const AllTools = () => {
           {/* Bottom curve */}
           <div className="absolute bottom-0 left-0 w-full overflow-hidden leading-none z-20">
             <svg className="relative block w-[calc(100%+1.3px)] h-[80px] md:h-[120px]" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
-              <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C59.71,118.08,130.83,121.3,201.27,112.5,242.06,107.56,282.72,83.05,321.39,56.44Z" className="fill-[#f8fafc]"></path>
+              <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C59.71,118.08,130.83,121.3,201.27,112.5,242.06,107.56,282.72,83.05,321.39,56.44Z" className="fill-[#F5F1EA]"></path>
             </svg>
           </div>
         </section>

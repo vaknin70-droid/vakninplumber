@@ -1,8 +1,9 @@
-import { Star, Quote } from "lucide-react";
+import { Star } from "lucide-react";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
+import SectionHead from "@/components/brand/SectionHead";
 
-const GoogleLogo = () => (
-  <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none">
+const GoogleLogo = ({ className = "w-5 h-5" }: { className?: string }) => (
+  <svg viewBox="0 0 24 24" className={className} fill="none" aria-hidden="true">
     <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
     <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
     <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/>
@@ -31,101 +32,66 @@ const reviews = [
   },
 ];
 
+const Stars = () => (
+  <div className="flex gap-0.5" role="img" aria-label="5 מתוך 5 כוכבים">
+    {Array.from({ length: 5 }).map((_, j) => (
+      <Star key={j} className="h-4 w-4" style={{ color: "#E8A317", fill: "#E8A317" }} aria-hidden="true" />
+    ))}
+  </div>
+);
+
+const Author = ({ r }: { r: (typeof reviews)[number] }) => (
+  <figcaption className="flex items-center gap-3">
+    <span className="grid h-10 w-10 place-items-center rounded-full bg-ink font-heading text-[15px] font-bold text-white" aria-hidden="true">
+      {r.avatar}
+    </span>
+    <span className="font-heading text-[15px] font-bold text-ink">{r.name}</span>
+    <GoogleLogo className="mr-auto h-5 w-5 opacity-70" />
+  </figcaption>
+);
+
+/** Editorial testimonials: one pull-quote, two supporting notes. Real Google reviews only. */
 const ReviewsSection = () => {
   const ref = useScrollReveal(0.08);
+  const [lead, ...rest] = reviews;
 
   return (
-    <section
-      ref={ref as React.RefObject<HTMLElement>}
-      id="reviews"
-      className="relative py-20 md:py-28 px-6 md:px-8 overflow-hidden"
-      style={{
-        background: "linear-gradient(160deg, #f0f4fc 0%, #e8eef8 40%, #f1f5f9 100%)",
-      }}
-    >
-      {/* Decorative background blobs */}
-      <div
-        className="absolute top-[-80px] left-[-80px] w-[320px] h-[320px] rounded-full pointer-events-none"
-        style={{
-          background: "radial-gradient(circle, rgba(17,98,212,0.07) 0%, transparent 70%)",
-        }}
-      />
-      <div
-        className="absolute bottom-[-60px] right-[-60px] w-[260px] h-[260px] rounded-full pointer-events-none"
-        style={{
-          background: "radial-gradient(circle, rgba(238,75,43,0.06) 0%, transparent 70%)",
-        }}
-      />
-
-      <div className="max-w-[1100px] mx-auto flex flex-col gap-12 md:gap-16 items-center relative z-10">
-
-        <div className="text-center flex flex-col gap-3 items-center max-w-[600px]">
-          <div className="reveal reveal-fade stagger-1 section-divider mb-1" />
-          <h2 className="reveal reveal-up stagger-2 font-heading font-black text-3xl md:text-[42px] leading-tight tracking-[-0.84px] text-[#0f2757]">
-            מה הלקוחות אומרים
-          </h2>
-          <div className="reveal reveal-fade stagger-3 flex items-center justify-center gap-2">
-            <p className="text-[16px] md:text-[18px] leading-[28px] text-[#676f7e]">
-              המלצות אמיתיות מלקוחות מרוצים.
-            </p>
-            <div className="flex items-center gap-1.5 bg-[#FFF8E1] border border-[#FFC107]/30 rounded-full px-3 py-1 shrink-0">
-              <GoogleLogo />
-              <span className="text-xs font-bold text-[#B8860B]">4.9 בגוגל</span>
-            </div>
+    <section ref={ref as React.RefObject<HTMLElement>} id="reviews" className="relative bg-paper py-[clamp(4rem,9vw,8rem)]">
+      <div className="mx-auto flex max-w-[1280px] flex-col gap-12 px-5 md:px-6">
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <SectionHead
+            index="06"
+            title="מה הלקוחות אומרים"
+            lead={<p>המלצות אמיתיות מלקוחות מרוצים.</p>}
+          />
+          <div className="flex items-center gap-3 self-start rounded-md border border-[rgba(11,31,58,.14)] bg-white px-4 py-3 md:self-auto">
+            <GoogleLogo className="h-7 w-7" />
+            <span className="font-heading text-[1.25rem] font-black text-ink">4.9 בגוגל</span>
+            <Stars />
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 md:gap-6 w-full max-w-[1060px]">
-          {reviews.map((review, i) => (
-            <div
-              key={i}
-              className={`review-card reveal reveal-scale stagger-${i + 1} relative bg-white border border-[#e2e8f0] rounded-2xl p-6 md:p-8 flex flex-col gap-4 shadow-[0_4px_20px_0_rgba(15,39,87,0.07)] group`}
-            >
-              {/* Quote icon */}
-              <Quote
-                className="absolute left-5 top-5 w-10 h-10 transition-all duration-300 group-hover:scale-110"
-                style={{ color: "rgba(17,98,212,0.08)" }}
-              />
-
-              {/* Stars */}
-              <div className="flex gap-1">
-                {Array.from({ length: 5 }).map((_, j) => (
-                  <Star
-                    key={j}
-                    className="w-4 h-4 transition-transform duration-200"
-                    style={{
-                      color: "#ffc107",
-                      fill: "#ffc107",
-                      transitionDelay: `${j * 40}ms`,
-                    }}
-                  />
-                ))}
-              </div>
-
-              <p className="text-[14px] md:text-[15px] leading-[24px] text-[#1f242e]/80 text-right flex-1">
-                "{review.text}"
-              </p>
-
-              {/* Separator */}
-              <div className="h-px bg-[#e2e8f0]" />
-
-              {/* Avatar + name + Google logo */}
-              <div className="flex gap-3 items-center justify-start">
-                <div
-                  className="w-10 h-10 rounded-full flex items-center justify-center font-bold text-[15px] text-white shrink-0 shadow-[0_4px_12px_rgba(17,98,212,0.3)] transition-transform duration-300 group-hover:scale-110"
-                  style={{ background: "linear-gradient(135deg, #1162d4, #3b82f6)" }}
-                >
-                  {review.avatar}
-                </div>
-                <span className="font-heading font-bold text-[14px] text-[#0f2757] flex-1">
-                  {review.name}
-                </span>
-                <div className="opacity-50">
-                  <GoogleLogo />
-                </div>
-              </div>
+        <div className="grid gap-5 lg:grid-cols-12">
+          <figure className="reveal reveal-up relative m-0 flex flex-col justify-between gap-8 rounded-[14px] bg-white p-8 md:p-12 lg:col-span-7">
+            <span aria-hidden="true" className="pointer-events-none absolute -top-6 right-8 font-heading text-[8rem] leading-none text-copper">״</span>
+            <div className="flex flex-col gap-5 pt-6">
+              <Stars />
+              <blockquote className="m-0 font-heading text-[1.4rem] font-bold leading-[1.45] text-ink md:text-[1.75rem]">
+                "{lead.text}"
+              </blockquote>
             </div>
-          ))}
+            <Author r={lead} />
+          </figure>
+
+          <div className="grid gap-5 lg:col-span-5">
+            {rest.map((review, i) => (
+              <figure key={i} className={`reveal reveal-up stagger-${i + 2} m-0 flex flex-col gap-5 rounded-[14px] border border-[rgba(11,31,58,.12)] bg-white/70 p-7`}>
+                <Stars />
+                <blockquote className="m-0 text-[1.0625rem] leading-[1.7] text-[#1F2937]">"{review.text}"</blockquote>
+                <Author r={review} />
+              </figure>
+            ))}
+          </div>
         </div>
       </div>
     </section>

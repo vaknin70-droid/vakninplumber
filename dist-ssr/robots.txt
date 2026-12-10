@@ -1,0 +1,34 @@
+# ====================================================
+# robots.txt — ואקנין אינסטלציה
+# https://www.vakninplumber.co.il
+# ====================================================
+
+# --- בוטים ראשיים ---
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
+# --- כל שאר הבוטים ---
+User-agent: *
+Allow: /
+
+# דפים אינטראקטיביים — אין צורך באינדוקס
+Disallow: /tools/diagnosis
+Disallow: /tools/emergency-checker
+Disallow: /tools/photo-upload
+
+# דפים פנימיים / תשתית
+Disallow: /api/
+Disallow: /_astro/
+Disallow: /dist/
+
+# ====================================================
+Sitemap: https://www.vakninplumber.co.il/sitemap.xml

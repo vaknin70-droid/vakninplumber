@@ -62,7 +62,7 @@ const TechnologyPage = () => {
       <Navbar />
       <main>
         {/* Hero */}
-        <section className="relative overflow-hidden bg-gradient-to-br from-[#0f2757] via-[#0f2757] to-[#1162d4]">
+        <section className="relative overflow-hidden bg-gradient-to-br from-[#0B1F3A] via-[#0B1F3A] to-[#0E7490]">
           <div className="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-white/5 blur-3xl" />
           <div className="absolute -bottom-24 -right-24 w-80 h-80 rounded-full bg-white/5 blur-3xl" />
           <div className="container relative z-10 px-4 sm:px-6 py-12 md:py-16 lg:py-20">

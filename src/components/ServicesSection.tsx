@@ -1,17 +1,8 @@
-const Link = ({ to, children, ...props }: any) => <a href={to} {...props}>{children}</a>;
-import { ArrowLeft, ChevronLeft } from "lucide-react";
-import repairIcon from "@/assets/icons/repair.webp";
-import cameraIcon from "@/assets/icons/camera.webp";
-import drainIcon from "@/assets/icons/drain.webp";
-import tapIcon from "@/assets/icons/tap.webp";
-import toiletIcon from "@/assets/icons/toilet.webp";
-import dodIcon from "@/assets/icons/dod.webp";
-import kitchenIcon from "@/assets/icons/kitchen.png";
-import piperepairIcon from "@/assets/icons/piperepair.webp";
-import bathIcon from "@/assets/icons/bath.webp";
-import servicesBg from "@/assets/pipeSection2.webp";
+import { ArrowLeft } from "lucide-react";
 import { servicePages } from "@/data/services";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
+import ServiceIcon from "@/components/brand/ServiceIcon";
+import SectionHead from "@/components/brand/SectionHead";
 
 const topServiceSlugs = ["pipe-repair", "sewer-camera-inspection", "drain-cleaning"];
 
@@ -19,90 +10,93 @@ interface ServicesSectionProps {
   showAll?: boolean;
 }
 
-const ServicesSection = ({ showAll = false }: ServicesSectionProps) => {
-  const displayServices = showAll 
-    ? servicePages 
-    : servicePages.filter(s => topServiceSlugs.includes(s.slug));
+const firstSentence = (s: string) => s.split(".")[0] + ".";
 
+/**
+ * Services as a "manifold": one header pipe feeding a numbered schedule of services.
+ * Hovering/focusing a row opens its branch and water runs down into it.
+ */
+const ServicesSection = ({ showAll = false }: ServicesSectionProps) => {
   const ref = useScrollReveal();
 
-  // Map slugs to specific icons from the assets
-  const serviceIcons: Record<string, string> = {
-    "pipe-repair": repairIcon,
-    "sewer-camera-inspection": cameraIcon,
-    "drain-cleaning": drainIcon,
-    "faucet-installation": tapIcon,
-    "toilet-repair": toiletIcon,
-    "water-heater-service": dodIcon,
-    "kitchen-plumbing-service": kitchenIcon,
-    "sewer-repair": piperepairIcon,
-    "bathroom-plumbing-service": bathIcon
-  };
+  const displayServices = showAll
+    ? servicePages
+    : servicePages.filter((s) => topServiceSlugs.includes(s.slug));
+
+  if (showAll) {
+    // Full index (/services): a parts-list grid, numbered like a drawing schedule
+    return (
+      <section ref={ref as React.RefObject<HTMLElement>} id="services" className="py-6">
+        <ol className="grid grid-cols-1 border-t border-[rgba(11,31,58,.14)] sm:grid-cols-2 lg:grid-cols-3">
+          {displayServices.map((service, idx) => (
+            <li key={service.slug} className="border-b border-[rgba(11,31,58,.14)] sm:[&:nth-child(odd)]:border-l lg:[&:nth-child(odd)]:border-l-0 lg:[&:not(:nth-child(3n))]:border-l">
+              <a
+                href={`/services/${service.slug}`}
+                className="svc-cell group flex h-full flex-col gap-4 p-6 no-underline transition-colors duration-300 hover:bg-paper md:p-8"
+              >
+                <div className="flex items-start justify-between">
+                  <ServiceIcon slug={service.slug} className="h-14 w-14 text-ink" />
+                  <span className="text-[13px] font-bold tabular-nums tracking-[.14em] text-steel" aria-hidden="true">
+                    {String(idx + 1).padStart(2, "0")}
+                  </span>
+                </div>
+                <h3 className="font-heading text-[1.5rem] font-black leading-tight text-ink">{service.name}</h3>
+                <p className="line-clamp-3 text-[15.5px] leading-[1.65] text-steel">{firstSentence(service.intro)}</p>
+                <span className="flow-link mt-auto self-start">
+                  <span>למידע נוסף</span>
+                  <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" aria-hidden="true" />
+                </span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </section>
+    );
+  }
 
   return (
-    <section 
+    <section
       ref={ref as React.RefObject<HTMLElement>}
-      id="services" 
-      className={`${showAll ? 'py-8' : 'py-16 md:py-24'} flex flex-col items-center gap-6 bg-cover bg-center`}
-      style={{ backgroundImage: `url(${servicesBg.src || servicesBg})` }}
+      id="services"
+      className="relative bg-white py-[clamp(4rem,9vw,8rem)]"
     >
-      {!showAll && (
-        <div className="w-full max-w-[1280px] px-6 py-6 md:py-[35px] flex flex-col items-center">
-          <h2 className="reveal reveal-up font-heading font-black text-3xl md:text-[60px] leading-none tracking-[-1.2px] text-[#0f2757] text-center">
-            השירותים שלנו
-          </h2>
-          <div className="h-8 md:h-[60px] w-full" />
+      <div className="mx-auto grid max-w-[1280px] gap-12 px-5 md:px-6 lg:grid-cols-12 lg:gap-10">
+        <div className="lg:col-span-4 lg:sticky lg:top-28 lg:self-start">
+          <SectionHead index="01" title="השירותים שלנו" />
+          <a href="/services" className="flow-link mt-8 text-[1.0625rem]">
+            <span>לכל שירותי האינסטלציה שלנו</span>
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          </a>
         </div>
-      )}
 
-      <div className={`grid grid-cols-1 ${showAll ? 'sm:grid-cols-2 lg:grid-cols-3' : 'md:grid-cols-3'} gap-6 md:gap-[50px] w-full max-w-[1314px] px-6 md:px-0 md:max-w-[calc(100%-48px)] items-stretch`}>
-        {displayServices.map((service, idx) => (
-          <div
-            key={service.slug}
-            className={`touch-card reveal reveal-scale stagger-${Math.min(idx + 1, 6)} group relative overflow-hidden backdrop-blur-[12px] bg-white/60 border border-white/40 rounded-[24px] md:rounded-[32px] p-5 md:p-7 flex flex-col gap-3 md:gap-4 items-center shadow-[0_25px_50px_-12px_rgba(0,0,0,0.25)] transition-all duration-500 hover:-translate-y-3 hover:bg-white/85 hover:shadow-[0_45px_90px_-20px_rgba(15,39,87,0.35)]`}
-          >
-            <div className="absolute inset-0 rounded-[24px] md:rounded-[32px] bg-gradient-to-br from-white/20 to-transparent opacity-50 pointer-events-none group-hover:opacity-70 transition-opacity duration-500" />
-
-            <div className="w-24 h-24 md:w-28 md:h-28 flex items-center justify-center shrink-0 relative overflow-hidden transform transition-transform duration-500 group-hover:rotate-6 group-hover:scale-110">
-              {serviceIcons[service.slug] ? (
-                <img
-                  src={serviceIcons[service.slug].src || serviceIcons[service.slug]}
-                  alt={service.name}
-                  className={`w-full h-full object-contain transition-transform duration-500${service.slug === 'kitchen-plumbing-service' ? ' scale-[1.5]' : service.slug === 'bathroom-plumbing-service' ? ' scale-[1.3]' : ''}`}
-                />
-              ) : (
-                <div className="text-5xl md:text-6xl filter drop-shadow-sm">{service.icon}</div>
-              )}
-            </div>
-
-            <h3 className="font-heading font-black text-xl md:text-[24px] leading-tight tracking-[-0.5px] text-[#0f2757] text-center">
-              {service.name}
-            </h3>
-
-            <p className="text-[14px] md:text-[15px] leading-[22px] text-[#334155] text-center line-clamp-3">
-              {service.intro.split('.')[0] + '.'}
-            </p>
-
-            <Link
-              to={`/services/${service.slug}`}
-              className="mt-auto w-full bg-gradient-to-l from-[#ee4b2b] to-[#ff7a47] rounded-xl shadow-[0_10px_30px_0_rgba(255,91,43,0.35)] py-3 px-4 flex gap-2 items-center justify-center no-underline hover:scale-[1.02] active:scale-95 transition-all"
-            >
-              <ArrowLeft className="w-4 h-4 md:w-5 md:h-5 text-white transition-transform group-hover:-translate-x-1" />
-              <span className="font-heading text-[15px] md:text-[17px] font-extrabold text-white whitespace-nowrap">למידע נוסף</span>
-            </Link>
-          </div>
-        ))}
+        <div className="relative lg:col-span-8">
+          {/* header pipe */}
+          <div aria-hidden="true" className="manifold-header" />
+          <ol className="flex flex-col">
+            {displayServices.map((service, idx) => (
+              <li key={service.slug} className={`reveal reveal-up stagger-${idx + 1}`}>
+                <a href={`/services/${service.slug}`} className="svc-row group no-underline">
+                  <span aria-hidden="true" className="svc-branch"><span /></span>
+                  <span className="text-[13px] font-bold tabular-nums tracking-[.14em] text-steel pt-2" aria-hidden="true">
+                    {String(idx + 1).padStart(2, "0")}
+                  </span>
+                  <span className="grid h-16 w-16 shrink-0 place-items-center rounded-md border border-[rgba(11,31,58,.14)] bg-paper text-ink transition-colors duration-300 group-hover:bg-white">
+                    <ServiceIcon slug={service.slug} className="h-11 w-11" />
+                  </span>
+                  <span className="flex min-w-0 flex-1 flex-col gap-2 max-sm:basis-full">
+                    <h3 className="font-heading text-[1.6rem] font-black leading-tight text-ink md:text-[2rem]">{service.name}</h3>
+                    <p className="text-[15.5px] leading-[1.65] text-steel md:text-[1.0625rem]">{firstSentence(service.intro)}</p>
+                    <span className="flow-link mt-1 self-start text-[15px]">
+                      <span>למידע נוסף</span>
+                      <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" aria-hidden="true" />
+                    </span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
-
-      {!showAll && (
-        <Link
-          to="/services"
-          className="mt-4 md:mt-6 flex items-center gap-3 px-8 md:px-10 py-3 md:py-[14px] pb-4 md:pb-[22px] bg-white/80 backdrop-blur-[4px] border-2 border-[#1162d4]/20 rounded-full shadow-[0_8px_30px_0_rgba(3,105,161,0.14)] text-lg md:text-xl font-bold text-[#1162d4] no-underline whitespace-nowrap transition-all hover:bg-white"
-        >
-          <ChevronLeft className="w-5 h-5 md:w-6 md:h-6" />
-          <span>לכל שירותי האינסטלציה שלנו</span>
-        </Link>
-      )}
     </section>
   );
 };

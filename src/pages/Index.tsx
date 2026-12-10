@@ -12,6 +12,7 @@ import BlogSection from "@/components/BlogSection";
 import Footer from "@/components/Footer";
 import FloatingButtons from "@/components/FloatingButtons";
 import AccessibilityWidget from "@/components/AccessibilityWidget";
+import PipeRail from "@/components/brand/PipeRail";
 
 const organizationSchema = {
   "@context": "https://schema.org",
@@ -153,7 +154,8 @@ const Index = () => {
         <script type="application/ld+json">{JSON.stringify(websiteSchema)}</script>
       </Helmet>
       <Navbar />
-      <main>
+      <main className="relative">
+        <PipeRail />
         <HeroSection />
         <ServicesSection />
         <WhyChooseUs />

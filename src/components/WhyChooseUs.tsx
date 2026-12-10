@@ -1,5 +1,5 @@
-import checkIcon from "@/assets/check.webp";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
+import SectionHead from "@/components/brand/SectionHead";
 
 const benefits = [
   { title: "אחריות מלאה", description: "עבודה איכותית עם חומרים מהמותגים המובילים." },
@@ -9,64 +9,54 @@ const benefits = [
   { title: "ניסיון מוכח", description: "שנים של עבודת שטח, פתרונות מורכבים ולקוחות חוזרים." },
 ];
 
+/**
+ * "Pressure line": a pipe crossing five valves. When the section enters view
+ * water runs through the line and each valve opens in turn.
+ */
 const WhyChooseUs = () => {
-  const ref = useScrollReveal();
+  const ref = useScrollReveal(0.2);
 
   return (
     <section
       ref={ref as React.RefObject<HTMLElement>}
       id="why-us"
-      className="relative bg-white py-16 md:py-28 px-6 md:px-16 lg:px-[320px] flex flex-col gap-12 md:gap-[72px] items-center overflow-hidden"
+      className="on-dark relative overflow-hidden bg-ink py-[clamp(4rem,9vw,8rem)] text-white"
     >
-      {/* Subtle background decoration */}
-      <div
-        className="absolute top-0 left-0 right-0 h-1 pointer-events-none"
-        style={{ background: "linear-gradient(90deg, transparent, rgba(17,98,212,0.15), transparent)" }}
-      />
+      <div aria-hidden="true" className="bp-grid-dark absolute inset-0 opacity-60" />
+      <div className="relative mx-auto flex max-w-[1280px] flex-col gap-14 px-5 md:px-6">
+        <SectionHead
+          index="02"
+          title={<span className="text-white">למה לקוחות מרגישים בטוחים לבחור בנו</span>}
+          lead={<p className="text-white/75">כי אינסטלציה טובה היא לא רק לפתור תקלה, אלא לתת שירות מדויק, נקי ואמין מהשיחה הראשונה.</p>}
+        />
 
-      <div className="text-center flex flex-col gap-4 items-center max-w-[700px]">
-        <div className="reveal reveal-fade stagger-1 section-divider mb-1" />
-        <h2 className="reveal reveal-up stagger-2 font-heading font-black text-2xl md:text-[40px] leading-tight tracking-[-0.8px] text-[#0f2757]">
-          למה לקוחות מרגישים בטוחים לבחור בנו
-        </h2>
-        <p className="reveal reveal-fade stagger-3 text-[16px] md:text-[18px] leading-[28px] text-[#676f7e]">
-          כי אינסטלציה טובה היא לא רק לפתור תקלה, אלא לתת שירות מדויק, נקי ואמין מהשיחה הראשונה.
-        </p>
-      </div>
-
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-6 md:gap-10 lg:gap-14 w-full max-w-[1100px]">
-        {benefits.map((b, idx) => (
-          <div
-            key={b.title}
-            className={`reveal reveal-scale stagger-${idx + 1} touch-card flex flex-col gap-4 items-center text-center group relative`}
-          >
-            {/* Hover background pill */}
-            <div className="absolute inset-[-12px] rounded-[24px] bg-[#f0f6ff] opacity-0 group-hover:opacity-100 transition-opacity duration-400 pointer-events-none" />
-
-            <div className="relative w-[100px] h-[100px] md:w-[130px] md:h-[130px] flex items-center justify-center transition-transform duration-500 group-hover:scale-110 group-hover:-translate-y-1">
-              <img
-                src={checkIcon.src || checkIcon}
-                alt=""
-                className="w-full h-full object-contain drop-shadow-md"
-              />
-            </div>
-            <div className="relative flex flex-col gap-1 md:gap-2">
-              <h3 className="font-heading font-black text-base md:text-[18px] leading-[24px] tracking-[-0.32px] text-[#0f2757]">
-                {b.title}
-              </h3>
-              <p className="text-[13px] md:text-[14px] leading-[20px] text-[#676f7e] max-w-[200px]">
-                {b.description}
-              </p>
-            </div>
-          </div>
-        ))}
+        <div className="pressure-line reveal">
+          {/* the pipe (desktop: horizontal, mobile: vertical) */}
+          <div aria-hidden="true" className="pressure-line__pipe"><span /></div>
+          <ol className="relative grid grid-cols-1 md:grid-cols-5">
+            {benefits.map((b, idx) => (
+              <li key={b.title} className="pressure-line__item" style={{ ["--i" as string]: idx }}>
+                <span aria-hidden="true" className="valve">
+                  <svg viewBox="0 0 40 40" className="h-full w-full">
+                    <circle cx="20" cy="20" r="17" fill="#132C52" stroke="#E7A37A" strokeWidth="2" />
+                    <g className="valve__handle" stroke="#E7A37A" strokeWidth="3" strokeLinecap="round">
+                      <path d="M9 20h22" />
+                    </g>
+                    <circle cx="20" cy="20" r="3.5" fill="#E7A37A" />
+                  </svg>
+                </span>
+                <span className="text-[13px] font-bold tabular-nums tracking-[.14em] text-copper-light" aria-hidden="true">
+                  {String(idx + 1).padStart(2, "0")}
+                </span>
+                <h3 className="font-heading text-[1.35rem] font-black leading-tight text-white">{b.title}</h3>
+                <p className="text-[15px] leading-[1.65] text-white/70">{b.description}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
   );
 };
 
 export default WhyChooseUs;
-
-
-
-

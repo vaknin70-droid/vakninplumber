@@ -34,8 +34,8 @@ const WaterPipeScene = () => (
       <linearGradient id="wps-water" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%"   stopColor="#93C5FD" stopOpacity="0.52" />
         <stop offset="28%"  stopColor="#60A5FA" stopOpacity="0.60" />
-        <stop offset="62%"  stopColor="#3B82F6" stopOpacity="0.54" />
-        <stop offset="100%" stopColor="#1D4ED8" stopOpacity="0.44" />
+        <stop offset="62%"  stopColor="#0E7490" stopOpacity="0.54" />
+        <stop offset="100%" stopColor="#0E7490" stopOpacity="0.44" />
       </linearGradient>
 
       {/* Secondary depth layer */}

@@ -42,7 +42,7 @@ const BlogList = ({ posts, categories }: BlogListProps) => {
       {/* Featured Posts */}
       {activeCategory === "הכל" && featured.length > 0 && (
         <section className="mb-12 md:mb-16">
-          <h2 className="text-xl md:text-2xl font-black text-[#0f2757] mb-5 md:mb-8 text-right">מאמרים מומלצים</h2>
+          <h2 className="text-xl md:text-2xl font-black text-[#0B1F3A] mb-5 md:mb-8 text-right">מאמרים מומלצים</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
             {featured.map((post) => (
               <a
@@ -50,11 +50,11 @@ const BlogList = ({ posts, categories }: BlogListProps) => {
                 href={`/blog/${post.slug}`}
                 className="group relative bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 flex flex-col no-underline text-right"
               >
-                <div className="h-1.5 w-full bg-gradient-to-r from-[#1162d4] to-[#ee4b2b]" />
-                <div className="h-28 md:h-36 bg-gradient-to-br from-[#0f2757]/5 to-[#1162d4]/10 flex items-center justify-center relative overflow-hidden">
+                <div className="h-1.5 w-full bg-gradient-to-r from-[#0E7490] to-[#B4532A]" />
+                <div className="h-28 md:h-36 bg-gradient-to-br from-[#0B1F3A]/5 to-[#0E7490]/10 flex items-center justify-center relative overflow-hidden">
                   <div className="absolute inset-0 opacity-10">
-                    <div className="absolute top-4 right-4 w-20 h-20 rounded-full bg-[#1162d4]/30 blur-xl" />
-                    <div className="absolute bottom-4 left-4 w-14 h-14 rounded-full bg-[#ee4b2b]/30 blur-xl" />
+                    <div className="absolute top-4 right-4 w-20 h-20 rounded-full bg-[#0E7490]/30 blur-xl" />
+                    <div className="absolute bottom-4 left-4 w-14 h-14 rounded-full bg-[#B4532A]/30 blur-xl" />
                   </div>
                   <span className={`px-3 py-1.5 rounded-full text-xs md:text-sm font-bold z-10 ${getCategoryStyle(post.category)}`}>
                     {post.category}
@@ -69,13 +69,13 @@ const BlogList = ({ posts, categories }: BlogListProps) => {
                       {post.readTime} דקות קריאה
                     </span>
                   </div>
-                  <h3 className="font-heading font-bold text-base md:text-xl text-[#0f2757] group-hover:text-[#1162d4] transition-colors mb-2 md:mb-3 leading-snug">
+                  <h3 className="font-heading font-bold text-base md:text-xl text-[#0B1F3A] group-hover:text-[#0E7490] transition-colors mb-2 md:mb-3 leading-snug">
                     {post.title}
                   </h3>
                   <p className="text-slate-500 text-sm leading-relaxed flex-grow mb-4 line-clamp-2 md:line-clamp-3">
                     {post.excerpt}
                   </p>
-                  <div className="flex items-center text-[#1162d4] text-sm font-bold group-hover:text-[#ee4b2b] transition-colors mt-auto justify-end">
+                  <div className="flex items-center text-[#0E7490] text-sm font-bold group-hover:text-[#B4532A] transition-colors mt-auto justify-end">
                     <ArrowLeft className="w-4 h-4 ml-2 group-hover:-translate-x-1 transition-transform" />
                     קראו את המאמר
                   </div>
@@ -97,8 +97,8 @@ const BlogList = ({ posts, categories }: BlogListProps) => {
                 onClick={() => setActiveCategory(cat)}
                 className={`px-3 py-1.5 md:px-4 md:py-2 rounded-full text-xs md:text-sm font-semibold transition-all duration-200 border ${
                   activeCategory === cat
-                    ? "bg-[#1162d4] text-white border-[#1162d4] shadow-md"
-                    : "bg-white text-slate-600 border-slate-200 hover:border-[#1162d4]/30 hover:text-[#1162d4]"
+                    ? "bg-[#0E7490] text-white border-[#0E7490] shadow-md"
+                    : "bg-white text-slate-600 border-slate-200 hover:border-[#0E7490]/30 hover:text-[#0E7490]"
                 }`}
               >
                 {cat}
@@ -110,7 +110,7 @@ const BlogList = ({ posts, categories }: BlogListProps) => {
 
       {/* All Posts Grid */}
       <section className="mb-16 md:mb-20">
-        <h2 className="text-xl md:text-2xl font-black text-[#0f2757] mb-6 md:mb-8 text-right">
+        <h2 className="text-xl md:text-2xl font-black text-[#0B1F3A] mb-6 md:mb-8 text-right">
           {activeCategory === "הכל" ? "כל המאמרים" : `מאמרים בנושא: ${activeCategory}`}
         </h2>
 
@@ -127,7 +127,7 @@ const BlogList = ({ posts, categories }: BlogListProps) => {
                 href={`/blog/${post.slug}`}
                 className="group flex flex-col bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 no-underline text-right"
               >
-                <div className="h-1.5 w-full bg-gradient-to-r from-[#1162d4] to-[#ee4b2b] opacity-60 group-hover:opacity-100 transition-opacity" />
+                <div className="h-1.5 w-full bg-gradient-to-r from-[#0E7490] to-[#B4532A] opacity-60 group-hover:opacity-100 transition-opacity" />
                 <div className="p-4 md:p-6 flex flex-col flex-grow">
                   <div className="flex items-center justify-between mb-3 md:mb-4">
                     <span className={`px-2.5 py-1 rounded-full text-xs font-bold ${getCategoryStyle(post.category)}`}>
@@ -138,7 +138,7 @@ const BlogList = ({ posts, categories }: BlogListProps) => {
                       {post.readTime} דק'
                     </span>
                   </div>
-                  <h3 className="font-heading font-bold text-base md:text-lg text-[#0f2757] group-hover:text-[#1162d4] transition-colors mb-2 md:mb-3 line-clamp-2 leading-snug">
+                  <h3 className="font-heading font-bold text-base md:text-lg text-[#0B1F3A] group-hover:text-[#0E7490] transition-colors mb-2 md:mb-3 line-clamp-2 leading-snug">
                     {post.title}
                   </h3>
                   <p className="text-slate-500 text-sm line-clamp-2 md:line-clamp-3 mb-4 md:mb-5 flex-grow leading-relaxed">
@@ -146,7 +146,7 @@ const BlogList = ({ posts, categories }: BlogListProps) => {
                   </p>
                   <div className="flex items-center justify-between mt-auto pt-3 md:pt-4 border-t border-slate-100">
                     <span className="text-xs text-slate-400">{post.date}</span>
-                    <div className="flex items-center text-[#1162d4] text-sm font-bold group-hover:text-[#ee4b2b] transition-colors">
+                    <div className="flex items-center text-[#0E7490] text-sm font-bold group-hover:text-[#B4532A] transition-colors">
                       <ArrowLeft className="w-3.5 h-3.5 ml-1 group-hover:-translate-x-1 transition-transform" />
                       קראו עוד
                     </div>

@@ -1,96 +1,75 @@
-import { Link } from "react-router-dom";
 import { Clock, ArrowLeft, Calendar } from "lucide-react";
 import { getRecentPosts } from "@/data/blog";
+import SectionHead from "@/components/brand/SectionHead";
 
-const categoryColors: Record<string, { bg: string; text: string }> = {
-  "נזילות מים":    { bg: "#dbeafe", text: "#1d4ed8" },
-  "תחזוקה מונעת": { bg: "#dcfce7", text: "#15803d" },
-  "דוד שמש":       { bg: "#ffedd5", text: "#9a3412" },
-  "חירום":          { bg: "#fee2e2", text: "#b91c1c" },
-  "ניקוז":          { bg: "#cffafe", text: "#0e7490" },
-};
-const getCategoryStyle = (cat: string) =>
-  categoryColors[cat] || { bg: "#f1f5f9", text: "#475569" };
-
+/** Feature + list: one lead article with image, two as compact index entries. */
 const BlogSection = () => {
   const posts = getRecentPosts(3);
+  const [lead, ...rest] = posts;
+
+  const Meta = ({ p, light = false }: { p: (typeof posts)[number]; light?: boolean }) => (
+    <div className={`flex items-center gap-2 text-[13px] ${light ? "text-white/80" : "text-steel"}`}>
+      <span className={`rounded-full px-2.5 py-0.5 text-[12px] font-bold ${light ? "bg-white/15 text-white" : "bg-paper text-ink"}`}>{p.category}</span>
+      <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+      <span>{p.date}</span>
+      <span aria-hidden="true">·</span>
+      <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+      <span>{p.readTime} דק׳</span>
+    </div>
+  );
 
   return (
-    <section className="bg-[#f8fafc] py-20">
-      <div className="max-w-[1280px] mx-auto px-6 md:px-12 flex flex-col gap-12">
-
-        {/* Header */}
-        <div className="flex items-end justify-between">
-          <div className="flex flex-col gap-2 items-start">
-            <h2 className="font-heading font-black text-3xl md:text-[36px] leading-[40px] tracking-[-0.72px] text-[#0f2757]">
-              טיפים ועצות אינסטלציה
-            </h2>
-            <p className="text-[18px] text-[#64748b]">
-              מאמרים שימושיים לשמירה על מערכת האינסטלציה בבית.
-            </p>
-          </div>
-          <Link to="/blog" className="flex gap-2 items-center no-underline group shrink-0">
-            <div className="w-8 h-8 rounded-full bg-[#1162d4]/10 flex items-center justify-center transition-colors group-hover:bg-[#1162d4]/20">
-              <ArrowLeft className="w-4 h-4 text-[#1162d4]" />
-            </div>
-            <span className="text-sm font-semibold text-[#1162d4]">לכל המאמרים</span>
-          </Link>
+    <section className="bg-white py-[clamp(4rem,9vw,8rem)]">
+      <div className="mx-auto flex max-w-[1280px] flex-col gap-12 px-5 md:px-6">
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <SectionHead index="07" title="טיפים ועצות אינסטלציה" lead={<p>מאמרים שימושיים לשמירה על מערכת האינסטלציה בבית.</p>} />
+          <a href="/blog" className="flow-link shrink-0 self-start md:self-auto">
+            <span>לכל המאמרים</span>
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          </a>
         </div>
 
-        {/* Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {posts.map((post) => {
-            const catStyle = getCategoryStyle(post.category);
-            return (
-              <Link
-                key={post.slug}
-                to={`/blog/${post.slug}`}
-                className="bg-white border border-[#f1f5f9] rounded-2xl overflow-hidden shadow-sm no-underline transition-all duration-300 hover:shadow-[0_8px_24px_rgba(0,0,0,0.1)] hover:-translate-y-0.5 flex flex-col group"
-              >
-                {/* Image */}
-                <div className="relative h-[180px] overflow-hidden flex-shrink-0 bg-[#e2e8f0]">
-                  {post.image ? (
-                    <img
-                      src={post.image}
-                      alt={post.title}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      loading="lazy"
-                    />
-                  ) : (
-                    <div className="absolute inset-0 bg-gradient-to-br from-[#0f2757]/05 to-[#1162d4]/15" />
-                  )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
-                  <span
-                    className="absolute bottom-3 right-3 px-3 py-1 rounded-full text-xs font-bold shadow-sm"
-                    style={{ backgroundColor: catStyle.bg, color: catStyle.text }}
-                  >
-                    {post.category}
-                  </span>
-                </div>
+        <div className="grid gap-8 lg:grid-cols-12">
+          {lead && (
+            <a href={`/blog/${lead.slug}`} className="group relative flex min-h-[420px] flex-col justify-end overflow-hidden rounded-[14px] bg-ink no-underline lg:col-span-7">
+              {lead.image && (
+                <img src={lead.image} alt={lead.title} loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-80 transition-transform duration-700 group-hover:scale-[1.03]" />
+              )}
+              <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/60 to-transparent" />
+              <div className="relative flex flex-col gap-3 p-7 md:p-10">
+                <Meta p={lead} light />
+                <h3 className="font-heading text-[1.6rem] font-black leading-tight text-white md:text-[2.1rem]">{lead.title}</h3>
+                <p className="line-clamp-2 max-w-[60ch] text-[15.5px] leading-[1.65] text-white/80">{lead.excerpt}</p>
+                <span className="flow-link mt-1 self-start !text-white">
+                  <span>קראו עוד</span>
+                  <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                </span>
+              </div>
+            </a>
+          )}
 
-                {/* Content */}
-                <div className="p-5 flex flex-col gap-2 flex-1">
-                  <div className="flex gap-2 items-center text-[#475569] text-xs">
-                    <Calendar className="w-3.5 h-3.5" />
-                    <span>{post.date}</span>
-                    <span>·</span>
-                    <Clock className="w-3.5 h-3.5" />
-                    <span>{post.readTime} דק׳</span>
+          <ol className="flex flex-col lg:col-span-5">
+            {rest.map((post) => (
+              <li key={post.slug} className="border-b border-[rgba(11,31,58,.12)] first:border-t">
+                <a href={`/blog/${post.slug}`} className="group flex gap-5 py-6 no-underline">
+                  <div className="h-24 w-28 shrink-0 overflow-hidden rounded-md bg-paper md:h-28 md:w-36">
+                    {post.image && (
+                      <img src={post.image} alt={post.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                    )}
                   </div>
-                  <h3 className="font-heading font-bold text-[15px] leading-6 tracking-[-0.32px] text-[#0f2757]">
-                    {post.title}
-                  </h3>
-                  <p className="text-[13px] leading-5 text-[#64748b] line-clamp-2 flex-1">
-                    {post.excerpt}
-                  </p>
-                  <div className="flex gap-1.5 items-center text-[#1162d4] font-bold text-sm pt-2 border-t border-[#f1f5f9] mt-1">
-                    <ArrowLeft className="w-3.5 h-3.5" />
-                    <span>קראו עוד</span>
+                  <div className="flex min-w-0 flex-col gap-2">
+                    <Meta p={post} />
+                    <h3 className="font-heading text-[1.15rem] font-bold leading-snug text-ink group-hover:text-copper-deep">{post.title}</h3>
+                    <p className="line-clamp-2 text-[14.5px] leading-[1.6] text-steel">{post.excerpt}</p>
+                    <span className="flow-link self-start text-[14px]">
+                      <span>קראו עוד</span>
+                      <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                    </span>
                   </div>
-                </div>
-              </Link>
-            );
-          })}
+                </a>
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
     </section>
