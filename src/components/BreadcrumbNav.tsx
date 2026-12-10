@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 const Link = ({ to, href, children, ...props }: any) => <a href={to || href} {...props}>{children}</a>;
 import {
   Breadcrumb,
@@ -16,7 +17,11 @@ interface Crumb {
   href?: string;
 }
 
-const BreadcrumbNav = ({ items, className }: { items: Crumb[], className?: string }) => {
+const BreadcrumbNav = ({ items, className, light }: { items: Crumb[], className?: string, light?: boolean }) => {
+  // light = sits on a light background (ink text instead of white)
+  const t = light
+    ? { root: "mb-6 text-steel", item: "text-steel", sep: "text-steel-2", link: "text-steel hover:text-copper-deep transition-colors", page: "text-ink font-bold" }
+    : { root: "mb-6 text-white/90", item: "text-white/90", sep: "text-white/60", link: "text-white/90 hover:text-white transition-colors", page: "text-white font-bold" };
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -31,19 +36,21 @@ const BreadcrumbNav = ({ items, className }: { items: Crumb[], className?: strin
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <Breadcrumb className={cn("mb-6 text-white/90", className)}>
-        <BreadcrumbList className="justify-start text-white/90">
+      <Breadcrumb className={cn(t.root, className)}>
+        <BreadcrumbList className={`justify-start ${t.item}`}>
           {items.map((item, i) => (
-            <BreadcrumbItem key={i} className="text-white/90">
-              {i > 0 && <BreadcrumbSeparator className="text-white/60"><ChevronLeft /></BreadcrumbSeparator>}
+            <Fragment key={i}>
+            {i > 0 && <BreadcrumbSeparator className={t.sep}><ChevronLeft /></BreadcrumbSeparator>}
+            <BreadcrumbItem className={t.item}>
               {item.href ? (
-                <BreadcrumbLink asChild className="text-white/90 hover:text-white transition-colors">
+                <BreadcrumbLink asChild className={t.link}>
                   <Link href={item.href}>{item.label}</Link>
                 </BreadcrumbLink>
               ) : (
-                <BreadcrumbPage className="text-white font-bold">{item.label}</BreadcrumbPage>
+                <BreadcrumbPage className={t.page}>{item.label}</BreadcrumbPage>
               )}
             </BreadcrumbItem>
+            </Fragment>
           ))}
         </BreadcrumbList>
       </Breadcrumb>

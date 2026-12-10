@@ -1,8 +1,7 @@
 import { useParams, Link, Navigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
-import { Phone, MessageCircle, CheckCircle2, MapPin, Clock, Shield, ChevronDown } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { useState } from "react";
+import { Phone, MapPin, Clock, Shield } from "lucide-react";
+import { InnerHero, ContactAside, SectionTitle, CheckPanel, Faq } from "@/components/inner/Inner";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingButtons from "@/components/FloatingButtons";
@@ -24,7 +23,6 @@ const services = [
 const CityPage = () => {
   const { citySlug } = useParams<{ citySlug: string }>();
   const city = getCityBySlug(citySlug || "");
-  const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   if (!city) return <Navigate to="/" replace />;
 
@@ -76,92 +74,56 @@ const CityPage = () => {
         )}
       </Helmet>
       <Navbar />
-      <main>
-        {/* Hero */}
-        <section className="bg-primary/5 py-12 md:py-16">
-          <div className="container px-4 sm:px-6">
-            <div className="max-w-5xl mx-auto">
-              <BreadcrumbNav
-                items={[
-                  { label: "ראשי", href: "/" },
-                  { label: "אזורי שירות", href: "/#areas" },
-                  { label: city.name },
-                ]}
-              />
-              <h1 className="mb-3 md:mb-4 font-heading text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-foreground leading-tight">{city.h1}</h1>
-              <p className="mb-6 md:mb-8 max-w-2xl text-sm md:text-lg text-muted-foreground">{city.intro}</p>
-              <div className="flex flex-col gap-3 sm:flex-row">
-                <Button variant="hero" size="xl" asChild>
-                  <a href="tel:+972528126653">
-                    <Phone className="h-5 w-5" />
-                    התקשרו עכשיו
-                  </a>
-                </Button>
-                <Button variant="hero-outline" size="xl" className="border-accent text-accent hover:bg-accent/10" asChild>
-                  <a href="https://wa.me/972528126653" target="_blank" rel="noopener noreferrer">
-                    <MessageCircle className="h-5 w-5" />
-                    ווטסאפ
-                  </a>
-                </Button>
-              </div>
+      <main className="bg-white">
+        <InnerHero
+          crumbs={[
+            { label: "ראשי", href: "/" },
+            { label: "אזורי שירות", href: "/#areas" },
+            { label: city.name },
+          ]}
+          title={city.h1}
+          intro={city.intro}
+          waLabel="ווטסאפ"
+          visual={
+            <div className="relative mx-auto grid aspect-square w-full max-w-[340px] place-items-center">
+              <div aria-hidden="true" className="absolute inset-0 rounded-full bg-[radial-gradient(60%_60%_at_50%_45%,#fff_0%,#E3ECF2_70%,rgba(227,236,242,0)_100%)]" />
+              <div aria-hidden="true" className="absolute inset-[18%] rounded-full border-2 border-dashed border-water/25" />
+              <span className="relative grid h-28 w-28 place-items-center rounded-full bg-ink text-copper-light shadow-[0_30px_50px_-24px_rgba(11,31,58,.7)]">
+                <MapPin className="h-12 w-12" aria-hidden="true" />
+              </span>
             </div>
-          </div>
-        </section>
+          }
+        />
 
-        {/* All content in one centered container */}
-        <div className="container px-4 sm:px-6 py-10 md:py-16">
-          <div className="max-w-5xl mx-auto space-y-10 md:space-y-14">
-
+        <div className="mx-auto grid max-w-[1240px] gap-10 px-5 pb-20 md:px-7 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-14">
+          <div className="order-2 min-w-0 space-y-16 md:space-y-20 lg:order-1">
             {/* Emergency CTA */}
-            <section className="rounded-2xl border border-primary/15 bg-primary/5 p-6 md:p-8">
-              <h2 className="mb-2 font-heading text-xl md:text-2xl font-bold text-foreground">{city.emergencyH2}</h2>
-              <p className="mb-5 text-muted-foreground text-sm md:text-base">
-                הגעה מהירה לכל אזור ב{city.name}, אבחון מקצועי ופתרון מסודר עם ציוד מתקדם.
-              </p>
-              <Button variant="hero" size="xl" asChild>
-                <a href="tel:+972528126653">
-                  <Phone className="h-5 w-5" />
-                  דברו איתנו
-                </a>
-              </Button>
-            </section>
-
-            {/* Trust icons */}
-            <section className="grid grid-cols-1 gap-3 md:gap-4 md:grid-cols-3">
-              {[
-                { icon: Clock, title: "הגעה מהירה", desc: `מענה מהיר לכל מקום ב${city.name}` },
-                { icon: Shield, title: "אחריות על העבודה", desc: "ביטוח מלא ואחריות עד שנה" },
-                { icon: MapPin, title: "מכירים את האזור", desc: city.areaDescription },
-              ].map((item) => (
-                <div key={item.title} className="flex items-start gap-4 rounded-xl border border-border bg-card p-5 md:p-6">
-                  <item.icon className="h-7 w-7 flex-shrink-0 text-primary mt-0.5" />
-                  <div>
-                    <h3 className="font-heading font-bold text-foreground mb-1">{item.title}</h3>
-                    <p className="text-sm text-muted-foreground">{item.desc}</p>
-                  </div>
-                </div>
-              ))}
+            <section className="flex flex-col items-start gap-5 rounded-[24px] border border-copper/20 bg-[linear-gradient(135deg,#FBF4EE,#fff)] p-6 md:flex-row md:items-center md:justify-between md:p-8">
+              <div>
+                <h2 className="font-heading text-[clamp(1.35rem,2.2vw,1.8rem)] font-black leading-tight text-ink">{city.emergencyH2}</h2>
+                <p className="mt-2 text-[16px] text-[#475569]">
+                  הגעה מהירה לכל אזור ב{city.name}, אבחון מקצועי ופתרון מסודר עם ציוד מתקדם.
+                </p>
+              </div>
+              <a href="tel:+972528126653" className="btn btn-call shrink-0">
+                <Phone className="h-5 w-5" aria-hidden="true" />
+                דברו איתנו
+              </a>
             </section>
 
             {/* Services list */}
-            <section>
-              <h2 className="mb-5 md:mb-6 font-heading text-xl md:text-2xl font-bold text-foreground">שירותי אינסטלציה ב{city.name}</h2>
-              <div className="grid grid-cols-1 gap-2 md:gap-3 sm:grid-cols-2">
-                {services.map((s) => (
-                  <div key={s} className="flex items-center gap-3 rounded-lg bg-secondary p-4">
-                    <CheckCircle2 className="h-5 w-5 flex-shrink-0 text-primary" />
-                    <span className="font-medium text-foreground">{s}</span>
-                  </div>
-                ))}
-              </div>
+            <section aria-labelledby="svc-title">
+              <SectionTitle id="svc-title">שירותי אינסטלציה ב{city.name}</SectionTitle>
+              <CheckPanel items={services} />
             </section>
 
             {/* Neighborhoods */}
-            <section>
-              <h2 className="mb-4 md:mb-5 font-heading text-xl md:text-2xl font-bold text-foreground">שכונות שאנו משרתים ב{city.name}</h2>
-              <div className="flex flex-wrap gap-2 md:gap-3">
+            <section aria-labelledby="hood-title">
+              <SectionTitle id="hood-title">שכונות שאנו משרתים ב{city.name}</SectionTitle>
+              <div className="flex flex-wrap gap-2.5">
                 {(city.neighborhoods ?? []).map((n) => (
-                  <span key={n} className="rounded-full bg-primary/10 px-4 py-2 text-sm font-medium text-primary">
+                  <span key={n} className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(14,116,144,.18)] bg-[rgba(14,116,144,.06)] px-4 py-2 text-[15px] font-semibold text-water">
+                    <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
                     {n}
                   </span>
                 ))}
@@ -170,8 +132,8 @@ const CityPage = () => {
 
             {/* SEO content block */}
             {city.seoContent && (
-              <section className="rounded-2xl bg-secondary/50 p-6 md:p-8">
-                <p className="text-sm md:text-base text-muted-foreground leading-relaxed">{city.seoContent}</p>
+              <section className="border-r-4 border-copper pr-6">
+                <p className="text-[16.5px] leading-[1.85] text-[#334155]">{city.seoContent}</p>
               </section>
             )}
 
@@ -179,53 +141,37 @@ const CityPage = () => {
 
             {/* FAQ Section */}
             {city.faq && city.faq.length > 0 && (
-              <section>
-                <h2 className="mb-5 md:mb-6 font-heading text-xl md:text-2xl font-bold text-foreground">
-                  שאלות נפוצות — אינסטלטור ב{city.name}
-                </h2>
-                <div className="space-y-3">
-                  {city.faq.map((item, idx) => (
-                    <div
-                      key={idx}
-                      className="rounded-xl border border-border bg-card overflow-hidden"
-                    >
-                      <button
-                        onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
-                        className="w-full flex items-center justify-between gap-4 p-5 text-right font-medium text-foreground hover:bg-secondary/50 transition-colors"
-                        aria-expanded={openFaq === idx}
-                      >
-                        <span className="font-heading font-bold text-sm md:text-base">{item.question}</span>
-                        <ChevronDown
-                          className={`h-5 w-5 flex-shrink-0 text-primary transition-transform duration-200 ${openFaq === idx ? "rotate-180" : ""}`}
-                        />
-                      </button>
-                      {openFaq === idx && (
-                        <div className="px-5 pb-5 pt-1 text-sm md:text-base text-muted-foreground leading-relaxed border-t border-border">
-                          {item.answer}
-                        </div>
-                      )}
-                    </div>
-                  ))}
-                </div>
+              <section aria-labelledby="faq-title">
+                <SectionTitle id="faq-title">שאלות נפוצות — אינסטלטור ב{city.name}</SectionTitle>
+                <Faq items={city.faq} />
               </section>
             )}
 
             {/* Other cities */}
-            <section>
-              <h2 className="mb-4 font-heading text-xl font-bold text-foreground">אזורי שירות נוספים</h2>
-              <div className="flex flex-wrap gap-2 md:gap-3">
+            <section aria-labelledby="oc-title">
+              <SectionTitle id="oc-title">אזורי שירות נוספים</SectionTitle>
+              <div className="flex flex-wrap gap-2.5">
                 {otherCities.map((c) => (
                   <Link
                     key={c.slug}
                     to={`/city/${c.slug}`}
-                    className="rounded-full bg-secondary px-4 py-2 text-sm text-foreground transition-colors hover:bg-primary/10 hover:text-primary"
+                    className="rounded-full border border-[rgba(11,31,58,.1)] bg-white px-4 py-2 text-[15px] font-semibold text-ink no-underline transition-colors hover:border-copper/40 hover:text-copper-deep"
                   >
                     {`אינסטלטור ב${c.name}`}
                   </Link>
                 ))}
               </div>
             </section>
+          </div>
 
+          <div className="order-1 -mt-6 lg:order-2 lg:mt-0">
+            <ContactAside
+              items={[
+                { icon: Clock, title: "הגעה מהירה", text: `מענה מהיר לכל מקום ב${city.name}` },
+                { icon: Shield, title: "אחריות על העבודה", text: "ביטוח מלא ואחריות עד שנה" },
+                { icon: MapPin, title: "מכירים את האזור", text: city.areaDescription },
+              ]}
+            />
           </div>
         </div>
       </main>
