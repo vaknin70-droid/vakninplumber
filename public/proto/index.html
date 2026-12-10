@@ -121,6 +121,64 @@ a{color:inherit;text-decoration:none}
 @media (max-width:767px){.deep{padding:110px 0 80px}.benefits{grid-template-columns:1fr 1fr;gap:14px;margin-top:44px}.benefit{padding:26px 14px 22px}.benefit img{width:64px;height:64px}.benefit:last-child{grid-column:1/-1}}
 @media (prefers-reduced-motion:reduce){.deep .beam,.bubbles span{animation:none}.bubbles{display:none}}
 
+/* ── brands: still in the deep ── */
+.deep{padding-bottom:40px}
+.brands{position:relative;color:#fff;padding:90px 0 210px;background:linear-gradient(180deg,#081830 0%,#0B1F3A 55%,#3C5A78 80%,#C7D6E2 93%,#F4F7FA 100%)}
+.brands-head{text-align:center;max-width:760px;margin:0 auto}
+.brands-head .h2{color:#fff;font-size:clamp(2.1rem,3.8vw,3.4rem);line-height:1.08}
+.brands-head .h2 span{display:block;color:var(--copper-l)}
+.brands-head p{margin-top:18px;color:#B9C8DA;font-size:clamp(1.05rem,1.3vw,1.2rem)}
+.logos{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:1080px;margin:56px auto 0}
+.logos li{overflow:hidden;height:104px;border-radius:18px;background:#fff;display:grid;place-items:center;padding:20px 26px;box-shadow:0 18px 40px -22px rgba(0,0,0,.6);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.logos li:hover{transform:translateY(-5px);box-shadow:0 26px 50px -22px rgba(0,0,0,.7),0 0 0 2px var(--copper-l)}
+.logos img{max-width:100%;max-height:54px;object-fit:contain}
+.logos img{transform:scale(var(--k,1))}
+
+/* ── precision: back at the surface ── */
+.prec{background:#F4F7FA;padding:40px 0 120px}
+.prec-head{text-align:center;max-width:720px;margin:0 auto}
+.prec-head .h2 .b{color:var(--water)}
+.prec-head p{margin-top:16px;color:#475569;font-size:clamp(1.05rem,1.3vw,1.2rem)}
+.tech{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:60px}
+.tech a{position:relative;display:flex;flex-direction:column;height:100%;border-radius:24px;background:#fff;border:1px solid rgba(11,31,58,.07);overflow:hidden;
+  box-shadow:0 24px 50px -36px rgba(11,31,58,.5);transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+.tech a:hover{transform:translateY(-8px);box-shadow:0 40px 70px -36px rgba(11,31,58,.55)}
+.tech .stage{position:relative;height:230px;display:grid;place-items:center;
+  background:radial-gradient(60% 70% at 50% 60%,#fff 0%,#E3ECF2 70%,#D5E2EA 100%)}
+.tech .stage::after{content:"";position:absolute;left:22%;right:22%;bottom:26px;height:18px;border-radius:50%;background:radial-gradient(closest-side,rgba(11,31,58,.28),transparent);filter:blur(3px)}
+.tech .stage img{position:relative;z-index:1;max-height:180px;max-width:78%;object-fit:contain;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.tech a:hover .stage img{transform:translateY(-8px) scale(1.06) rotate(-2deg)}
+.tech .body{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:22px 24px 24px}
+.tech h3{font:900 20px/1.25 Birzia,sans-serif}
+.tech .go{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(180,83,42,.1);color:var(--copper);transition:background .25s,color .25s}
+.tech a:hover .go{background:var(--copper);color:#fff}
+.tech .go svg{width:18px;height:18px}
+
+/* ── gallery ── */
+.gal{background:#fff;padding:120px 0}
+.gal-head{text-align:center}
+.gal-head p{margin-top:14px;color:var(--steel)}
+.bento{display:grid;grid-template-columns:5fr 4fr 3fr;grid-template-rows:280px 280px;gap:16px;margin-top:52px}
+.bento figure{position:relative;border-radius:22px;overflow:hidden;background:#E3ECF2}
+.bento figure:first-child{grid-row:span 2}
+.bento img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.bento figure:hover img{transform:scale(1.05)}
+.bento figcaption{position:absolute;inset-inline-start:16px;bottom:16px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--ink);font-weight:700;font-size:14px;backdrop-filter:blur(6px);
+  transform:translateY(6px);opacity:.0;transition:opacity .3s,transform .3s}
+.bento figure:hover figcaption,.bento figure:focus-within figcaption{opacity:1;transform:none}
+.bento figure::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,31,58,.45),transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none}
+.bento figure:hover::after{opacity:1}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (max-width:1023px){.tech{grid-template-columns:repeat(2,1fr)}.logos{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:767px){
+  .brands{padding:64px 0 170px}.logos{grid-template-columns:repeat(2,1fr);gap:12px}.logos li{height:84px}
+  .tech{grid-template-columns:1fr 1fr;gap:12px}.tech .stage{height:150px}.tech .stage img{max-height:118px}.tech .body{padding:14px;flex-direction:column;align-items:flex-start}.tech h3{font-size:16px}.tech .go{width:34px;height:34px}
+  .gal{padding:80px 0}.bento{grid-template-columns:1fr 1fr;grid-template-rows:260px 150px 150px;gap:10px}.bento figure:first-child{grid-column:1/-1;grid-row:auto}
+  .bento figcaption{opacity:1;transform:none;font-size:12.5px;padding:6px 11px}
+}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
 .note{background:var(--ink);color:#cbd5e1;text-align:center;padding:40px 20px;font-size:15px}
 
 /* ── mobile ── */
@@ -236,6 +294,36 @@ a{color:inherit;text-decoration:none}
         <li class="benefit"><span class="n" aria-hidden="true">04</span><img src="/proto/check.webp" alt="" width="84" height="84" loading="lazy"><h3>שירות מסודר</h3><p>מענה מהיר, תיאום ברור ועמידה בהתחייבויות.</p></li>
         <li class="benefit"><span class="n" aria-hidden="true">05</span><img src="/proto/check.webp" alt="" width="84" height="84" loading="lazy"><h3>ניסיון מוכח</h3><p>שנים של עבודת שטח, פתרונות מורכבים ולקוחות חוזרים.</p></li>
       </ul>
+    </div>
+  </section>
+
+  <section class="brands" id="brands" aria-labelledby="brands-title">
+    <div class="wrap">
+      <div class="brands-head">
+        <h2 id="brands-title" class="h2">איכות מתחילה בבחירת <span>החומרים והציוד</span></h2>
+        <p>אנחנו בוחרים רק את המותגים שעוברים את מבחן השטח שלנו, כדי להבטיח לכם שקט נפשי לשנים קדימה.</p>
+      </div>
+      <ul class="logos"><li class="rv"><img src="/proto/brands/geberit.png" alt="Geberit" loading="lazy" style="--k:2.3"></li><li class="rv"><img src="/proto/brands/sp.svg" alt="SP" loading="lazy"></li><li class="rv"><img src="/proto/brands/plasson.png" alt="PLASSON" loading="lazy"></li><li class="rv"><img src="/proto/brands/huliot.svg" alt="Huliot Group" loading="lazy"></li><li class="rv"><img src="/proto/brands/ridgid.png" alt="RIDGID" loading="lazy" style="--k:1.9"></li><li class="rv"><img src="/proto/brands/rotenberger.png" alt="Rothenberger" loading="lazy" style="--k:3.1"></li><li class="rv"><img src="/proto/brands/hansgrohe.svg" alt="Hansgrohe" loading="lazy"></li><li class="rv"><img src="/proto/brands/grohe.png" alt="Grohe" loading="lazy" style="--k:1.9"></li></ul>
+    </div>
+  </section>
+
+  <section class="prec" id="technology" aria-labelledby="prec-title">
+    <div class="wrap">
+      <div class="prec-head">
+        <h2 id="prec-title" class="h2">פחות ניחושים, <span class="b">יותר דיוק</span></h2>
+        <p>הציוד המתקדם שלנו מאפשר לנו לראות מה שאחרים רק מנחשים, ולטפל בבעיה מהשורש במינימום הרס.</p>
+      </div>
+      <ul class="tech"><li class="rv"><a href="/technology/smart-cable"><div class="stage"><img src="/proto/tech/cable.webp" alt="טכנולוגיית סמארט כבל לצנרת" loading="lazy"></div><div class="body"><h3>טכנולוגיית סמארט כבל לצנרת</h3><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span></div></a></li><li class="rv"><a href="/technology/sewer-camera"><div class="stage"><img src="/proto/tech/camera.webp" alt="צילום קווי ביוב וצנרת" loading="lazy"></div><div class="body"><h3>צילום קווי ביוב וצנרת</h3><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span></div></a></li><li class="rv"><a href="/technology/drain-equipment"><div class="stage"><img src="/proto/tech/drain.webp" alt="ציוד פתיחת סתימות מקצועי" loading="lazy"></div><div class="body"><h3>ציוד פתיחת סתימות מקצועי</h3><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span></div></a></li><li class="rv"><a href="/technology/ppr-solutions"><div class="stage"><img src="/proto/tech/ppr.webp" alt="פתרונות PPR איכותיים" loading="lazy"></div><div class="body"><h3>פתרונות PPR איכותיים</h3><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span></div></a></li></ul>
+    </div>
+  </section>
+
+  <section class="gal" id="gallery" aria-labelledby="gal-title">
+    <div class="wrap">
+      <div class="gal-head">
+        <h2 id="gal-title" class="h2">העבודות שלנו</h2>
+        <p>צפו בדוגמאות מפרויקטי האינסטלציה המקצועיים שלנו.</p>
+      </div>
+      <div class="bento"><figure class="rv" tabindex="0"><img src="/proto/gal/trench.webp" alt="חפירת תשתיות ביוב עמוקות" loading="lazy"><figcaption>עבודות תשתית</figcaption></figure><figure class="rv" tabindex="0"><img src="/proto/gal/parking.webp" alt="עבודות אינסטלציה מורכבות" loading="lazy"><figcaption>פתיחת סתימות</figcaption></figure><figure class="rv" tabindex="0"><img src="/proto/gal/machine.webp" alt="ציוד מכני מתקדם בעבודות תשתית" loading="lazy"><figcaption>ציוד מקצועי</figcaption></figure><figure class="rv" tabindex="0"><img src="/proto/gal/excavator.webp" alt="עבודות פיתוח עם ציוד הנדסי" loading="lazy"><figcaption>פרויקטי תשתית</figcaption></figure><figure class="rv" tabindex="0"><img src="/proto/gal/pipe.webp" alt="צנרת ואקנין אינסטלציה" loading="lazy"><figcaption>עבודות צנרת</figcaption></figure></div>
     </div>
   </section>
 
@@ -432,6 +520,14 @@ a{color:inherit;text-decoration:none}
     k.style.transform = `translateY(${y * .12}px)`; }); }, { passive: true }); })();
 // review helper: #y=NNN jumps to a scroll position
 if (/^#y=\d+$/.test(location.hash)) addEventListener('load', () => scrollTo(0, +location.hash.slice(3)));
+
+// staggered reveal for the lower sections
+(() => { const els = document.querySelectorAll('.rv');
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) { els.forEach(e => e.classList.add('in')); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return;
+    const sib = [...e.target.parentElement.children].indexOf(e.target); e.target.style.transitionDelay = (sib % 5) * 70 + 'ms';
+    e.target.classList.add('in'); io.unobserve(e.target); }), { rootMargin: '0px 0px -8% 0px' });
+  els.forEach(e => io.observe(e)); })();
 </script>
 </body>
 </html>
