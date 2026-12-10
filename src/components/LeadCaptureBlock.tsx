@@ -1,7 +1,7 @@
 import { Phone, MessageCircle } from "lucide-react";
 
 const LeadCaptureBlock = () => (
-  <section className="relative my-4 overflow-hidden rounded-[28px] bg-ink px-6 py-10 text-center text-white md:px-12 md:py-14">
+  <section className="relative overflow-hidden rounded-[28px] bg-ink px-6 py-10 text-center text-white md:px-12 md:py-14">
     <div
       aria-hidden="true"
       className="absolute inset-0 bg-[url('/media/pipe-poster.webp')] bg-cover bg-[80%_40%] opacity-20 mix-blend-luminosity [mask-image:linear-gradient(90deg,transparent,#000_55%)] -scale-x-100"
