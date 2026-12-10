@@ -9,3 +9,17 @@ yarn-debug.log*
 yarn-error.log*
 .DS_Store
 .wrangler/
+emdash-migration/
+orig-pages-backup/
+vite.config.ts.timestamp-*
+*.zip
+find_unused_images.py
+update_phone.py
+0ef23454-f442-4ec7-a0f6-6dc35221b0ba.png
+huliot-equipment.jpg
+pipe.png
+pipe2.png
+withcards.png
+vaknin-plumbing.html
+vaknin-plumbingnew.html
+CLAUDE.md

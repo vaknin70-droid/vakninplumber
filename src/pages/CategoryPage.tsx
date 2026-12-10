@@ -20,10 +20,10 @@ const CategoryPage = () => {
       <Helmet>
         <title>{category.name} — מדריכים מקצועיים | ואקנין אינסטלציה</title>
         <meta name="description" content={category.description} />
-        <link rel="canonical" href={`https://vaknin-plumbing.co.il/knowledge/${categorySlug}`} />
+        <link rel="canonical" href={`https://www.vakninplumber.co.il/knowledge/${categorySlug}`} />
         <meta property="og:title" content={`${category.name} — מדריכים מקצועיים | ואקנין אינסטלציה`} />
         <meta property="og:description" content={category.description} />
-        <meta property="og:url" content={`https://vaknin-plumbing.co.il/knowledge/${categorySlug}`} />
+        <meta property="og:url" content={`https://www.vakninplumber.co.il/knowledge/${categorySlug}`} />
         <meta property="og:type" content="website" />
         <meta property="og:locale" content="he_IL" />
       </Helmet>

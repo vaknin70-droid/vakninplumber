@@ -1,11 +1,11 @@
 import huliotLogo from "@/assets/brands/huliot.svg";
 import plassonLogo from "@/assets/brands/plasson.png";
 import spLogo from "@/assets/brands/sp.svg";
-import geberitLogo from "@/assets/technology/geberit-logo-png-transparent.png";
-import groheLogo from "@/assets/technology/grohe.png";
-import hansgroheLogo from "@/assets/technology/hansgrohe.png";
-import ridgidLogo from "@/assets/brands/ridgid.svg";
-import rothenbergerLogo from "@/assets/brands/rothenberger.svg";
+import geberitLogo from "@/assets/brands/geberit.png";
+import groheLogo from "@/assets/brands/grohe.png";
+import hansgroheLogo from "@/assets/brands/hansgrohe.svg";
+import ridgidLogo from "@/assets/brands/ridgid.png";
+import rothenbergerLogo from "@/assets/brands/rotenberger.png";
 
 const brands = [
   { name: "Geberit", logo: geberitLogo },
@@ -41,7 +41,7 @@ const LeadingBrandsSection = () => {
               <img
                 src={brand.logo.src || brand.logo}
                 alt={brand.name}
-                className="max-h-11 max-w-[110px] object-contain"
+                className="max-h-16 max-w-[150px] object-contain"
               />
             </div>
           ))}
@@ -52,4 +52,3 @@ const LeadingBrandsSection = () => {
 };
 
 export default LeadingBrandsSection;
-

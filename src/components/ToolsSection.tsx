@@ -43,7 +43,7 @@ const tools = [
 const ToolsSection = ({ hideHeader = false }: ToolsSectionProps) => {
   return (
     <section id="tools" className={`relative bg-secondary overflow-hidden ${hideHeader ? 'py-10' : 'py-24'}`}>
-      <div className="container relative z-10">
+      <div className="container mx-auto relative z-10 px-4 sm:px-6">
         {!hideHeader && (
           <div className="text-center max-w-2xl mx-auto mb-16">
             <h2 className="font-heading text-4xl md:text-5xl font-extrabold text-foreground mb-6 tracking-tight">
@@ -55,7 +55,7 @@ const ToolsSection = ({ hideHeader = false }: ToolsSectionProps) => {
           </div>
         )}
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-4xl mx-auto">
           {tools.filter((t) => t.visible).map((tool) => (
             <Link
               key={tool.href}
@@ -79,5 +79,4 @@ const ToolsSection = ({ hideHeader = false }: ToolsSectionProps) => {
     </section>
   );
 };
-
 export default ToolsSection;

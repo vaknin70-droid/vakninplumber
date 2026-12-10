@@ -89,13 +89,23 @@ const EmergencyChecker = () => {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Helmet>
-        <title>בדיקת חומרת תקלה — האם זה חירום? | ואקנין אינסטלציה</title>
+        <title>בדיקת חומרת תקלה — האם זה חירום? | ואקנין אינסטלציה | ואקנין אינסטלציה</title>
         <meta name="description" content="בדקו האם בעיית האינסטלציה שלכם היא מצב חירום. ענו על שאלות פשוטות וגלו מה רמת הדחיפות." />
+        <link rel="canonical" href="https://www.vakninplumber.co.il/tools/emergency-checker" />
+        <meta property="og:type" content="website" />
+        <meta property="og:locale" content="he_IL" />
+        <meta property="og:site_name" content="ואקנין אינסטלציה" />
+        <meta property="og:title" content="בדיקת חומרת תקלה — האם זה חירום? — ואקנין אינסטלציה" />
+        <meta property="og:description" content="בדקו האם בעיית האינסטלציה שלכם היא מצב חירום. ענו על שאלות פשוטות וגלו מה רמת הדחיפות." />
+        <meta property="og:url" content="https://www.vakninplumber.co.il/tools/emergency-checker" />
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:title" content="בדיקת חומרת תקלה — האם זה חירום? — ואקנין אינסטלציה" />
+        <meta name="twitter:description" content="בדקו האם בעיית האינסטלציה שלכם היא מצב חירום. ענו על שאלות פשוטות וגלו מה רמת הדחיפות." />
       </Helmet>
 
       <Navbar />
 
-      <main className="container max-w-2xl py-12 flex-grow">
+      <main className="container max-w-2xl mx-auto py-12 flex-grow">
         <Link to="/" className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors mb-8 text-sm">
           <ArrowRight className="w-4 h-4" />
           חזרה לעמוד הראשי
@@ -129,13 +139,13 @@ const EmergencyChecker = () => {
             <div className="grid grid-cols-2 gap-4">
               <button
                 onClick={() => handleAnswer(true)}
-                className="p-4 rounded-xl border border-destructive/30 bg-destructive/5 hover:bg-destructive/10 transition-all font-bold text-foreground text-lg"
+                className="p-4 rounded-xl border border-destructive/30 bg-destructive/5 hover:bg-destructive/20 hover:border-destructive/60 hover:scale-[1.02] hover:shadow-md active:scale-[0.98] transition-all duration-150 font-bold text-foreground text-lg cursor-pointer"
               >
                 כן
               </button>
               <button
                 onClick={() => handleAnswer(false)}
-                className="p-4 rounded-xl border border-border bg-background hover:bg-muted transition-all font-bold text-foreground text-lg"
+                className="p-4 rounded-xl border border-border bg-background hover:bg-muted hover:border-primary/30 hover:scale-[1.02] hover:shadow-md active:scale-[0.98] transition-all duration-150 font-bold text-foreground text-lg cursor-pointer"
               >
                 לא
               </button>

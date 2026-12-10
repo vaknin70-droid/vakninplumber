@@ -1,9 +1,10 @@
 import React from "react";
-import { Zap, Camera, Wrench, ShieldCheck } from "lucide-react";
-import smartCableImg from "@/assets/picote.png";
-import cameraImg from "@/assets/technology/ddssd.png";
-import drainImg from "@/assets/technology/3.png";
-import pprImg from "@/assets/technology/4.png";
+import { Link } from "react-router-dom";
+import { Zap, Camera, Wrench, ShieldCheck, ChevronLeft } from "lucide-react";
+import smartCableImg from "@/assets/picote.webp";
+import cameraImg from "@/assets/technology/ddssd.webp";
+import drainImg from "@/assets/technology/3.webp";
+import pprImg from "@/assets/technology/4.webp";
 
 const PrecisionSection = () => {
   const features = [
@@ -14,6 +15,7 @@ const PrecisionSection = () => {
       img: smartCableImg,
       imgClass: "cable",
       iconPos: "left",
+      href: "/technology/smart-cable",
     },
     {
       title: "צילום קווי ביוב וצנרת",
@@ -22,6 +24,7 @@ const PrecisionSection = () => {
       img: cameraImg,
       imgClass: "camera",
       iconPos: "right",
+      href: "/technology/sewer-camera",
     },
     {
       title: "ציוד פתיחת סתימות מקצועי",
@@ -30,6 +33,7 @@ const PrecisionSection = () => {
       img: drainImg,
       imgClass: "sewer",
       iconPos: "left",
+      href: "/technology/drain-equipment",
     },
     {
       title: "פתרונות PPR איכותיים",
@@ -38,6 +42,7 @@ const PrecisionSection = () => {
       img: pprImg,
       imgClass: "ppr",
       iconPos: "right",
+      href: "/technology/ppr-solutions",
     },
   ];
 
@@ -59,12 +64,14 @@ const PrecisionSection = () => {
 
           <div className="w-full max-w-[552px] flex flex-col gap-6 md:gap-10 pt-4 md:pt-8 pb-2 md:pb-4">
             {features.map((feat, idx) => (
-              <div 
+              <Link
                 key={idx}
-                className="group relative h-20 md:h-24 bg-[#f8fafc]/20 border border-[#f1f5f9] rounded-[24px] md:rounded-[32px] flex items-center overflow-visible transition-all duration-500 hover:bg-white hover:scale-[1.02] hover:shadow-xl hover:border-[#1162d4]/10"
+                to={feat.href}
+                aria-label={feat.title}
+                className="group relative h-20 md:h-24 bg-[#f8fafc]/20 border border-[#f1f5f9] rounded-[24px] md:rounded-[32px] flex items-center overflow-visible transition-all duration-500 hover:bg-white hover:scale-[1.02] hover:shadow-xl hover:border-[#1162d4]/10 cursor-pointer"
               >
                 <div className={`flex-1 flex items-center gap-3 md:gap-4 px-4 md:px-8 ${feat.iconPos === 'right' ? 'flex-row-reverse text-right' : 'flex-row text-right'}`}>
-                  <div 
+                  <div
                     className="w-10 h-10 md:w-14 md:h-14 shrink-0 rounded-xl md:rounded-2xl flex items-center justify-center shadow-sm transition-transform duration-500 group-hover:rotate-[10deg] group-hover:scale-110"
                     style={{ backgroundColor: feat.iconBg }}
                   >
@@ -73,6 +80,7 @@ const PrecisionSection = () => {
                   <span className="font-heading font-extrabold text-[15px] md:text-[19.2px] leading-tight md:leading-7 text-[#0f2757] transition-colors duration-300 group-hover:text-[#1162d4]">
                     {feat.title}
                   </span>
+                  <ChevronLeft className="w-5 h-5 shrink-0 text-[#1162d4] opacity-0 -translate-x-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0" />
                 </div>
 
                 <div className={`shrink-0 w-20 md:w-32 relative h-20 md:h-24 ${feat.iconPos === 'right' ? 'order-first' : 'order-last'}`}>
@@ -88,7 +96,7 @@ const PrecisionSection = () => {
                     }`}
                   />
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </div>

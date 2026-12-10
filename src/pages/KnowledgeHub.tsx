@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { useState } from "react";
 import { Helmet } from "react-helmet-async";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -37,18 +38,60 @@ const colorMap: Record<string, string> = {
   "emergency-plumbing": "from-red-600 to-rose-500",
 };
 
+const knowledgeSchema = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "מרכז הידע לאינסטלציה — ואקנין אינסטלציה",
+  "url": "https://www.vakninplumber.co.il/knowledge",
+  "description": "מרכז הידע המקיף לאינסטלציה ביתית. מדריכים מקצועיים, טיפים לפתרון בעיות, וכלים אינטראקטיביים.",
+  "inLanguage": "he-IL",
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://www.vakninplumber.co.il/#organization",
+    "name": "ואקנין אינסטלציה"
+  },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "דף הבית", "item": "https://www.vakninplumber.co.il"},
+      {"@type": "ListItem", "position": 2, "name": "מרכז הידע", "item": "https://www.vakninplumber.co.il/knowledge"}
+    ]
+  }
+};
+
 const KnowledgeHub = () => {
+  const [searchQuery, setSearchQuery] = useState("");
+
+  const filteredArticles = searchQuery.trim()
+    ? articles.filter(
+        (a) =>
+          a.h1.includes(searchQuery) ||
+          a.category.includes(searchQuery) ||
+          (a.intro && a.intro.includes(searchQuery))
+      )
+    : [];
+
   return (
     <div className="min-h-screen bg-slate-50 font-sans text-foreground">
       <Helmet>
         <title>מרכז הידע לאינסטלציה — מדריכים וטיפים | ואקנין אינסטלציה</title>
         <meta name="description" content="מרכז הידע המקיף לאינסטלציה ביתית של ואקנין אינסטלציה. מדריכים מקצועיים, טיפים לפתרון בעיות, וכלים אינטראקטיביים." />
-        <link rel="canonical" href="https://vaknin-plumbing.co.il/knowledge" />
+        <link rel="canonical" href="https://www.vakninplumber.co.il/knowledge" />
+        <meta property="og:type" content="website" />
+        <meta property="og:locale" content="he_IL" />
+        <meta property="og:site_name" content="ואקנין אינסטלציה" />
+        <meta property="og:title" content="מרכז הידע לאינסטלציה — מדריכים וטיפים" />
+        <meta property="og:description" content="מרכז הידע המקיף לאינסטלציה ביתית. מדריכים מקצועיים, טיפים לפתרון בעיות, וכלים אינטראקטיביים." />
+        <meta property="og:url" content="https://www.vakninplumber.co.il/knowledge" />
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:title" content="מרכז הידע לאינסטלציה — מדריכים וטיפים" />
+        <meta name="twitter:description" content="מרכז הידע המקיף לאינסטלציה ביתית. מדריכים מקצועיים, טיפים לפתרון בעיות, וכלים אינטראקטיביים." />
+        <script type="application/ld+json">{JSON.stringify(knowledgeSchema)}</script>
       </Helmet>
       <Navbar />
       
       {/* Premium Hero Section */}
-      <div className="relative bg-primary-dark pt-24 pb-16 md:pt-32 md:pb-20 lg:pt-40 lg:pb-28 overflow-hidden">
+      <div className="relative bg-primary-dark pt-24 pb-24 md:pt-28 md:pb-28 overflow-hidden">
         {/* Abstract Background Shapes */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/20 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/3"></div>
@@ -56,7 +99,7 @@ const KnowledgeHub = () => {
           <div className="absolute top-1/2 left-1/2 w-[300px] h-[300px] bg-secondary/10 rounded-full blur-[80px] -translate-x-1/2 -translate-y-1/2"></div>
         </div>
 
-        <div className="container relative z-10">
+        <div className="container relative z-10 px-4 sm:px-6">
           <BreadcrumbNav 
             items={[{ label: "ראשי", href: "/" }, { label: "מרכז הידע" }]} 
             className="mb-8 [filter:brightness(0)_invert(1)] opacity-80 hover:opacity-100 transition-opacity"
@@ -81,7 +124,9 @@ const KnowledgeHub = () => {
                 <Search className="h-5 w-5 text-muted-foreground group-focus-within:text-primary transition-colors" />
               </div>
               <input 
-                type="text" 
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="חפש מדריך, למשל: נזילה באסלה..." 
                 className="w-full h-14 pl-4 pr-12 rounded-xl border-none bg-white shadow-lg text-lg focus:ring-2 focus:ring-accent outline-none"
               />
@@ -96,13 +141,13 @@ const KnowledgeHub = () => {
         
         {/* Bottom stylized wave */}
         <div className="absolute bottom-0 left-0 right-0">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120" className="w-full h-auto text-slate-50 fill-current">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120" className="w-full h-auto fill-slate-50">
             <path d="M0,96L48,85.3C96,75,192,53,288,48C384,43,480,53,576,64C672,75,768,85,864,80C960,75,1056,53,1152,48C1248,43,1344,53,1392,58.7L1440,64L1440,120L1392,120C1344,120,1248,120,1152,120C1056,120,960,120,864,120C768,120,672,120,576,120C480,120,384,120,288,120C192,120,96,120,48,120L0,120Z"></path>
           </svg>
         </div>
       </div>
 
-      <main className="container px-4 sm:px-6 py-10 md:py-16">
+      <main className="container px-4 sm:px-6 py-10 md:py-16 max-w-5xl mx-auto">
         
         {/* Categories Grid */}
         <div className="mb-20">
@@ -146,6 +191,7 @@ const KnowledgeHub = () => {
             })}
           </div>
         </div>
+
 
         {/* Popular Articles List */}
         <section className="mb-20">

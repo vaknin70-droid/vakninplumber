@@ -66,13 +66,23 @@ const PhotoUploadTool = () => {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Helmet>
-        <title>שלחו תמונה של הבעיה — אבחון אינסטלציה | ואקנין אינסטלציה</title>
+        <title>שלחו תמונה של הבעיה — אבחון אינסטלציה | ואקנין אינסטלציה | ואקנין אינסטלציה</title>
         <meta name="description" content="צלמו את בעיית האינסטלציה ושלחו לנו. נאבחן את הבעיה ונחזור אליכם עם פתרון והצעת מחיר." />
+        <link rel="canonical" href="https://www.vakninplumber.co.il/tools/photo-diagnosis" />
+        <meta property="og:type" content="website" />
+        <meta property="og:locale" content="he_IL" />
+        <meta property="og:site_name" content="ואקנין אינסטלציה" />
+        <meta property="og:title" content="שלחו תמונה של הבעיה — אבחון אינסטלציה — ואקנין אינסטלציה" />
+        <meta property="og:description" content="צלמו את בעיית האינסטלציה ושלחו לנו. נאבחן את הבעיה ונחזור אליכם עם פתרון והצעת מחיר." />
+        <meta property="og:url" content="https://www.vakninplumber.co.il/tools/photo-diagnosis" />
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:title" content="שלחו תמונה של הבעיה — אבחון אינסטלציה — ואקנין אינסטלציה" />
+        <meta name="twitter:description" content="צלמו את בעיית האינסטלציה ושלחו לנו. נאבחן את הבעיה ונחזור אליכם עם פתרון והצעת מחיר." />
       </Helmet>
 
       <Navbar />
 
-      <main className="container max-w-2xl py-12 flex-grow">
+      <main className="container max-w-2xl mx-auto py-12 flex-grow">
         <Link to="/" className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors mb-8 text-sm">
           <ArrowRight className="w-4 h-4" />
           חזרה לעמוד הראשי

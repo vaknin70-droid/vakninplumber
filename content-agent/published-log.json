@@ -1,0 +1,62 @@
+{
+  "description": "יומן הפרסומים של סוכן התוכן. כל ריצה קוראת את הקובץ הזה לפני בחירת נושא, ומעדכנת אותו אחרי פרסום.",
+  "published": [
+    {
+      "slug": "signs-of-hidden-water-leaks",
+      "title": "5 סימנים שיש לכם נזילה סמויה בבית",
+      "date": "2026-04-12",
+      "category": "נזילות מים",
+      "focusKeyword": "נזילה סמויה",
+      "createdBy": "manual"
+    },
+    {
+      "slug": "how-to-prevent-sink-clogs",
+      "title": "איך למנוע סתימות בכיור — 7 הרגלים שכל בעל בית צריך",
+      "date": "2026-03-28",
+      "category": "תחזוקה מונעת",
+      "focusKeyword": "מניעת סתימות",
+      "createdBy": "manual"
+    },
+    {
+      "slug": "when-to-replace-solar-water-heater",
+      "title": "מתי להחליף דוד שמש — הסימנים שאל תתעלמו מהם",
+      "date": "2026-03-15",
+      "category": "דוד שמש",
+      "focusKeyword": "החלפת דוד שמש",
+      "createdBy": "manual"
+    },
+    {
+      "slug": "what-to-do-pipe-burst",
+      "title": "פיצוץ צינור — מה לעשות בשלוש הדקות הראשונות",
+      "date": "2026-03-05",
+      "category": "חירום",
+      "focusKeyword": "פיצוץ צינור",
+      "createdBy": "manual"
+    },
+    {
+      "slug": "annual-plumbing-maintenance-checklist",
+      "title": "צ'קליסט תחזוקת אינסטלציה שנתי — 12 דברים לבדוק לפני החורף",
+      "date": "2026-02-20",
+      "category": "תחזוקה מונעת",
+      "focusKeyword": "תחזוקת אינסטלציה",
+      "createdBy": "manual"
+    },
+    {
+      "slug": "smart-water-leak-detectors-worth-it",
+      "title": "גלאי נזילות חכם עם סגירה אוטומטית — האם זה שווה את הכסף ב-2026?",
+      "date": "2026-07-19",
+      "category": "אינסטלציה חכמה",
+      "focusKeyword": "גלאי נזילות חכם",
+      "summary": "השוואת מערכות ניטור מים חכמות (Phyn, Moen Flo, Leak Defense), איך ה-AI מזהה נזילות, נתוני יעילות, התאמה לישראל, למי זה מתאים",
+      "sources": [
+        "https://www.callmother.com/blogs/best-smart-water-shutoffs-monitors",
+        "https://www.plumbermag.com/editorial/2025/03/product-spotlight-ai-tackles-leak-detection-for-homeowners",
+        "https://www.statefarm.com/simple-insights/residence/water-leak-detection",
+        "https://www.fnx.co.il/apartment-insurance/apartment-information/water-plumbing-damages/"
+      ],
+      "imageStatus": "prompt-pending",
+      "createdBy": "content-agent"
+    }
+  ],
+  "rejectedTopics": []
+}

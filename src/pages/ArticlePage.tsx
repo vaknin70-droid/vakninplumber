@@ -33,7 +33,7 @@ const ArticlePage = () => {
     description: article.metaDescription,
     author: { "@type": "Organization", name: "ואקנין אינסטלציה" },
     publisher: { "@type": "Organization", name: "ואקנין אינסטלציה" },
-    mainEntityOfPage: `https://vaknin-plumbing.co.il/knowledge/${categorySlug}/${articleSlug}`,
+    mainEntityOfPage: `https://www.vakninplumber.co.il/knowledge/${categorySlug}/${articleSlug}`,
   };
 
   return (
@@ -41,10 +41,10 @@ const ArticlePage = () => {
       <Helmet>
         <title>{article.title}</title>
         <meta name="description" content={article.metaDescription} />
-        <link rel="canonical" href={`https://vaknin-plumbing.co.il/knowledge/${categorySlug}/${articleSlug}`} />
+        <link rel="canonical" href={`https://www.vakninplumber.co.il/knowledge/${categorySlug}/${articleSlug}`} />
         <meta property="og:title" content={article.title} />
         <meta property="og:description" content={article.metaDescription} />
-        <meta property="og:url" content={`https://vaknin-plumbing.co.il/knowledge/${categorySlug}/${articleSlug}`} />
+        <meta property="og:url" content={`https://www.vakninplumber.co.il/knowledge/${categorySlug}/${articleSlug}`} />
         <meta property="og:type" content="article" />
         <meta property="og:locale" content="he_IL" />
         <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>

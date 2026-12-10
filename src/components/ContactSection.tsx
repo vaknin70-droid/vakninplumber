@@ -166,4 +166,36 @@ const ContactSection = () => {
 
               {status === "success" && (
                 <div className="mt-6 rounded-xl bg-green-50 border border-green-200 px-5 py-4 text-green-700 font-medium text-center">
-    
+                  ✅ ההודעה נשלחה בהצלחה! נחזור אליכם בהקדם.
+                </div>
+              )}
+
+              {status === "error" && (
+                <div className="mt-6 rounded-xl bg-red-50 border border-red-200 px-5 py-4 text-red-700 font-medium text-center">
+                  ❌ שגיאה בשליחה. נסו שוב או{" "}
+                  <a href="https://wa.me/972528126653" target="_blank" rel="noopener noreferrer" className="underline">
+                    פנו בוואטסאפ
+                  </a>
+                  .
+                </div>
+              )}
+
+              <Button
+                variant="hero"
+                size="xl"
+                type="submit"
+                disabled={status === "loading" || status === "success"}
+                className="mt-8 w-full shadow-xl shadow-primary/20 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:translate-y-0"
+              >
+                <Mail className="ml-2 h-5 w-5" />
+                {status === "loading" ? "שולח..." : status === "success" ? "נשלח בהצלחה ✓" : "שליחת הפנייה"}
+              </Button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default ContactSection;

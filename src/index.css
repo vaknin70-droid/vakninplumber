@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&display=swap');
 
 @font-face {
   font-family: 'Birzia';
@@ -38,7 +37,7 @@
   --font-sans: "Assistant", ui-sans-serif, system-ui, sans-serif;
   --font-body: "Assistant", sans-serif;
   --font-heading: "Birzia", "Heebo", sans-serif;
-  
+
   --color-primary: #1d4ed8;
   --color-primary-foreground: #ffffff;
   --color-primary-dark: #0f2757;
@@ -52,8 +51,9 @@
 @layer base {
   html {
     direction: rtl;
+    scroll-behavior: smooth;
   }
-  
+
   body {
     font-family: var(--font-body);
     color: var(--color-foreground);
@@ -61,6 +61,7 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-align: right;
+    overflow-x: hidden;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -68,6 +69,362 @@
     font-weight: 700;
     letter-spacing: -0.025em;
   }
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   SCROLL REVEAL ANIMATIONS
+   ═══════════════════════════════════════════════ */
+
+/* Base reveal state — hidden before animation */
+.reveal {
+  opacity: 0;
+  will-change: opacity, transform;
+  transition-property: opacity, transform;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-duration: 0.75s;
+}
+
+/* Slide up from below */
+.reveal-up {
+  transform: translateY(32px);
+}
+
+/* Fade in only */
+.reveal-fade {
+  transform: translateY(10px);
+}
+
+/* Scale in */
+.reveal-scale {
+  transform: scale(0.94) translateY(20px);
+}
+
+/* Slide in from right (RTL: from left side in LTR) */
+.reveal-right {
+  transform: translateX(-40px);
+}
+
+/* Slide in from left (RTL: from right side) */
+.reveal-left {
+  transform: translateX(40px);
+}
+
+/* Revealed state — triggered by IntersectionObserver */
+.revealed {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* Stagger delays */
+.stagger-1 { transition-delay: 0ms; }
+.stagger-2 { transition-delay: 90ms; }
+.stagger-3 { transition-delay: 180ms; }
+.stagger-4 { transition-delay: 270ms; }
+.stagger-5 { transition-delay: 360ms; }
+.stagger-6 { transition-delay: 450ms; }
+.stagger-7 { transition-delay: 540ms; }
+.stagger-8 { transition-delay: 630ms; }
+
+
+/* ═══════════════════════════════════════════════
+   TOUCH / HOVER CARDS
+   ═══════════════════════════════════════════════ */
+
+.touch-card {
+  cursor: pointer;
+  transition-property: transform, box-shadow, background-color, opacity;
+  transition-duration: 350ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.touch-card:active {
+  transform: scale(0.97) !important;
+}
+
+
+/* ═══════════════════════════════════════════════
+   PAGE LOAD — HERO ENTRANCE
+   ═══════════════════════════════════════════════ */
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.6; }
+  70% { transform: scale(1.35); opacity: 0; }
+  100% { transform: scale(1.35); opacity: 0; }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+
+/* ═══════════════════════════════════════════════
+   NAVBAR SCROLL EFFECT (JS-applied classes)
+   ═══════════════════════════════════════════════ */
+
+.navbar-scrolled {
+  background-color: rgba(15, 39, 87, 0.97) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.25), 0 1px 0 rgba(255,255,255,0.05) inset !important;
+}
+
+.navbar-top {
+  background-color: rgba(15, 39, 87, 0.85) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}
+
+
+/* ═══════════════════════════════════════════════
+   PREMIUM BUTTON EFFECTS
+   ═══════════════════════════════════════════════ */
+
+/* Phone CTA pulse ring */
+.btn-phone-pulse {
+  position: relative;
+}
+
+.btn-phone-pulse::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #ee4b2b;
+  animation: pulse-ring 2.2s ease-out infinite;
+  z-index: -1;
+}
+
+
+/* ═══════════════════════════════════════════════
+   CARD HOVER GLOW
+   ═══════════════════════════════════════════════ */
+
+.card-glow {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-glow::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(17, 98, 212, 0.15), rgba(238, 75, 43, 0.1));
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.card-glow:hover::after {
+  opacity: 1;
+}
+
+
+/* ═══════════════════════════════════════════════
+   SECTION DIVIDERS
+   ═══════════════════════════════════════════════ */
+
+.section-divider {
+  width: 56px;
+  height: 4px;
+  background: linear-gradient(90deg, #ee4b2b, #ff8c6b);
+  border-radius: 999px;
+  margin: 0 auto;
+}
+
+.section-divider-start {
+  margin: 0;
+}
+
+
+/* ═══════════════════════════════════════════════
+   REVIEW CARD HOVER
+   ═══════════════════════════════════════════════ */
+
+.review-card {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.review-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 60px -12px rgba(15, 39, 87, 0.18);
+}
+
+
+/* ═══════════════════════════════════════════════
+   FLOATING ACTION BUTTONS
+   ═══════════════════════════════════════════════ */
+
+.fab-float {
+  animation: float 3.5s ease-in-out infinite;
+}
+
+.fab-float:nth-child(2) {
+  animation-delay: 1.2s;
+}
+
+
+/* ═══════════════════════════════════════════════
+   GRADIENT TEXT UTILITY
+   ═══════════════════════════════════════════════ */
+
+.text-gradient-blue {
+  background: linear-gradient(135deg, #1162d4, #3b82f6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-red {
+  background: linear-gradient(135deg, #ee4b2b, #ff7a47);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+
+/* ═══════════════════════════════════════════════
+   RESPONSIVE UTILITIES
+   ═══════════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+  /* Reduce stagger delays on mobile for snappier feel */
+  .stagger-1 { transition-delay: 0ms; }
+  .stagger-2 { transition-delay: 60ms; }
+  .stagger-3 { transition-delay: 120ms; }
+  .stagger-4 { transition-delay: 180ms; }
+  .stagger-5 { transition-delay: 240ms; }
+  .stagger-6 { transition-delay: 300ms; }
+
+  /* Smaller reveal distances on mobile */
+  .reveal-up {
+    transform: translateY(20px);
+  }
+  .reveal-scale {
+    transform: scale(0.96) translateY(12px);
+  }
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .touch-card,
+  .review-card,
+  .fab-float,
+  .btn-phone-pulse::before {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
+
+/* ═══════════════════════════════════════════════
+   SCROLLBAR STYLING (Webkit)
+   ═══════════════════════════════════════════════ */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #1162d4;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #0f2757;
+}
+
+
+/* ═══════════════════════════════════════════════
+   SELECTION COLOR
+   ═══════════════════════════════════════════════ */
+
+::selection {
+  background: rgba(17, 98, 212, 0.15);
+  color: #0f2757;
 }
 
 .direction-rtl {

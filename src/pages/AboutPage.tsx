@@ -13,12 +13,42 @@ const AboutPage = () => {
       <Helmet>
         <title>אודות ואקנין אינסטלציה — מעל 20 שנות ניסיון ומקצועיות</title>
         <meta name="description" content="ואקנין אינסטלציה - מומחים לפתרון תקלות מים וביוב מורכבות מעל 20 שנה. אמינות, שקיפות ועבודה נקייה ללא פשרות. שירות בפריסה ארצית." />
-        <link rel="canonical" href="https://vaknin-plumbing.co.il/about" />
+        <link rel="canonical" href="https://www.vakninplumber.co.il/about" />
         <meta property="og:title" content="אודות ואקנין אינסטלציה — מעל 20 שנות ניסיון ומקצועיות" />
         <meta property="og:description" content="מומחים לפתרון תקלות מים וביוב מורכבות מעל 20 שנה. אמינות, שקיפות ועבודה נקייה ללא פשרות." />
-        <meta property="og:url" content="https://vaknin-plumbing.co.il/about" />
+        <meta property="og:url" content="https://www.vakninplumber.co.il/about" />
         <meta property="og:type" content="website" />
         <meta property="og:locale" content="he_IL" />
+        <meta property="og:site_name" content="ואקנין אינסטלציה" />
+        <meta property="og:image" content="https://www.vakninplumber.co.il/kobi.png" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="אודות ואקנין אינסטלציה — מעל 20 שנות ניסיון ומקצועיות" />
+        <meta name="twitter:description" content="מומחים לפתרון תקלות מים וביוב מורכבות מעל 20 שנה. אמינות, שקיפות ועבודה נקייה ללא פשרות." />
+        <meta name="twitter:image" content="https://www.vakninplumber.co.il/kobi.png" />
+        <script type="application/ld+json">{JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "AboutPage",
+          "url": "https://www.vakninplumber.co.il/about",
+          "name": "אודות ואקנין אינסטלציה",
+          "description": "מומחים לפתרון תקלות מים וביוב מורכבות מעל 20 שנה",
+          "inLanguage": "he-IL",
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://www.vakninplumber.co.il/#organization",
+            "name": "ואקנין אינסטלציה",
+            "url": "https://www.vakninplumber.co.il",
+            "logo": "https://www.vakninplumber.co.il/logo-kv.png",
+            "foundingDate": "2004",
+            "description": "ואקנין אינסטלציה — מומחים לפתרון תקלות מים וביוב מורכבות מעל 20 שנה",
+            "telephone": "+972-52-8126653",
+            "email": "info@vakninplumber.co.il",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "אזור המרכז",
+              "addressCountry": "IL"
+            }
+          }
+        })}</script>
       </Helmet>
       <Navbar />
       
@@ -36,13 +66,13 @@ const AboutPage = () => {
             <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-accent/20 rounded-full blur-[120px] translate-y-1/3 -translate-x-1/3"></div>
           </div>
           
-          <div className="container relative z-10">
-            <BreadcrumbNav 
-              items={[{ label: "ראשי", href: "/" }, { label: "אודות" }]} 
+          <div className="container relative z-10 px-4 sm:px-6">
+            <BreadcrumbNav
+              items={[{ label: "ראשי", href: "/" }, { label: "אודות" }]}
               className="[filter:brightness(0)_invert(1)] opacity-70 mb-8"
             />
             <div className="max-w-3xl">
-              <h1 className="text-2xl sm:text-3xl md:text-5xl lg:text-7xl font-black mb-5 md:mb-8 leading-tight">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-black mb-5 md:mb-8 leading-tight">
                 ואקנין אינסטלציה:
                 <span className="block text-transparent bg-clip-text bg-gradient-to-r from-white via-blue-100 to-accent mt-2">מעל 20 שנה של מצוינות</span>
               </h1>
@@ -61,7 +91,9 @@ const AboutPage = () => {
         </div>
 
         {/* Core Philosophy Section */}
-        <section className="py-12 md:py-24 container px-4 sm:px-6">
+        <section className="py-12 md:py-24">
+          <div className="container px-4 sm:px-6">
+          <div className="max-w-5xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-16 items-center">
             <div className="space-y-8">
               <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-primary/10 text-primary">
@@ -91,19 +123,22 @@ const AboutPage = () => {
               </div>
             </div>
           </div>
+          </div>
+          </div>
         </section>
 
         {/* Services Grid (What we do) */}
-        <section className="py-24 bg-slate-50">
-          <div className="container">
-            <div className="text-center mb-16">
-              <h2 className="text-3xl md:text-5xl font-black text-primary-dark mb-4">מה אנחנו עושים בשטח?</h2>
-              <p className="text-lg text-slate-500 max-w-2xl mx-auto">
+        <section className="py-16 md:py-24 bg-slate-50">
+          <div className="container px-4 sm:px-6">
+            <div className="max-w-5xl mx-auto">
+            <div className="mb-10 md:mb-14">
+              <h2 className="text-2xl md:text-4xl font-black text-primary-dark mb-3">מה אנחנו עושים בשטח?</h2>
+              <p className="text-base md:text-lg text-slate-500 max-w-2xl">
                 אנחנו מספקים מענה מקצועי מקצה לקצה לכל צורך במערכות המים והביוב עם הציוד המתקדם ביותר.
               </p>
             </div>
-            
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-8">
               {[
                 {
                   icon: <Search className="w-6 h-6" />,
@@ -141,23 +176,16 @@ const AboutPage = () => {
                 </div>
               ))}
             </div>
+            </div>
           </div>
         </section>
 
         {/* Our Manifesto (Amana) */}
-        <section className="py-24 container overflow-hidden">
-          <div className="bg-primary-dark rounded-[2.5rem] p-12 lg:p-20 relative text-white overflow-hidden">
-             {/* Decorative patterns */}
-             <div className="absolute top-0 right-0 w-full h-full opacity-5 pointer-events-none">
-                <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-                  <defs>
-                    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-                      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" strokeWidth="1"/>
-                    </pattern>
-                  </defs>
-                  <rect width="100%" height="100%" fill="url(#grid)" />
-                </svg>
-             </div>
+        <section className="py-12 md:py-20">
+          <div className="container px-4 sm:px-6">
+          <div className="max-w-5xl mx-auto">
+          <div className="bg-primary-dark rounded-[2rem] md:rounded-[2.5rem] p-8 md:p-12 lg:p-20 relative text-white overflow-hidden">
+
 
              <div className="relative z-10">
                <div className="text-center mb-16">
@@ -193,6 +221,8 @@ const AboutPage = () => {
                </div>
              </div>
           </div>
+          </div>
+          </div>
         </section>
       </main>
 
@@ -201,5 +231,4 @@ const AboutPage = () => {
     </div>
   );
 };
-
 export default AboutPage;

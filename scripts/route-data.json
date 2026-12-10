@@ -1,0 +1,248 @@
+{
+  "cities": [
+    "tel-aviv",
+    "ramat-gan",
+    "givatayim",
+    "petah-tikva",
+    "bnei-brak",
+    "holon",
+    "bat-yam",
+    "rishon-lezion",
+    "netanya",
+    "herzliya"
+  ],
+  "services": [
+    "drain-cleaning",
+    "sewer-camera-inspection",
+    "pipe-repair",
+    "water-heater-service",
+    "toilet-repair",
+    "faucet-installation",
+    "bathroom-plumbing-service",
+    "kitchen-plumbing-service",
+    "sewer-repair",
+    "emergency-plumbing-service"
+  ],
+  "categories": [
+    "drain-problems",
+    "water-leaks",
+    "toilet-problems",
+    "water-heater",
+    "sewer-problems",
+    "bathroom-plumbing",
+    "kitchen-plumbing",
+    "emergency-plumbing"
+  ],
+  "articles": [
+    {
+      "cat": "drain-problems",
+      "slug": "why-sink-drains-slowly"
+    },
+    {
+      "cat": "drain-problems",
+      "slug": "how-to-unclog-kitchen-sink"
+    },
+    {
+      "cat": "drain-problems",
+      "slug": "how-to-unclog-shower-drain"
+    },
+    {
+      "cat": "drain-problems",
+      "slug": "kitchen-sink-clogged"
+    },
+    {
+      "cat": "drain-problems",
+      "slug": "prevent-drain-clogs"
+    },
+    {
+      "cat": "drain-problems",
+      "slug": "bathtub-drain-clogged"
+    },
+    {
+      "cat": "water-leaks",
+      "slug": "detect-hidden-water-leak"
+    },
+    {
+      "cat": "water-leaks",
+      "slug": "fix-leaking-pipe"
+    },
+    {
+      "cat": "water-leaks",
+      "slug": "water-leak-under-floor"
+    },
+    {
+      "cat": "water-leaks",
+      "slug": "high-water-bill-leak"
+    },
+    {
+      "cat": "water-leaks",
+      "slug": "leaking-faucet-repair"
+    },
+    {
+      "cat": "water-leaks",
+      "slug": "fix-low-water-pressure"
+    },
+    {
+      "cat": "toilet-problems",
+      "slug": "toilet-overflows"
+    },
+    {
+      "cat": "toilet-problems",
+      "slug": "toilet-constantly-running"
+    },
+    {
+      "cat": "toilet-problems",
+      "slug": "toilet-clog-fix"
+    },
+    {
+      "cat": "toilet-problems",
+      "slug": "toilet-weak-flush"
+    },
+    {
+      "cat": "toilet-problems",
+      "slug": "toilet-makes-noise"
+    },
+    {
+      "cat": "water-heater",
+      "slug": "water-heater-no-hot-water"
+    },
+    {
+      "cat": "water-heater",
+      "slug": "water-heater-leaking"
+    },
+    {
+      "cat": "water-heater",
+      "slug": "when-replace-water-heater"
+    },
+    {
+      "cat": "water-heater",
+      "slug": "water-heater-maintenance"
+    },
+    {
+      "cat": "sewer-problems",
+      "slug": "bathroom-drain-smell"
+    },
+    {
+      "cat": "sewer-problems",
+      "slug": "sewer-line-clog"
+    },
+    {
+      "cat": "sewer-problems",
+      "slug": "sewer-backup-prevention"
+    },
+    {
+      "cat": "bathroom-plumbing",
+      "slug": "shower-head-replacement"
+    },
+    {
+      "cat": "bathroom-plumbing",
+      "slug": "bathroom-faucet-leak"
+    },
+    {
+      "cat": "bathroom-plumbing",
+      "slug": "bathroom-renovation-plumbing"
+    },
+    {
+      "cat": "kitchen-plumbing",
+      "slug": "kitchen-faucet-replacement"
+    },
+    {
+      "cat": "kitchen-plumbing",
+      "slug": "garbage-disposal-problems"
+    },
+    {
+      "cat": "kitchen-plumbing",
+      "slug": "dishwasher-plumbing-problems"
+    },
+    {
+      "cat": "emergency-plumbing",
+      "slug": "pipe-burst-what-to-do"
+    },
+    {
+      "cat": "emergency-plumbing",
+      "slug": "emergency-plumbing-checklist"
+    },
+    {
+      "cat": "emergency-plumbing",
+      "slug": "flooding-apartment-what-to-do"
+    },
+    {
+      "cat": "emergency-plumbing",
+      "slug": "plumbing-mistakes-homeowners"
+    },
+    {
+      "cat": "emergency-plumbing",
+      "slug": "prevent-expensive-repairs"
+    },
+    {
+      "cat": "water-leaks",
+      "slug": "signs-hidden-leak"
+    },
+    {
+      "cat": "sewer-problems",
+      "slug": "water-hammer-fix"
+    },
+    {
+      "cat": "emergency-plumbing",
+      "slug": "frozen-pipes-prevention"
+    },
+    {
+      "cat": "emergency-plumbing",
+      "slug": "choose-right-plumber"
+    },
+    {
+      "cat": "toilet-problems",
+      "slug": "toilet-installation-guide"
+    },
+    {
+      "cat": "bathroom-plumbing",
+      "slug": "fix-dripping-shower"
+    },
+    {
+      "cat": "water-heater",
+      "slug": "water-heater-strange-noises"
+    },
+    {
+      "cat": "kitchen-plumbing",
+      "slug": "kitchen-sink-smell"
+    },
+    {
+      "cat": "water-leaks",
+      "slug": "outdoor-faucet-leak"
+    },
+    {
+      "cat": "bathroom-plumbing",
+      "slug": "whole-house-water-filter"
+    },
+    {
+      "cat": "water-heater",
+      "slug": "gas-water-heater-vs-solar"
+    },
+    {
+      "cat": "sewer-problems",
+      "slug": "backflow-prevention"
+    },
+    {
+      "cat": "bathroom-plumbing",
+      "slug": "bathroom-mold-prevention"
+    },
+    {
+      "cat": "water-leaks",
+      "slug": "under-sink-leak"
+    }
+  ],
+  "blogs": [
+    "signs-of-hidden-water-leaks",
+    "how-to-prevent-sink-clogs",
+    "when-to-replace-solar-water-heater",
+    "what-to-do-pipe-burst",
+    "annual-plumbing-maintenance-checklist",
+    "smart-water-leak-detectors-worth-it"
+  ],
+  "technology": [
+    "smart-cable",
+    "sewer-camera",
+    "drain-equipment",
+    "ppr-solutions"
+  ]
+}

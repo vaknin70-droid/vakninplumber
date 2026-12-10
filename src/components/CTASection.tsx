@@ -1,60 +1,93 @@
 import { Phone, MessageCircle, ChevronLeft } from "lucide-react";
+import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 const CTASection = () => {
-  return (
-    <section className="relative py-24 px-8 md:px-[320px] flex items-center justify-center overflow-hidden">
-      <div className="absolute inset-0 bg-[linear-gradient(135deg,#0b2a61_0%,#132f6f_42%,#1d4fa3_100%)]" />
-      
-      {/* Glow effects */}
-      <div className="absolute top-[-80px] right-[8%] left-[80%] h-56 rounded-full bg-white/5 blur-[32px]" />
-      <div className="absolute bottom-[-80px] right-[6%] left-[79%] h-72 rounded-full bg-[#ee4b2b]/20 blur-[32px]" />
+  const ref = useScrollReveal(0.1);
 
-      <div className="relative z-10 bg-[#f8fafc] backdrop-blur-[2px] border border-[#e2e7e9] rounded-[35px] shadow-[0_30px_80px_0_rgba(4,16,42,0.35)] p-12 md:p-[73px_49px_54px] max-w-[1024px] w-full flex flex-col gap-5 items-center">
-        <h2 className="font-heading font-black text-3xl md:text-[48px] leading-[1.05] tracking-[-0.96px] text-[#0f2757] text-center">
+  return (
+    <section
+      ref={ref as React.RefObject<HTMLElement>}
+      className="relative py-20 md:py-28 px-4 md:px-8 flex items-center justify-center overflow-hidden"
+    >
+      {/* Background gradient */}
+      <div
+        className="absolute inset-0"
+        style={{
+          background: "linear-gradient(135deg,#0b2a61 0%,#132f6f 42%,#1d4fa3 100%)",
+        }}
+      />
+
+      {/* Animated background blobs */}
+      <div
+        className="absolute top-[-100px] right-[-60px] w-[400px] h-[400px] rounded-full pointer-events-none"
+        style={{
+          background: "radial-gradient(circle, rgba(255,255,255,0.06) 0%, transparent 70%)",
+          animation: "float 6s ease-in-out infinite",
+        }}
+      />
+      <div
+        className="absolute bottom-[-80px] left-[-40px] w-[300px] h-[300px] rounded-full pointer-events-none"
+        style={{
+          background: "radial-gradient(circle, rgba(238,75,43,0.18) 0%, transparent 70%)",
+          animation: "float 8s ease-in-out infinite",
+          animationDelay: "2s",
+        }}
+      />
+
+      {/* Card */}
+      <div className="reveal reveal-scale stagger-1 relative z-10 bg-white/[0.97] backdrop-blur-[4px] border border-[#e2e7e9]/80 rounded-[28px] md:rounded-[40px] shadow-[0_40px_100px_0_rgba(4,16,42,0.4),0_0_0_1px_rgba(255,255,255,0.5)_inset] p-8 md:p-16 max-w-[1024px] w-full flex flex-col gap-6 items-center">
+
+        {/* Top label */}
+        <div className="reveal reveal-fade stagger-2 flex items-center gap-2 px-4 py-1.5 bg-[#ee4b2b]/8 border border-[#ee4b2b]/20 rounded-full">
+          <span className="w-2 h-2 rounded-full bg-[#ee4b2b] animate-pulse" />
+          <span className="text-[13px] font-bold text-[#ee4b2b]">שירות אישי, עבודה מדויקת ופתרונות שמחזיקים לאורך זמן</span>
+        </div>
+
+        <h2 className="reveal reveal-up stagger-2 font-heading font-black text-3xl md:text-[52px] leading-[1.05] tracking-[-1px] text-[#0f2757] text-center">
           רוצים פתרון מדויק, <span className="text-[#ee4b2b]">נקי ומסודר באמת?</span>
         </h2>
-        
-        <p className="text-lg leading-[28px] text-[#0f2757] text-center max-w-[768px]">
+
+        <p className="reveal reveal-fade stagger-3 text-[16px] md:text-[18px] leading-[30px] text-[#334155] text-center max-w-[680px]">
           דברו איתנו לייעוץ ראשוני, אבחון מסודר והצעת מחיר ברורה לעבודת אינסטלציה שמבוססת על ניסיון, טכנולוגיות מתקדמות ושימוש במותגים המובילים בשוק.
         </p>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 w-full max-w-[768px] pt-3">
-          <div className="border border-[#0f2757]/12 rounded-2xl p-[17px] flex flex-col gap-1 items-start bg-[#0f2757]/[0.04]">
-            <span className="text-sm font-bold text-[#ee4b2b]">אבחון</span>
-            <span className="text-sm text-[#0f2757] text-right">מבינים את הבעיה לפני שמתחילים לעבוד</span>
-          </div>
-          <div className="border border-[#0f2757]/12 rounded-2xl p-[17px] flex flex-col gap-1 items-start bg-[#0f2757]/[0.04]">
-            <span className="text-sm font-bold text-[#ee4b2b]">שקיפות</span>
-            <span className="text-sm text-[#0f2757] text-right">הסבר ברור על הפתרון, החומרים והשלבים</span>
-          </div>
-          <div className="border border-[#0f2757]/12 rounded-2xl p-[17px] flex flex-col gap-1 items-start bg-[#0f2757]/[0.04]">
-            <span className="text-sm font-bold text-[#ee4b2b]">ביצוע</span>
-            <span className="text-sm text-[#0f2757] text-right">עבודה נקייה עם גימור שמרגיש מקצועי</span>
-          </div>
+        <div className="reveal reveal-up stagger-4 grid grid-cols-1 sm:grid-cols-3 gap-3 w-full max-w-[768px]">
+          {[
+            { label: "אבחון", text: "מבינים את הבעיה לפני שמתחילים לעבוד" },
+            { label: "שקיפות", text: "הסבר ברור על הפתרון, החומרים והשלבים" },
+            { label: "ביצוע", text: "עבודה נקייה עם גימור שמרגיש מקצועי" },
+          ].map((item) => (
+            <div
+              key={item.label}
+              className="border border-[#0f2757]/10 rounded-2xl p-4 md:p-5 flex flex-col gap-1.5 items-start bg-[#f8faff] hover:bg-[#eef3ff] transition-colors duration-300 group"
+            >
+              <span className="text-sm font-bold text-[#ee4b2b] group-hover:scale-105 transition-transform duration-200 inline-block">
+                {item.label}
+              </span>
+              <span className="text-[13px] md:text-sm text-[#0f2757]/70 text-right leading-snug">
+                {item.text}
+              </span>
+            </div>
+          ))}
         </div>
 
-        <div className="flex flex-wrap gap-4 items-center justify-center pt-3">
+        <div className="reveal reveal-up stagger-5 flex flex-col sm:flex-row gap-3 md:gap-4 items-center justify-center w-full pt-1">
           <a
             href="https://wa.me/972528126653"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 h-14 px-[30px] border-2 border-[#0f2757] rounded-2xl text-[18px] font-semibold text-[#0f2757] no-underline whitespace-nowrap transition-colors hover:bg-[#0f2757] hover:text-white"
+            className="touch-card flex items-center gap-2.5 h-14 px-8 border-2 border-[#0f2757]/20 rounded-2xl text-[17px] font-semibold text-[#0f2757] no-underline whitespace-nowrap hover:border-[#0f2757] hover:bg-[#0f2757] hover:text-white hover:shadow-[0_12px_32px_rgba(15,39,87,0.25)] w-full sm:w-auto justify-center"
           >
             <span>שלחו וואטסאפ</span>
             <MessageCircle className="w-4 h-4" />
           </a>
           <a
             href="tel:052-8126653"
-            className="flex items-center gap-2 h-14 px-[28px] bg-[#ee4b2b] rounded-2xl shadow-[0_20px_50px_0_rgba(255,91,43,0.32)] text-[18px] font-bold text-white no-underline whitespace-nowrap"
+            className="touch-card btn-phone-pulse flex items-center gap-2.5 h-14 px-8 bg-[#cc3c1a] hover:bg-[#b83318] rounded-2xl shadow-[0_20px_50px_0_rgba(204,60,26,0.35)] text-[17px] font-bold text-white no-underline whitespace-nowrap hover:shadow-[0_24px_60px_0_rgba(204,60,26,0.5)] w-full sm:w-auto justify-center"
           >
             <span>התקשרו עכשיו</span>
             <Phone className="w-4 h-4" />
           </a>
-        </div>
-
-        <div className="flex gap-2 items-center">
-          <ChevronLeft className="w-4 h-4 text-[#0f2757]" />
-          <span className="text-sm font-bold text-[#0f2757]">שירות אישי, עבודה מדויקת ופתרונות שמחזיקים לאורך זמן</span>
         </div>
       </div>
     </section>

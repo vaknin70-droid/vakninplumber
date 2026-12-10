@@ -175,4 +175,64 @@ const CityPage = () => {
               </section>
             )}
 
-            <L
+            <LeadCaptureBlock />
+
+            {/* FAQ Section */}
+            {city.faq && city.faq.length > 0 && (
+              <section>
+                <h2 className="mb-5 md:mb-6 font-heading text-xl md:text-2xl font-bold text-foreground">
+                  שאלות נפוצות — אינסטלטור ב{city.name}
+                </h2>
+                <div className="space-y-3">
+                  {city.faq.map((item, idx) => (
+                    <div
+                      key={idx}
+                      className="rounded-xl border border-border bg-card overflow-hidden"
+                    >
+                      <button
+                        onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
+                        className="w-full flex items-center justify-between gap-4 p-5 text-right font-medium text-foreground hover:bg-secondary/50 transition-colors"
+                        aria-expanded={openFaq === idx}
+                      >
+                        <span className="font-heading font-bold text-sm md:text-base">{item.question}</span>
+                        <ChevronDown
+                          className={`h-5 w-5 flex-shrink-0 text-primary transition-transform duration-200 ${openFaq === idx ? "rotate-180" : ""}`}
+                        />
+                      </button>
+                      {openFaq === idx && (
+                        <div className="px-5 pb-5 pt-1 text-sm md:text-base text-muted-foreground leading-relaxed border-t border-border">
+                          {item.answer}
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {/* Other cities */}
+            <section>
+              <h2 className="mb-4 font-heading text-xl font-bold text-foreground">אזורי שירות נוספים</h2>
+              <div className="flex flex-wrap gap-2 md:gap-3">
+                {otherCities.map((c) => (
+                  <Link
+                    key={c.slug}
+                    to={`/city/${c.slug}`}
+                    className="rounded-full bg-secondary px-4 py-2 text-sm text-foreground transition-colors hover:bg-primary/10 hover:text-primary"
+                  >
+                    {`אינסטלטור ב${c.name}`}
+                  </Link>
+                ))}
+              </div>
+            </section>
+
+          </div>
+        </div>
+      </main>
+      <Footer />
+      <FloatingButtons />
+    </>
+  );
+};
+
+export default CityPage;

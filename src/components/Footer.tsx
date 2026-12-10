@@ -12,11 +12,11 @@ const Footer = () => {
         style={{ clipPath: "polygon(0 0, 100% 0, 100% 0, 0 100%)" }}
       />
 
-      <div className="container relative z-10 pt-6">
+      <div className="container mx-auto relative z-10 pt-6 px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-5">
           <div>
             <div className="mb-4 flex items-center gap-2">
-              <img src={logo.src || logo} alt="ואקנין אינסטלציה" className="h-10 w-auto invert brightness-0" />
+              <img src={logo.src || logo} alt="" className="h-10 w-auto invert brightness-0" />
               <h3 className="font-heading text-xl font-bold text-primary-foreground">ואקנין אינסטלציה</h3>
             </div>
             <p className="text-sm leading-relaxed">
@@ -43,7 +43,7 @@ const Footer = () => {
                   {`אינסטלטור ב${c.name}`}
                 </Link>
               ))}
-              <Link to="/cities" className="mt-2 block font-semibold text-accent hover:underline">
+              <Link to="/cities" className="mt-2 block font-semibold text-[#ff7a52] hover:underline">
                 לכל אזורי השירות...
               </Link>
             </nav>
@@ -56,7 +56,7 @@ const Footer = () => {
               <a href="/#reviews" className="block transition-colors hover:text-accent">המלצות</a>
               <Link to="/contact" className="block transition-colors hover:text-accent">צור קשר</Link>
               <Link to="/knowledge" className="block transition-colors hover:text-accent">מרכז הידע</Link>
-              <Link to="/tools-hub" className="block font-semibold text-accent transition-colors hover:text-accent">
+              <Link to="/tools-hub" className="block font-semibold text-[#ff7a52] transition-colors hover:text-[#ff9a72]">
                 מרכז הכלים
               </Link>
             </nav>
@@ -66,7 +66,7 @@ const Footer = () => {
             <h4 className="mb-3 font-heading font-semibold text-primary-foreground">דברו איתנו</h4>
             <a
               href="tel:+972528126653"
-              className="flex items-center gap-2 text-lg font-bold text-accent transition-colors hover:text-accent/80"
+              className="flex items-center gap-2 text-lg font-bold text-[#ff7a52] transition-colors hover:text-[#ff9a72]"
             >
               <Phone className="h-5 w-5" />
               052-8126653
@@ -75,7 +75,7 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="mt-8 space-y-2 border-t border-primary-foreground/10 pt-6 text-center text-sm">
+        <div className="mt-8 space-y-2 border-t border-primary-foreground/10 pt-6 text-center text-sm flex flex-col items-center">
           <div className="flex items-center justify-center gap-4">
             <Link to="/privacy" className="transition-colors hover:text-accent">מדיניות פרטיות</Link>
             <span>|</span>

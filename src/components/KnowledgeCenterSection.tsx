@@ -36,7 +36,7 @@ const KnowledgeCenterSection = () => {
         <div className="text-center mt-8">
           <Link
             to="/knowledge"
-            className="inline-block font-semibold text-primary hover:text-accent transition-colors"
+            className="inline-block font-heading font-semibold text-primary hover:text-accent transition-colors"
           >
             → לכל המדריכים
           </Link>

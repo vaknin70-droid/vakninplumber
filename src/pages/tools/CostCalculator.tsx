@@ -64,13 +64,23 @@ const CostCalculator = () => {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Helmet>
-        <title>מחשבון עלויות אינסטלציה — ואקנין אינסטלציה</title>
+        <title>מחשבון עלויות אינסטלציה | ואקנין אינסטלציה | ואקנין אינסטלציה</title>
         <meta name="description" content="חשבו עלות משוערת לשירותי אינסטלציה. בחרו סוג שירות, דחיפות וסוג נכס וקבלו הערכת מחיר מיידית." />
+        <link rel="canonical" href="https://www.vakninplumber.co.il/tools/cost-calculator" />
+        <meta property="og:type" content="website" />
+        <meta property="og:locale" content="he_IL" />
+        <meta property="og:site_name" content="ואקנין אינסטלציה" />
+        <meta property="og:title" content="מחשבון עלויות אינסטלציה — ואקנין אינסטלציה" />
+        <meta property="og:description" content="חשבו עלות משוערת לשירותי אינסטלציה. בחרו סוג שירות, דחיפות וסוג נכס וקבלו הערכת מחיר מיידית." />
+        <meta property="og:url" content="https://www.vakninplumber.co.il/tools/cost-calculator" />
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:title" content="מחשבון עלויות אינסטלציה — ואקנין אינסטלציה" />
+        <meta name="twitter:description" content="חשבו עלות משוערת לשירותי אינסטלציה. בחרו סוג שירות, דחיפות וסוג נכס וקבלו הערכת מחיר מיידית." />
       </Helmet>
       
       <Navbar />
 
-      <main className="container max-w-2xl py-12 flex-grow">
+      <main className="container max-w-2xl mx-auto py-12 flex-grow">
         <Link to="/" className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors mb-8 text-sm">
           <ArrowRight className="w-4 h-4" />
           חזרה לעמוד הראשי

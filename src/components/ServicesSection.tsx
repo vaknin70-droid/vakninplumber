@@ -1,9 +1,15 @@
 const Link = ({ to, children, ...props }: any) => <a href={to} {...props}>{children}</a>;
 import { ArrowLeft, ChevronLeft } from "lucide-react";
-import repairIcon from "@/assets/icons/repair.png";
-import cameraIcon from "@/assets/icons/camera.png";
-import drainIcon from "@/assets/icons/drain.png";
-import servicesBg from "@/assets/pipeSection2.png";
+import repairIcon from "@/assets/icons/repair.webp";
+import cameraIcon from "@/assets/icons/camera.webp";
+import drainIcon from "@/assets/icons/drain.webp";
+import tapIcon from "@/assets/icons/tap.webp";
+import toiletIcon from "@/assets/icons/toilet.webp";
+import dodIcon from "@/assets/icons/dod.webp";
+import kitchenIcon from "@/assets/icons/kitchen.png";
+import piperepairIcon from "@/assets/icons/piperepair.webp";
+import bathIcon from "@/assets/icons/bath.webp";
+import servicesBg from "@/assets/pipeSection2.webp";
 import { servicePages } from "@/data/services";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 
@@ -24,7 +30,13 @@ const ServicesSection = ({ showAll = false }: ServicesSectionProps) => {
   const serviceIcons: Record<string, string> = {
     "pipe-repair": repairIcon,
     "sewer-camera-inspection": cameraIcon,
-    "drain-cleaning": drainIcon
+    "drain-cleaning": drainIcon,
+    "faucet-installation": tapIcon,
+    "toilet-repair": toiletIcon,
+    "water-heater-service": dodIcon,
+    "kitchen-plumbing-service": kitchenIcon,
+    "sewer-repair": piperepairIcon,
+    "bathroom-plumbing-service": bathIcon
   };
 
   return (
@@ -51,12 +63,12 @@ const ServicesSection = ({ showAll = false }: ServicesSectionProps) => {
           >
             <div className="absolute inset-0 rounded-[24px] md:rounded-[32px] bg-gradient-to-br from-white/20 to-transparent opacity-50 pointer-events-none group-hover:opacity-70 transition-opacity duration-500" />
 
-            <div className="w-20 h-20 md:w-24 md:h-24 flex items-center justify-center shrink-0 relative overflow-hidden transform transition-transform duration-500 group-hover:rotate-6 group-hover:scale-110">
+            <div className="w-24 h-24 md:w-28 md:h-28 flex items-center justify-center shrink-0 relative overflow-hidden transform transition-transform duration-500 group-hover:rotate-6 group-hover:scale-110">
               {serviceIcons[service.slug] ? (
                 <img
                   src={serviceIcons[service.slug].src || serviceIcons[service.slug]}
                   alt={service.name}
-                  className="w-full h-full object-contain mix-blend-multiply contrast-[1.1] brightness-[1.05]"
+                  className={`w-full h-full object-contain transition-transform duration-500${service.slug === 'kitchen-plumbing-service' ? ' scale-[1.5]' : service.slug === 'bathroom-plumbing-service' ? ' scale-[1.3]' : ''}`}
                 />
               ) : (
                 <div className="text-5xl md:text-6xl filter drop-shadow-sm">{service.icon}</div>
@@ -76,7 +88,7 @@ const ServicesSection = ({ showAll = false }: ServicesSectionProps) => {
               className="mt-auto w-full bg-gradient-to-l from-[#ee4b2b] to-[#ff7a47] rounded-xl shadow-[0_10px_30px_0_rgba(255,91,43,0.35)] py-3 px-4 flex gap-2 items-center justify-center no-underline hover:scale-[1.02] active:scale-95 transition-all"
             >
               <ArrowLeft className="w-4 h-4 md:w-5 md:h-5 text-white transition-transform group-hover:-translate-x-1" />
-              <span className="text-[15px] md:text-[17px] font-extrabold text-white whitespace-nowrap">למידע נוסף</span>
+              <span className="font-heading text-[15px] md:text-[17px] font-extrabold text-white whitespace-nowrap">למידע נוסף</span>
             </Link>
           </div>
         ))}

@@ -24,7 +24,7 @@ const BreadcrumbNav = ({ items, className }: { items: Crumb[], className?: strin
       "@type": "ListItem",
       position: i + 1,
       name: item.label,
-      ...(item.href ? { item: `https://vaknin-plumbing.co.il${item.href}` } : {}),
+      ...(item.href ? { item: `https://www.vakninplumber.co.il${item.href}` } : {}),
     })),
   };
 

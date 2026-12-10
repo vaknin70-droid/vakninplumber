@@ -18,6 +18,40 @@ const categoryColors: Record<string, string> = {
 const getCategoryStyle = (cat: string) =>
   categoryColors[cat] || "bg-slate-100 text-slate-700";
 
+const SITE_URL = "https://www.vakninplumber.co.il";
+
+/**
+ * ממיר טקסט עם [קישור](כתובת) ו-**הדגשה** לאלמנטים של React.
+ * קישורים פנימיים (מתחילים ב-/) → Link של הראוטר.
+ * קישורים חיצוניים → נפתחים בטאב חדש.
+ */
+const renderRichText = (text: string) => {
+  const parts = text.split(/(\[[^\]]+\]\([^)\s]+\)|\*\*[^*]+\*\*)/g);
+  return parts.map((part, i) => {
+    const linkMatch = part.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/);
+    if (linkMatch) {
+      const [, label, href] = linkMatch;
+      if (href.startsWith("/")) {
+        return (
+          <Link key={i} to={href} className="text-primary font-semibold underline decoration-primary/30 underline-offset-2 hover:text-accent transition-colors">
+            {label}
+          </Link>
+        );
+      }
+      return (
+        <a key={i} href={href} target="_blank" rel="noopener noreferrer" className="text-primary font-semibold underline decoration-primary/30 underline-offset-2 hover:text-accent transition-colors">
+          {label}
+        </a>
+      );
+    }
+    const boldMatch = part.match(/^\*\*([^*]+)\*\*$/);
+    if (boldMatch) {
+      return <strong key={i} className="font-bold text-foreground">{boldMatch[1]}</strong>;
+    }
+    return part;
+  });
+};
+
 const BlogPostPage = () => {
   const { slug } = useParams<{ slug: string }>();
   const post = getPostBySlug(slug || "");
@@ -39,27 +73,40 @@ const BlogPostPage = () => {
       }
     : null;
 
-  const articleSchema = {
+  const canonicalUrl = `${SITE_URL}/blog/${post.slug}`;
+  const metaTitle = post.metaTitle || `${post.title} | ואקנין אינסטלציה`;
+  const metaDescription = post.metaDescription || post.excerpt;
+  const ogImage = post.image ? `${SITE_URL}${post.image}` : undefined;
+
+  const articleSchema: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: post.title,
-    description: post.excerpt,
-    author: { "@type": "Organization", name: "ואקנין אינסטלציה" },
-    publisher: { "@type": "Organization", name: "ואקנין אינסטלציה" },
-    datePublished: post.date,
-    mainEntityOfPage: `https://vaknin-plumbing.co.il/blog/${post.slug}`,
+    description: metaDescription,
+    inLanguage: "he-IL",
+    author: { "@type": "Organization", name: "ואקנין אינסטלציה", url: SITE_URL },
+    publisher: { "@type": "Organization", name: "ואקנין אינסטלציה", url: SITE_URL },
+    datePublished: post.isoDate || post.date,
+    mainEntityOfPage: canonicalUrl,
   };
+  if (post.dateModified) articleSchema.dateModified = post.dateModified;
+  if (ogImage) articleSchema.image = ogImage;
+  if (post.tags?.length) articleSchema.keywords = post.tags.join(", ");
 
   return (
     <div className="min-h-screen bg-slate-50 font-sans text-foreground overflow-x-hidden" dir="rtl">
       <Helmet>
-        <title>{post.title} | ואקנין אינסטלציה</title>
-        <meta name="description" content={post.excerpt} />
-        <link rel="canonical" href={`https://vaknin-plumbing.co.il/blog/${post.slug}`} />
-        <meta property="og:title" content={post.title} />
-        <meta property="og:description" content={post.excerpt} />
+        <title>{metaTitle}</title>
+        <meta name="description" content={metaDescription} />
+        <link rel="canonical" href={canonicalUrl} />
+        <meta property="og:title" content={metaTitle} />
+        <meta property="og:description" content={metaDescription} />
         <meta property="og:type" content="article" />
         <meta property="og:locale" content="he_IL" />
+        <meta property="og:url" content={canonicalUrl} />
+        {ogImage && <meta property="og:image" content={ogImage} />}
+        {post.isoDate && <meta property="article:published_time" content={post.isoDate} />}
+        {post.dateModified && <meta property="article:modified_time" content={post.dateModified} />}
         <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
         {faqSchema && (
           <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
@@ -117,6 +164,18 @@ const BlogPostPage = () => {
       <main className="container px-4 sm:px-6 py-10 md:py-16">
         <div className="max-w-3xl mx-auto">
 
+          {/* ── Cover Image ── */}
+          {post.image && (
+            <figure className="mb-6 md:mb-8 -mt-16 md:-mt-20 relative z-10">
+              <img
+                src={post.image}
+                alt={post.imageAlt || post.title}
+                className="w-full aspect-video object-cover rounded-xl md:rounded-2xl border border-slate-200 shadow-lg"
+                loading="eager"
+              />
+            </figure>
+          )}
+
           {/* ── Article Content ── */}
           <article className="mb-10 md:mb-12">
             <div className="space-y-4 md:space-y-6">
@@ -132,8 +191,48 @@ const BlogPostPage = () => {
                     <span className="leading-snug">{section.title}</span>
                   </h2>
                   <p className="text-slate-600 leading-relaxed text-sm md:text-[1.05rem] pr-9 md:pr-11">
-                    {section.body}
+                    {renderRichText(section.body)}
                   </p>
+
+                  {/* רשימת נקודות */}
+                  {section.bullets && section.bullets.length > 0 && (
+                    <ul className="mt-3 md:mt-4 pr-9 md:pr-11 space-y-2">
+                      {section.bullets.map((item, j) => (
+                        <li key={j} className="flex items-start gap-2.5 text-slate-600 text-sm md:text-[1.05rem]">
+                          <span className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-accent block mt-2.5" />
+                          <span className="leading-relaxed">{renderRichText(item)}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
+                  {/* טבלה */}
+                  {section.table && (
+                    <div className="mt-4 pr-0 md:pr-11 overflow-x-auto">
+                      <table className="w-full text-sm md:text-base border-collapse">
+                        <thead>
+                          <tr>
+                            {section.table.headers.map((h, j) => (
+                              <th key={j} className="bg-primary/5 text-primary-dark font-bold text-right p-2.5 md:p-3 border border-slate-200">
+                                {h}
+                              </th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {section.table.rows.map((row, j) => (
+                            <tr key={j} className={j % 2 ? "bg-slate-50" : "bg-white"}>
+                              {row.map((cell, k) => (
+                                <td key={k} className="p-2.5 md:p-3 border border-slate-200 text-slate-600 leading-relaxed">
+                                  {renderRichText(cell)}
+                                </td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
                 </section>
               ))}
             </div>
@@ -178,6 +277,43 @@ const BlogPostPage = () => {
                     </div>
                   ))}
                 </div>
+              </div>
+            )}
+
+            {/* ── Sources (E-E-A-T) ── */}
+            {post.sources && post.sources.length > 0 && (
+              <div className="mt-6 md:mt-8 bg-white rounded-xl border border-slate-100 p-4 md:p-6 shadow-sm">
+                <h3 className="font-heading text-sm md:text-base font-bold text-primary-dark mb-3">
+                  מקורות וקריאה נוספת
+                </h3>
+                <ul className="space-y-1.5">
+                  {post.sources.map((s, i) => (
+                    <li key={i} className="text-xs md:text-sm text-slate-500">
+                      <a
+                        href={s.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hover:text-primary transition-colors underline decoration-slate-300 underline-offset-2"
+                      >
+                        {s.title}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {/* ── Tags ── */}
+            {post.tags && post.tags.length > 0 && (
+              <div className="mt-6 flex flex-wrap gap-2">
+                {post.tags.map((tag, i) => (
+                  <span
+                    key={i}
+                    className="px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-semibold border border-slate-200"
+                  >
+                    #{tag}
+                  </span>
+                ))}
               </div>
             )}
           </article>
