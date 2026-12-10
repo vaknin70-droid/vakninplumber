@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ואקנין אינסטלציה — אב־טיפוס v2 (חלק עליון)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&display=swap">
+<link rel="preload" as="image" href="/proto/pipe-2048.webp">
+<style>
+@font-face{font-family:Birzia;src:url(/fonts/birzia/Birzia-Black.woff2) format('woff2');font-weight:900;font-display:swap}
+@font-face{font-family:Birzia;src:url(/fonts/birzia/Birzia-Bold.woff2) format('woff2');font-weight:700;font-display:swap}
+:root{--ink:#0B1F3A;--ink2:#132C52;--copper:#B4532A;--copper-d:#9A4422;--copper-l:#E7A37A;--water:#0E7490;--steel:#5B6475;--wa:#25D366}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Assistant,system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;font-size:17px;line-height:1.65}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--water);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 28px}
+
+/* ── nav ── */
+.nav{position:sticky;top:0;z-index:50;height:72px;background:rgba(11,31,58,.94);backdrop-filter:blur(10px) saturate(1.3);-webkit-backdrop-filter:blur(10px) saturate(1.3);color:#fff;border-bottom:1px solid rgba(255,255,255,.06)}
+.nav .wrap{height:100%;display:flex;align-items:center;gap:36px}
+.brand{display:flex;align-items:center;gap:12px;font:900 21px/1 Birzia,sans-serif;white-space:nowrap}
+.brand img{height:36px;width:auto;filter:brightness(0) invert(1)}
+.links{display:flex;gap:28px;font-size:15.5px;font-weight:600}
+.links a{opacity:.82;transition:opacity .2s,color .2s;position:relative;padding:6px 0}
+.links a:hover{opacity:1;color:var(--copper-l)}
+.links a[aria-current]{opacity:1}
+.links a[aria-current]::after{content:"";position:absolute;inset-inline:0;bottom:-2px;height:2px;background:var(--copper-l);border-radius:2px}
+.nav .tel{margin-inline-start:auto;display:flex;align-items:center;gap:18px}
+.nav .num{font:700 17px/1 Assistant;letter-spacing:.02em;opacity:.9;direction:ltr}
+.burger{display:none;margin-inline-start:auto;width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:none;color:#fff;cursor:pointer}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 30px;border-radius:14px;font:700 17px/1 Assistant;cursor:pointer;transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s,background .2s;border:0;white-space:nowrap}
+.btn svg{width:19px;height:19px;flex:none}
+.btn:active{transform:scale(.97)}
+.btn-call{background:var(--copper);color:#fff;box-shadow:0 16px 32px -14px rgba(180,83,42,.75)}
+.btn-call:hover{background:var(--copper-d);transform:translateY(-2px)}
+.btn-wa{background:#fff;color:var(--ink);border:1px solid rgba(11,31,58,.14);box-shadow:0 12px 28px -16px rgba(11,31,58,.35)}
+.btn-wa:hover{border-color:var(--wa);transform:translateY(-2px)}
+.btn-wa svg{color:#128C4A}
+.btn-sm{height:44px;padding:0 20px;font-size:15.5px;border-radius:12px}
+
+/* ── hero ── */
+.hero{position:relative;overflow:hidden;min-height:min(calc(100svh - 72px),880px);
+  background:
+    radial-gradient(52% 70% at 26% 42%,#fff 0%,rgba(255,255,255,0) 72%),
+    linear-gradient(180deg,#E6ECF2 0%,#EFF3F7 55%,#fff 100%)}
+.hero .wrap{position:relative;height:100%;min-height:inherit;display:grid;grid-template-columns:1.1fr .9fr;align-items:center}
+.hero-copy{position:relative;z-index:2;padding:56px 0 72px;max-width:720px}
+.h1{font:900 clamp(3.4rem,6.6vw,6.6rem)/.93 Birzia,sans-serif;letter-spacing:-.025em}
+.h1 span{display:block;opacity:0;transform:translateY(.35em);animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards}
+.h1 .l2{color:var(--water);animation-delay:.08s}
+.h1 .l3{color:var(--copper);animation-delay:.16s;white-space:nowrap}
+@keyframes rise{to{opacity:1;transform:none}}
+.lead{margin-top:28px;font-size:clamp(1.1rem,1.4vw,1.3rem);line-height:1.7;color:#334155;max-width:36ch}
+.ctas{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+.sub{margin-top:30px;padding-top:22px;border-top:1px solid rgba(11,31,58,.12);font-size:15.5px;color:var(--steel);max-width:54ch}
+.kobi{position:absolute;bottom:0;left:4%;height:96%;max-height:840px;width:auto;z-index:1;pointer-events:none;
+  filter:drop-shadow(0 40px 40px rgba(11,31,58,.18));opacity:0;animation:fade 1.1s .1s ease forwards}
+@keyframes fade{to{opacity:1}}
+.floor{position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(180deg,rgba(255,255,255,0),#fff);z-index:1;pointer-events:none}
+
+/* ── water scene (services) ── */
+.scene{position:relative;height:1300px;overflow:hidden;background:#fff}
+.scene canvas,.scene .fallback{position:absolute;inset:0;width:100%;height:100%}
+.scene .fallback{object-fit:cover;object-position:75% 30%}
+.scene canvas{opacity:0;transition:opacity .6s}
+.scene::after{content:"";position:absolute;inset-inline:0;bottom:0;height:260px;background:linear-gradient(180deg,rgba(201,220,227,0),#C9DCE3);z-index:1;pointer-events:none}
+.scene.gl canvas{opacity:1}
+.scene-head{position:relative;z-index:2;text-align:center;padding-top:96px}
+.h2{font:900 clamp(2.4rem,4.6vw,4.2rem)/1 Birzia,sans-serif;letter-spacing:-.02em}
+.scene-head p{margin:16px auto 0;color:var(--steel);max-width:44ch}
+.cards{position:absolute;z-index:3;inset-inline:0;top:var(--cards-top,700px)}
+.cards .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;max-width:1240px;margin:0 auto;padding:0 28px}
+.card{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:30px 28px 28px;border-radius:24px;
+  background:rgba(255,255,255,.74);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);
+  border:1px solid rgba(255,255,255,.95);box-shadow:0 34px 60px -34px rgba(11,31,58,.45),inset 0 1px 0 #fff;
+  will-change:transform;transition:box-shadow .3s}
+.card:hover{box-shadow:0 44px 70px -34px rgba(11,31,58,.55),inset 0 1px 0 #fff}
+.card img{width:104px;height:104px;object-fit:contain;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.card:hover img{transform:translateY(-6px) scale(1.06)}
+.card h3{font:900 25px/1.15 Birzia,sans-serif;letter-spacing:-.01em}
+.card p{font-size:15.5px;line-height:1.6;color:#334155;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card .more{margin-top:8px;width:100%;height:50px;border-radius:13px;background:var(--copper);color:#fff;font:700 17px/1 Birzia,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;transition:background .2s}
+.card .more:hover{background:var(--copper-d)}
+.card .more svg{width:18px;height:18px;transition:transform .25s}
+.card .more:hover svg{transform:translateX(-4px)}
+.all{display:flex;justify-content:center;margin-top:44px}
+.all a{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 30px;border-radius:999px;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border:1px solid rgba(14,116,144,.25);color:var(--water);font-weight:700;font-size:17px;transition:background .2s,transform .2s}
+.all a:hover{background:#fff;transform:translateY(-2px)}
+.hint{position:absolute;z-index:2;left:28px;bottom:24px;font-size:13px;color:rgba(11,31,58,.55);display:flex;gap:8px;align-items:center}
+
+
+/* ── below the surface: why us ── */
+.deep{position:relative;overflow:hidden;color:#fff;padding:150px 0 130px;
+  background:linear-gradient(180deg,#C9DCE3 0%,#6F97A8 9%,#1C3A66 26%,#0B1F3A 52%,#081830 100%)}
+.deep .beam{position:absolute;top:-10%;width:22%;height:90%;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 80%);filter:blur(18px);transform-origin:top center;pointer-events:none;mix-blend-mode:soft-light;animation:sway 9s ease-in-out infinite alternate}
+.deep .b1{left:12%;transform:rotate(14deg)}.deep .b2{left:44%;width:14%;animation-delay:-3s;transform:rotate(6deg)}.deep .b3{left:70%;width:18%;animation-delay:-6s;transform:rotate(-8deg)}
+@keyframes sway{from{opacity:.55;translate:-2% 0}to{opacity:1;translate:3% 0}}
+.bubbles span{position:absolute;bottom:-20px;width:8px;height:8px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.6),rgba(255,255,255,0) 60%);animation:up linear infinite;pointer-events:none}
+@keyframes up{to{transform:translate(var(--dx,10px),-1100px);opacity:0}}
+.deep-head{position:relative;text-align:center;max-width:760px;margin:0 auto}
+.deep-head .h2{color:#fff}
+.deep-head p{margin-top:18px;font-size:clamp(1.05rem,1.3vw,1.2rem);color:#B9C8DA}
+.benefits{position:relative;list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:22px;margin-top:72px}
+.benefit{position:relative;padding:34px 22px 30px;border-radius:22px;text-align:center;
+  background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.12);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,background .3s}
+.benefit:hover{transform:translateY(-6px);border-color:rgba(231,163,122,.55);background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04))}
+.benefit img{width:84px;height:84px;object-fit:contain;margin:0 auto 18px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35))}
+.benefit h3{font:900 21px/1.2 Birzia,sans-serif;color:#fff}
+.benefit p{margin-top:10px;font-size:15px;line-height:1.6;color:#B9C8DA}
+.benefit .n{position:absolute;top:14px;inset-inline-start:16px;font:700 13px/1 Assistant;color:var(--copper-l);letter-spacing:.08em}
+@media (max-width:1023px){.benefits{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:767px){.deep{padding:110px 0 80px}.benefits{grid-template-columns:1fr 1fr;gap:14px;margin-top:44px}.benefit{padding:26px 14px 22px}.benefit img{width:64px;height:64px}.benefit:last-child{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){.deep .beam,.bubbles span{animation:none}.bubbles{display:none}}
+
+.note{background:var(--ink);color:#cbd5e1;text-align:center;padding:40px 20px;font-size:15px}
+
+/* ── mobile ── */
+@media (max-width:1023px){
+  .links,.nav .num{display:none}
+}
+@media (max-width:767px){
+  body{font-size:16px}
+  .nav{height:64px}
+  .brand{font-size:18px}.brand img{height:30px}
+  .nav .tel{display:none}.burger{display:grid;place-items:center}
+  .hero{min-height:auto}
+  .hero .wrap{display:block;padding:0 20px}
+  .hero-copy{padding:40px 0 0;text-align:center;margin:0 auto}
+  .h1{font-size:clamp(3rem,14vw,4.2rem)}
+  .lead{margin-inline:auto}
+  .ctas{flex-direction:column}.ctas .btn{width:100%}
+  .sub{display:none}
+  .kobi{position:relative;display:block;left:auto;height:440px;margin:24px auto 0}
+  .scene{height:auto;padding-bottom:56px;background:linear-gradient(180deg,#fff 0,#fff 420px,#C9DCE3 580px,#C9DCE3 100%)}
+  .scene canvas,.scene .fallback{top:120px;height:460px;bottom:auto}
+  .scene::after{display:none}
+  .scene canvas,.scene .fallback{-webkit-mask-image:linear-gradient(180deg,transparent,#000 70px);mask-image:linear-gradient(180deg,transparent,#000 70px)}
+  .scene-head{padding-top:64px}
+  .cards{position:relative;top:auto;margin-top:330px}
+  .cards .grid{grid-template-columns:1fr;gap:18px;padding:0 20px}
+  .hint{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .h1 span,.kobi{animation:none;opacity:1;transform:none}
+  .btn,.card,.card img{transition:none}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/logo-kv.png" alt="" width="64" height="36">ואקנין אינסטלציה</a>
+    <nav class="links" aria-label="ראשי">
+      <a href="/" aria-current="page">ראשי</a><a href="/about">אודות</a><a href="/services">שירותים</a><a href="/cities">אזורי שירות</a><a href="/tools-hub">כלים</a><a href="/knowledge">מרכז ידע</a><a href="/blog">בלוג</a><a href="/contact">צור קשר</a>
+    </nav>
+    <div class="tel">
+      <span class="num">052-8126653</span>
+      <a class="btn btn-call btn-sm" href="tel:052-8126653"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>התקשרו עכשיו</a>
+    </div>
+    <button class="burger" aria-label="פתיחת תפריט"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero-copy">
+        <h1 id="hero-title" class="h1"><span class="l1">אינסטלציה</span><span class="l2">שנגמרת</span><span class="l3">בפעם הראשונה</span></h1>
+        <p class="lead">מגיעים מהר, עובדים נקי — ומסיימים את העבודה בפעם הראשונה. ואקנין אינסטלציה — מקצועיות, שקיפות ושקט נפשי מהרגע הראשון.</p>
+        <div class="ctas">
+          <a class="btn btn-call" href="tel:052-8126653"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>התקשרו עכשיו</a>
+          <a class="btn btn-wa" href="https://wa.me/972528126653" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>שלחו וואטסאפ</a>
+        </div>
+        <p class="sub">ייעוץ ראשוני ברור, עבודה נקייה בשטח ושימוש בחומרים ואביזרים של מותגים מובילים כדי לתת פתרון שמחזיקה לאורך זמן.</p>
+      </div>
+    </div>
+    <img class="kobi" src="/kobi-portrait.webp" alt="קובי ואקנין" width="530" height="1439" fetchpriority="high">
+    <div class="floor" aria-hidden="true"></div>
+  </section>
+
+  <section class="scene" id="services" aria-labelledby="svc-title">
+    <img class="fallback" src="/proto/pipe-2048.webp" alt="" aria-hidden="true">
+    <canvas aria-hidden="true"></canvas>
+    <div class="scene-head wrap">
+      <h2 id="svc-title" class="h2">השירותים שלנו</h2>
+    </div>
+    <div class="cards">
+      <div class="grid">
+        <article class="card">
+          <img src="/proto/drain.webp" alt="פתיחת סתימות" width="104" height="104" loading="lazy">
+          <h3>פתיחת סתימות</h3>
+          <p>סתימה בכיור, באמבטיה או בקו הביוב? אנחנו ב-ואקנין אינסטלציה משתמשים בטכנולוגיות החדשות ביותר בשוק לפתיחת כל סוגי הסתימות — מהפשוטות ועד המורכבות ביותר.</p>
+          <a class="more" href="/services/drain-cleaning">למידע נוסף<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
+        </article>
+        <article class="card">
+          <img src="/proto/camera.webp" alt="צילום קווי ביוב" width="104" height="104" loading="lazy">
+          <h3>צילום קווי ביוב</h3>
+          <p>למה לנחש כשאפשר לראות? אנחנו משתמשים במצלמות צנרת מהמתקדמות בעולם כדי לתת לכם תמונה מלאה ומדויקת של המתרחש בתוך קווי הביוב שלכם.</p>
+          <a class="more" href="/services/sewer-camera-inspection">למידע נוסף<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
+        </article>
+        <article class="card">
+          <img src="/proto/repair.webp" alt="תיקון והחלפת צנרת" width="104" height="104" loading="lazy">
+          <h3>תיקון והחלפת צנרת</h3>
+          <p>צנרת ישנה, חלודה או סדוקה? אנחנו מבצעים תיקון והחלפת צנרת מכל הסוגים עם החומרים האיכותיים ביותר בשוק.</p>
+          <a class="more" href="/services/pipe-repair">למידע נוסף<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
+        </article>
+      </div>
+      <div class="all"><a href="/services">לכל שירותי האינסטלציה שלנו<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a></div>
+    </div>
+  </section>
+
+
+  <section class="deep" id="why-us" aria-labelledby="why-title">
+    <div class="beam b1" aria-hidden="true"></div><div class="beam b2" aria-hidden="true"></div><div class="beam b3" aria-hidden="true"></div>
+    <div class="bubbles" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="deep-head">
+        <h2 id="why-title" class="h2">למה לקוחות מרגישים בטוחים לבחור בנו</h2>
+        <p>כי אינסטלציה טובה היא לא רק לפתור תקלה, אלא לתת שירות מדויק, נקי ואמין מהשיחה הראשונה.</p>
+      </div>
+      <ul class="benefits">
+        <li class="benefit"><span class="n" aria-hidden="true">01</span><img src="/proto/check.webp" alt="" width="84" height="84" loading="lazy"><h3>אחריות מלאה</h3><p>עבודה איכותית עם חומרים מהמותגים המובילים.</p></li>
+        <li class="benefit"><span class="n" aria-hidden="true">02</span><img src="/proto/check.webp" alt="" width="84" height="84" loading="lazy"><h3>מחיר הוגן</h3><p>הצעת מחיר שקופה והסבר ברור לפני שמתחילים.</p></li>
+        <li class="benefit"><span class="n" aria-hidden="true">03</span><img src="/proto/check.webp" alt="" width="84" height="84" loading="lazy"><h3>ציוד מתקדם</h3><p>טכנולוגיות וכלים מקצועיים לאבחון ולביצוע מדויק.</p></li>
+        <li class="benefit"><span class="n" aria-hidden="true">04</span><img src="/proto/check.webp" alt="" width="84" height="84" loading="lazy"><h3>שירות מסודר</h3><p>מענה מהיר, תיאום ברור ועמידה בהתחייבויות.</p></li>
+        <li class="benefit"><span class="n" aria-hidden="true">05</span><img src="/proto/check.webp" alt="" width="84" height="84" loading="lazy"><h3>ניסיון מוכח</h3><p>שנים של עבודת שטח, פתרונות מורכבים ולקוחות חוזרים.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="note">אב־טיפוס — חלק עליון בלבד</div>
+</main>
+
+<script>
+(() => {
+  const scene = document.querySelector('.scene');
+  const canvas = scene.querySelector('canvas');
+  const cardsWrap = scene.querySelector('.cards');
+  const cards = [...scene.querySelectorAll('.card')];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const gl = canvas.getContext('webgl', { premultipliedAlpha: false, antialias: false });
+  if (!gl) return;
+
+  // image facts (pipe-2048.webp): horizon line and where the stream hits the water
+  const HOR = 0.538, SPLASH = [0.468, 0.62];
+
+  const vs = `attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}`;
+  const fs = `precision mediump float;
+  uniform sampler2D img,hf;uniform vec4 map;uniform float horS,t;uniform vec2 tx;varying vec2 v;
+  void main(){
+    vec2 s=vec2(v.x,1.-v.y);
+    vec2 iu=s*map.xy+map.zw;
+    vec4 c;
+    if(s.y>horS){
+      vec2 h=vec2(s.x,(s.y-horS)/(1.-horS));
+      float hx=texture2D(hf,h+vec2(tx.x,0.)).r-texture2D(hf,h-vec2(tx.x,0.)).r;
+      float hy=texture2D(hf,h+vec2(0.,tx.y)).r-texture2D(hf,h-vec2(0.,tx.y)).r;
+      float d=clamp(h.y,0.,1.);
+      float k=mix(.18,1.,d);
+      vec2 n=vec2(hx,hy*mix(.45,1.,d));
+      vec2 amb=vec2(sin(s.y*260.+t*1.3+sin(s.x*9.+t*.7)*2.)*.0009,cos(s.x*70.+t*.9)*.0007)*k;
+      c=texture2D(img,iu+(n*.09*k+amb)*map.xy);
+      float l=clamp(-(hx*.7+hy),0.,1.);
+      c.rgb+=l*l*1.6*k+vec3(0.,.02,.03)*abs(hx+hy)*6.*k;
+      c.rgb-=clamp(hx*.7+hy,0.,1.)*.35*k;
+    } else c=texture2D(img,iu);
+    gl_FragColor=vec4(c.rgb,1.);
+  }`;
+  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(s); return s; };
+  const pr = gl.createProgram();
+  gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr); gl.useProgram(pr);
+  const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const U = n => gl.getUniformLocation(pr, n);
+  const mkTex = unit => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
+    [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(p => gl.texParameteri(gl.TEXTURE_2D, p, gl.CLAMP_TO_EDGE));
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); return t; };
+  const texImg = mkTex(0), texH = mkTex(1);
+  gl.uniform1i(U('img'), 0); gl.uniform1i(U('hf'), 1);
+
+  // height field
+  let SW = 0, SH = 0, cur, prev, bytes;
+  let W = 0, H = 0, iw = 2048, ih = 1365, mapS = 1, ox = 0, oy = 0, horS = .5;
+
+  function layout() {
+    const r = scene.getBoundingClientRect();
+    const mobile = innerWidth < 768;
+    W = r.width; H = mobile ? 460 : r.height;
+    const dpr = Math.min(devicePixelRatio || 1, 1.5);
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    mapS = Math.max(W / iw, H / ih, mobile ? 0 : (H - 600) / (ih * (1 - HOR)) * .9);
+    const dw = iw * mapS, dh = ih * mapS;
+    ox = (W - dw) * (mobile ? .82 : .72);
+    const target = mobile ? H * .62 : 600; // where the waterline sits in the section
+    oy = Math.min(0, Math.max(H - dh, target - HOR * dh));
+    horS = (HOR * dh + oy) / H;
+    gl.uniform4f(U('map'), W / dw, H / dh, -ox / dw, -oy / dh);
+    gl.uniform1f(U('horS'), horS);
+    if (!mobile) scene.style.setProperty('--cards-top', Math.round(horS * H + 150) + 'px');
+    SW = 220; SH = Math.max(40, Math.round(SW * ((1 - horS) * H) / W));
+    cur = new Float32Array(SW * SH); prev = new Float32Array(SW * SH); bytes = new Uint8Array(SW * SH);
+    gl.uniform2f(U('tx'), 1 / SW, 1 / SH);
+    upload();
+  }
+  // screen px -> sim cell
+  const toSim = (x, y) => [x / W * SW, (y / H - horS) / (1 - horS) * SH];
+  function drop(x, y, r, a) {
+    const [cx, cy] = toSim(x, y); if (cy < 0 || cy >= SH) return;
+    const rx = r, ry = r * .55; // flatter rings: perspective
+    for (let j = Math.max(1, Math.floor(cy - ry)); j < Math.min(SH - 1, Math.ceil(cy + ry)); j++)
+      for (let i = Math.max(1, Math.floor(cx - rx)); i < Math.min(SW - 1, Math.ceil(cx + rx)); i++) {
+        const d = ((i - cx) / rx) ** 2 + ((j - cy) / ry) ** 2; if (d < 1) cur[j * SW + i] -= a * (Math.cos(d * Math.PI) * .5 + .5);
+      }
+  }
+  function step() {
+    for (let j = 1; j < SH - 1; j++) for (let i = 1; i < SW - 1; i++) {
+      const k = j * SW + i;
+      prev[k] = ((cur[k - 1] + cur[k + 1] + cur[k - SW] + cur[k + SW]) * .5 - prev[k]) * .982;
+    }
+    const t = cur; cur = prev; prev = t;
+  }
+  function upload() {
+    for (let k = 0; k < cur.length; k++) { const v = 128 + cur[k] * 90; bytes[k] = v < 0 ? 0 : v > 255 ? 255 : v; }
+    gl.activeTexture(gl.TEXTURE1); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, SW, SH, 0, gl.LUMINANCE, gl.UNSIGNED_BYTE, bytes);
+  }
+  const heightAt = (x, y) => { const [cx, cy] = toSim(x, y); const i = Math.round(cx), j = Math.round(cy);
+    if (i < 1 || j < 1 || i >= SW - 1 || j >= SH - 1) return [0, 0];
+    return [cur[j * SW + i], cur[j * SW + i + 1] - cur[j * SW + i - 1]]; };
+
+  const img = new Image(); img.src = '/proto/pipe-2048.webp';
+  img.decode().then(() => {
+    iw = img.naturalWidth; ih = img.naturalHeight;
+    gl.activeTexture(gl.TEXTURE0); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+    layout(); scene.classList.add('gl');
+    addEventListener('resize', () => { clearTimeout(layout.t); layout.t = setTimeout(layout, 120); });
+    if (reduce) { render(0); return; }
+    start();
+  });
+
+  // pointer ripples
+  let lx = null, ly = null;
+  scene.addEventListener('pointermove', e => {
+    const r = canvas.getBoundingClientRect(); const x = e.clientX - r.left, y = e.clientY - r.top;
+    if (lx !== null) { const sp = Math.hypot(x - lx, y - ly); if (sp > 2) drop(x, y, 3.2, Math.min(.5, sp * .02)); }
+    lx = x; ly = y;
+  }, { passive: true });
+  scene.addEventListener('pointerleave', () => lx = null);
+  scene.addEventListener('pointerdown', e => { const r = canvas.getBoundingClientRect(); drop(e.clientX - r.left, e.clientY - r.top, 6, 1.6); });
+
+  let running = false, visible = true, last = 0, nextDrop = 0;
+  const smooth = cards.map(() => [0, 0]);
+  function render(now) {
+    gl.uniform1f(U('t'), now / 1000);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
+  function frame(now) {
+    if (!running) return;
+    if (now > nextDrop) { // the stream keeps hitting the water
+      const sx = SPLASH[0] * iw * mapS + ox, sy = SPLASH[1] * ih * mapS + oy;
+      drop(sx + (Math.random() - .5) * 18, sy + (Math.random() - .5) * 4, 2.2 + Math.random() * 1.6, .55 + Math.random() * .5);
+      nextDrop = now + 70 + Math.random() * 90;
+    }
+    step(); step(); upload(); render(now);
+    // cards float on the water
+    if (innerWidth >= 768) {
+      const cr = canvas.getBoundingClientRect();
+      cards.forEach((c, i) => {
+        const b = c.getBoundingClientRect();
+        const [h, g] = heightAt(b.left - cr.left + b.width / 2, b.top - cr.top + 40);
+        const bob = Math.sin(now / 1400 + i * 1.7) * 3;
+        smooth[i][0] += (h * 26 + bob - smooth[i][0]) * .08; smooth[i][1] += (g * 3 - smooth[i][1]) * .08;
+        c.style.transform = `translateY(${smooth[i][0].toFixed(2)}px) rotate(${smooth[i][1].toFixed(2)}deg)`;
+      });
+    }
+    requestAnimationFrame(frame);
+  }
+  function start() { if (running || !visible || document.hidden) return; running = true; requestAnimationFrame(frame); }
+  function stop() { running = false; }
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; visible ? start() : stop(); }).observe(scene);
+  document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+})();
+
+// bubbles rising in the "deep" section
+(() => { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const b = document.querySelector('.bubbles'); for (let i = 0; i < 18; i++) { const s = document.createElement('span');
+    const z = 4 + Math.random() * 9; s.style.cssText = `left:${Math.random()*100}%;width:${z}px;height:${z}px;animation-duration:${9+Math.random()*10}s;animation-delay:${-Math.random()*18}s;--dx:${(Math.random()-.5)*60}px`; b.appendChild(s); } })();
+</script>
+</body>
+</html>
