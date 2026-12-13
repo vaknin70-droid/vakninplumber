@@ -9,7 +9,6 @@ import dodIcon from "@/assets/icons/dod.webp";
 import kitchenIcon from "@/assets/icons/kitchen.png";
 import piperepairIcon from "@/assets/icons/piperepair.webp";
 import bathIcon from "@/assets/icons/bath.webp";
-import servicesBg from "@/assets/pipeSection2.webp";
 import { servicePages } from "@/data/services";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 
@@ -43,8 +42,7 @@ const ServicesSection = ({ showAll = false }: ServicesSectionProps) => {
     <section 
       ref={ref as React.RefObject<HTMLElement>}
       id="services" 
-      className={`${showAll ? 'py-8' : 'py-16 md:py-24'} flex flex-col items-center gap-6 bg-cover bg-center`}
-      style={{ backgroundImage: `url(${servicesBg.src || servicesBg})` }}
+      className={`${showAll ? 'pt-4 pb-16 md:pb-24' : 'py-16 md:py-24'} flex flex-col items-center gap-6 bg-white`}
     >
       {!showAll && (
         <div className="w-full max-w-[1280px] px-6 py-6 md:py-[35px] flex flex-col items-center">
@@ -55,15 +53,15 @@ const ServicesSection = ({ showAll = false }: ServicesSectionProps) => {
         </div>
       )}
 
-      <div className={`grid grid-cols-1 ${showAll ? 'sm:grid-cols-2 lg:grid-cols-3' : 'md:grid-cols-3'} gap-6 md:gap-[50px] w-full max-w-[1314px] px-6 md:px-0 md:max-w-[calc(100%-48px)] items-stretch`}>
+      <div className={`${showAll ? 'flex flex-wrap justify-center' : 'grid grid-cols-1 md:grid-cols-3'} gap-6 md:gap-8 w-full max-w-[1200px] px-6 items-stretch`}>
         {displayServices.map((service, idx) => (
           <div
             key={service.slug}
-            className={`touch-card reveal reveal-scale stagger-${Math.min(idx + 1, 6)} group relative overflow-hidden backdrop-blur-[12px] bg-white/60 border border-white/40 rounded-[24px] md:rounded-[32px] p-5 md:p-7 flex flex-col gap-3 md:gap-4 items-center shadow-[0_25px_50px_-12px_rgba(0,0,0,0.25)] transition-all duration-500 hover:-translate-y-3 hover:bg-white/85 hover:shadow-[0_45px_90px_-20px_rgba(15,39,87,0.35)]`}
+            className={`${showAll ? 'w-full sm:w-[calc(50%-12px)] md:w-[calc(50%-16px)] lg:w-[calc((100%-64px)/3)] ' : ''}touch-card reveal reveal-scale stagger-${Math.min(idx + 1, 6)} group relative overflow-hidden bg-white border border-[rgba(11,31,58,.08)] rounded-[24px] p-6 md:p-7 flex flex-col gap-3 md:gap-4 items-center shadow-[0_2px_6px_rgba(11,31,58,.04),0_18px_40px_-18px_rgba(11,31,58,.22)] transition-all duration-500 hover:-translate-y-1.5 hover:border-[rgba(180,83,42,.25)] hover:shadow-[0_2px_6px_rgba(11,31,58,.05),0_30px_60px_-24px_rgba(11,31,58,.3)]`}
           >
-            <div className="absolute inset-0 rounded-[24px] md:rounded-[32px] bg-gradient-to-br from-white/20 to-transparent opacity-50 pointer-events-none group-hover:opacity-70 transition-opacity duration-500" />
+            <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#F4F7FA] to-transparent pointer-events-none" />
 
-            <div className="w-24 h-24 md:w-28 md:h-28 flex items-center justify-center shrink-0 relative overflow-hidden transform transition-transform duration-500 group-hover:rotate-6 group-hover:scale-110">
+            <div className="w-24 h-24 md:w-28 md:h-28 flex items-center justify-center shrink-0 relative overflow-hidden transform transition-transform duration-500 group-hover:-rotate-3 group-hover:scale-105">
               {serviceIcons[service.slug] ? (
                 <img
                   src={serviceIcons[service.slug].src || serviceIcons[service.slug]}
@@ -85,7 +83,7 @@ const ServicesSection = ({ showAll = false }: ServicesSectionProps) => {
 
             <Link
               to={`/services/${service.slug}`}
-              className="mt-auto w-full bg-gradient-to-l from-[#B4532A] to-[#B4532A] rounded-xl shadow-[0_10px_30px_0_rgba(255,91,43,0.35)] py-3 px-4 flex gap-2 items-center justify-center no-underline hover:scale-[1.02] active:scale-95 transition-all"
+              className="mt-auto w-full bg-[#B4532A] hover:bg-[#9C4522] rounded-xl shadow-[0_10px_24px_-8px_rgba(180,83,42,0.5)] py-3 px-4 flex gap-2 items-center justify-center no-underline hover:scale-[1.02] active:scale-95 transition-all"
             >
               <ArrowLeft className="w-4 h-4 md:w-5 md:h-5 text-white transition-transform group-hover:-translate-x-1" />
               <span className="font-heading text-[15px] md:text-[17px] font-extrabold text-white whitespace-nowrap">למידע נוסף</span>
